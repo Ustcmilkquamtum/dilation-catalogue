@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="A research catalogue of how quantum information protocols use channel dilations and what it costs to supply them.">
+  <title>Applications of channel dilations · Dilation Catalogue</title>
+  <link rel="stylesheet" href="assets/catalogue.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap mast-inner">
+  <a class="brand" href="index.html"><span class="mark" aria-hidden="true">𝒱</span>Dilation Catalogue</a>
+  <nav aria-label="Main"><a class="here" href="#fields">Field index</a><a href="sources/supplement.pdf#page=31">Supplement <span aria-hidden="true">↗</span></a></nav>
+</div></header>
+<main id="main">
+<section class="hero wrap" aria-labelledby="page-title">
+  <div class="hero-copy">
+    <h1 id="page-title">Applications of<br><em>channel dilations</em></h1>
+    <p>An ordinary query returns the output of a quantum channel. Many protocols also use its environment. What does it cost to supply that access?</p>
+    <div class="entry-actions">
+      <a class="entry-button" href="papers/gilyen-petz.html">Read the Petz recovery example <span aria-hidden="true">→</span></a>
+      <a class="text-link" id="suggest-paper" href="mailto:ccs112202@mail.ustc.edu.cn?subject=Paper%20suggestion%20for%20the%20Dilation%20Catalogue" data-issue-url="https://github.com/Ustcmilkquamtum/dilation-catalogue/issues/new?template=suggest-a-paper.md">Suggest a paper</a>
+    </div>
+  </div>
+  <fieldset class="interface">
+    <legend class="sr-only">Compare an ordinary query with dilation access</legend>
+    <div class="diagram-top">Access to a channel</div>
+    <div class="switch"><label><input type="radio" name="access" value="ordinary">Ordinary query</label><label><input type="radio" name="access" value="dilation" checked>Dilation access</label></div>
+    <div class="circuit" aria-hidden="true">
+      <span class="cin">Input</span><span class="wire input"></span><span class="gate">V<span>A</span></span>
+      <span class="fork"></span><span class="wire system"></span><span class="wire environment"></span>
+      <span class="pin upper"></span><span class="pin lower"></span>
+      <span class="cout syslabel">System</span><span class="cout envlabel">Environment</span>
+    </div>
+    <p class="diagram-note is-dilation">A dilation returns the system and environment together.</p>
+    <p class="diagram-note is-ordinary">An ordinary query returns the system after the environment is traced out.</p>
+  </fieldset>
+</section>
+<section class="author-note" id="author-note" aria-labelledby="author-note-title">
+  <div class="wrap">
+    <h2 id="author-note-title">A note from the author</h2>
+    <p>I have personally verified only the seven applications discussed in the Letter and its Supplemental Material. These are marked <strong>Author-confirmed</strong> in the field index. I wrote the other 43 entries with assistance from GPT. They may contain errors. If you spot a mistake, please email me at <a href="mailto:ccs112202@mail.ustc.edu.cn?subject=Dilation%20Catalogue%20correction">ccs112202@mail.ustc.edu.cn</a> with the entry title and the passage or equation in question.</p>
+  </div>
+</section>
+<div class="index-band" id="fields"><div class="wrap index-layout">
+  <aside class="rail"><h2>Field index</h2>
+    <nav aria-label="Research fields">{{FIELD_LINKS}}</nav>
+  </aside>
+  <div class="fields">{{FIELDS}}
+  </div>
+</div></div>
+</main>
+<footer class="wrap foot"><span>Dilation Catalogue</span><a href="#top">Back to top ↑</a></footer>
+<script src="assets/suggest-paper.js"></script>
+</body></html>

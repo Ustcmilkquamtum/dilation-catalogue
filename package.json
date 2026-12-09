@@ -1,0 +1,10 @@
+{
+  "name": "dilation-catalogue",
+  "private": true,
+  "scripts": {
+    "build": "node build-entry.cjs"
+  },
+  "dependencies": {
+    "katex": "0.16.22"
+  }
+}

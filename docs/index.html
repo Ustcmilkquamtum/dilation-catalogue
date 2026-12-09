@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="A research catalogue of how quantum information protocols use channel dilations and what it costs to supply them.">
+  <title>Applications of channel dilations · Dilation Catalogue</title>
+  <link rel="stylesheet" href="assets/catalogue.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap mast-inner">
+  <a class="brand" href="index.html"><span class="mark" aria-hidden="true">𝒱</span>Dilation Catalogue</a>
+  <nav aria-label="Main"><a class="here" href="#fields">Field index</a><a href="sources/supplement.pdf#page=31">Supplement <span aria-hidden="true">↗</span></a></nav>
+</div></header>
+<main id="main">
+<section class="hero wrap" aria-labelledby="page-title">
+  <div class="hero-copy">
+    <h1 id="page-title">Applications of<br><em>channel dilations</em></h1>
+    <p>An ordinary query returns the output of a quantum channel. Many protocols also use its environment. What does it cost to supply that access?</p>
+    <div class="entry-actions">
+      <a class="entry-button" href="papers/gilyen-petz.html">Read the Petz recovery example <span aria-hidden="true">→</span></a>
+      <a class="text-link" id="suggest-paper" href="mailto:ccs112202@mail.ustc.edu.cn?subject=Paper%20suggestion%20for%20the%20Dilation%20Catalogue" data-issue-url="https://github.com/Ustcmilkquamtum/dilation-catalogue/issues/new?template=suggest-a-paper.md">Suggest a paper</a>
+    </div>
+  </div>
+  <fieldset class="interface">
+    <legend class="sr-only">Compare an ordinary query with dilation access</legend>
+    <div class="diagram-top">Access to a channel</div>
+    <div class="switch"><label><input type="radio" name="access" value="ordinary">Ordinary query</label><label><input type="radio" name="access" value="dilation" checked>Dilation access</label></div>
+    <div class="circuit" aria-hidden="true">
+      <span class="cin">Input</span><span class="wire input"></span><span class="gate">V<span>A</span></span>
+      <span class="fork"></span><span class="wire system"></span><span class="wire environment"></span>
+      <span class="pin upper"></span><span class="pin lower"></span>
+      <span class="cout syslabel">System</span><span class="cout envlabel">Environment</span>
+    </div>
+    <p class="diagram-note is-dilation">A dilation returns the system and environment together.</p>
+    <p class="diagram-note is-ordinary">An ordinary query returns the system after the environment is traced out.</p>
+  </fieldset>
+</section>
+<section class="author-note" id="author-note" aria-labelledby="author-note-title">
+  <div class="wrap">
+    <h2 id="author-note-title">A note from the author</h2>
+    <p>I have personally verified only the seven applications discussed in the Letter and its Supplemental Material. These are marked <strong>Author-confirmed</strong> in the field index. I wrote the other 43 entries with assistance from GPT. They may contain errors. If you spot a mistake, please email me at <a href="mailto:ccs112202@mail.ustc.edu.cn?subject=Dilation%20Catalogue%20correction">ccs112202@mail.ustc.edu.cn</a> with the entry title and the passage or equation in question.</p>
+  </div>
+</section>
+<div class="index-band" id="fields"><div class="wrap index-layout">
+  <aside class="rail"><h2>Field index</h2>
+    <nav aria-label="Research fields"><a href="#quantum-learning">Quantum learning <span class="field-count">(3)</span></a>
+<a href="#algorithms">Quantum algorithms and error correction <span class="field-count">(6)</span></a>
+<a href="#thermodynamics">Quantum thermodynamics <span class="field-count">(4)</span></a>
+<a href="#shannon">Quantum Shannon theory <span class="field-count">(14)</span></a>
+<a href="#cryptography">Quantum cryptography <span class="field-count">(6)</span></a>
+<a href="#measurement">Quantum measurement and interferometry <span class="field-count">(6)</span></a>
+<a href="#verification">Quantum complexity and verification <span class="field-count">(7)</span></a>
+<a href="#higher-order">Higher-order quantum processes <span class="field-count">(4)</span></a></nav>
+  </aside>
+  <div class="fields"><section class="field" id="quantum-learning"><h2>Quantum learning</h2>
+<article><h3><a href="papers/mele-bittel-learning.html">Optimal learning of quantum channels in diamond distance</a></h3>
+<p class="citation">A. A. Mele and L. Bittel · <i>Nature Physics</i> (2026) · <span class="confirmed">Author-confirmed</span></p>
+<a class="text-link" href="papers/mele-bittel-learning.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/use-06.html">An exponential query advantage in learning a channel property from access to a Stinespring dilation unitary and its inverse</a></h3>
+<p class="citation">M. Arihara et al. · <i>arXiv</i> 2609.40001v2 (2026)</p>
+<a class="text-link" href="papers/use-06.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/use-07.html">Strict Hierarchy for Quantum Channel Certification to Unitary</a></h3>
+<p class="citation">K. Chen et al. · <i>ICALP 2026</i> Article 59 (2026)</p>
+<a class="text-link" href="papers/use-07.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+</section>
+<section class="field" id="algorithms"><h2>Quantum algorithms and error correction</h2>
+<article class="open-entry"><h3><a href="papers/gilyen-petz.html">Quantum Algorithm for Petz Recovery Channels and Pretty Good Measurements</a></h3>
+<p class="citation">A. Gilyén et al. · <i>Physical Review Letters</i> 128, 220502 (2022) · <span class="confirmed">Author-confirmed</span></p>
+<a class="text-link" href="papers/gilyen-petz.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/use-02.html">Quantum Algorithms for Multivariable Polynomial Transformations: From Efficient Synthesis to Quantum Channel Transformations</a></h3>
+<p class="citation">Z. Shen et al. · <i>arXiv</i> 2610.08714v1 (2026)</p>
+<a class="text-link" href="papers/use-02.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/use-15.html">Explicit decoders using fixed-point amplitude amplification based on QSVT</a></h3>
+<p class="citation">T. Utsumi and Y. Nakata · <i>Quantum</i> 10, 2024 (2026)</p>
+<a class="text-link" href="papers/use-15.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/use-37.html">Quantum Simulation of Quantum Channels and Applications</a></h3>
+<p class="citation">L. S. Fassarella · <i>arXiv</i> 2611.12784v2 (2026)</p>
+<a class="text-link" href="papers/use-37.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/use-38.html">Time-energy measure for quantum processes</a></h3>
+<p class="citation">C.-H. F. Fung and H. F. Chau · <i>Physical Review A</i> 88, 012307 (2013)</p>
+<a class="text-link" href="papers/use-38.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/use-42.html">Quantum circuits with mixed states</a></h3>
+<p class="citation">D. Aharonov et al. · <i>STOC 1998</i> 20–30 (1998)</p>
+<a class="text-link" href="papers/use-42.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+</section>
+<section class="field" id="thermodynamics"><h2>Quantum thermodynamics</h2>
+<article><h3><a href="papers/hasegawa-counting.html">Thermodynamic Uncertainty Relation for General Open Quantum Systems</a></h3>
+<p class="citation">Y. Hasegawa · <i>Physical Review Letters</i> 126, 010602 (2021) · <span class="confirmed">Author-confirmed</span></p>
+<a class="text-link" href="papers/hasegawa-counting.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/ishida-hasegawa-moments.html">Quantum-computer-based verification of quantum thermodynamic uncertainty relation</a></h3>
+<p class="citation">N. Ishida and Y. Hasegawa · <i>Physical Review E</i> 112, 034124 (2025) · <span class="confirmed">Author-confirmed</span></p>
+<a class="text-link" href="papers/ishida-hasegawa-moments.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/use-04.html">Thermal Efficiency of Quantum Memory Compression</a></h3>
+<p class="citation">S. P. Loomis and J. P. Crutchfield · <i>Physical Review Letters</i> 125, 020601 (2020)</p>
+<a class="text-link" href="papers/use-04.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/use-32.html">Entropy bounds for quantum processes with initial correlations</a></h3>
+<p class="citation">S. Vinjanampathy and K. Modi · <i>Physical Review A</i> 92, 052310 (2015)</p>
+<a class="text-link" href="papers/use-32.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+</section>
+<section class="field" id="shannon"><h2>Quantum Shannon theory</h2>
+<article><h3><a href="papers/bennett-coherent-feedback.html">The Quantum Reverse Shannon Theorem and Resource Tradeoffs for Simulating Quantum Channels</a></h3>
+<p class="citation">C. H. Bennett et al. · <i>IEEE Transactions on Information Theory</i> 60, 2926–2959 (2014) · <span class="confirmed">Author-confirmed</span></p>
+<a class="text-link" href="papers/bennett-coherent-feedback.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/gour-wilde-merging.html">Entropy of a quantum channel</a></h3>
+<p class="citation">G. Gour and M. M. Wilde · <i>Physical Review Research</i> 3, 023096 (2021) · <span class="confirmed">Author-confirmed</span></p>
+<a class="text-link" href="papers/gour-wilde-merging.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/use-11.html">Identification Via Quantum Channels in the Presence of Prior Correlation and Feedback</a></h3>
+<p class="citation">A. Winter · <i>Lecture Notes in Computer Science</i> 4123, 486–504 (2006)</p>
+<a class="text-link" href="papers/use-11.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/use-12.html">On environment-assisted capacities of quantum channels</a></h3>
+<p class="citation">A. Winter · <i>Markov Processes and Related Fields</i> 13, 297–314 (2007)</p>
+<a class="text-link" href="papers/use-12.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/use-13.html">Quantum Relay Channels</a></h3>
+<p class="citation">U. Pereg · <i>IEEE Transactions on Information Theory</i> 71, 8595–8612 (2025)</p>
+<a class="text-link" href="papers/use-13.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/use-14.html">Public and private resource trade-offs for a quantum channel</a></h3>
+<p class="citation">M. M. Wilde and M.-H. Hsieh · <i>Quantum Information Processing</i> 11, 1465–1501 (2012)</p>
+<a class="text-link" href="papers/use-14.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/use-26.html">Conditional entropy and information of quantum processes</a></h3>
+<p class="citation">S. Das et al. · <i>arXiv</i> 2410.01740v2 (2024)</p>
+<a class="text-link" href="papers/use-26.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/use-27.html">Quantum Broadcast Channels</a></h3>
+<p class="citation">J. Yard et al. · <i>IEEE Transactions on Information Theory</i> 57, 7147–7162 (2011)</p>
+<a class="text-link" href="papers/use-27.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/use-33.html">Minimal Help, Maximal Gain: Environmental Assistance Unlocks Encoding Strength</a></h3>
+<p class="citation">S. R. Chowdhury et al. · <i>arXiv</i> 2509.09340v1 (2025)</p>
+<a class="text-link" href="papers/use-33.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/use-34.html">Private Capacity of Quantum Channels is Not Additive</a></h3>
+<p class="citation">K. Li et al. · <i>Physical Review Letters</i> 103, 120501 (2009)</p>
+<a class="text-link" href="papers/use-34.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/use-35.html">Game-theoretic characterization of antidegradable channels</a></h3>
+<p class="citation">F. Buscemi et al. · <i>Journal of Mathematical Physics</i> 55, 092202 (2014)</p>
+<a class="text-link" href="papers/use-35.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/use-41.html">Energy-constrained two-way assisted private and quantum capacities of quantum channels</a></h3>
+<p class="citation">N. Davis et al. · <i>Physical Review A</i> 97, 062310 (2018)</p>
+<a class="text-link" href="papers/use-41.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/use-47.html">Quantum Broadcast Channel Simulation via Multipartite Convex Splitting</a></h3>
+<p class="citation">H.-C. Cheng et al. · <i>Communications in Mathematical Physics</i> 406, 36 (2025)</p>
+<a class="text-link" href="papers/use-47.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/use-49.html">New One Shot Quantum Protocols With Application to Communication Complexity</a></h3>
+<p class="citation">A. Anshu et al. · <i>IEEE Transactions on Information Theory</i> 62, 7566–7577 (2016)</p>
+<a class="text-link" href="papers/use-49.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+</section>
+<section class="field" id="cryptography"><h2>Quantum cryptography</h2>
+<article><h3><a href="papers/chiesa-quantum-rewinding.html">Post-Quantum Succinct Arguments: Breaking the Quantum Rewinding Barrier</a></h3>
+<p class="citation">A. Chiesa et al. · <i>FOCS 2021</i>, pp. 49–58 (IEEE, 2022) · <span class="confirmed">Author-confirmed</span></p>
+<a class="text-link" href="papers/chiesa-quantum-rewinding.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/use-28.html">Distributed Private Randomness Distillation</a></h3>
+<p class="citation">D. Yang et al. · <i>Physical Review Letters</i> 123, 170501 (2019)</p>
+<a class="text-link" href="papers/use-28.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/use-39.html">Quantum Broadcast Channels with Mutually Confidential Messages</a></h3>
+<p class="citation">P. Belzig et al. · <i>arXiv</i> 2609.26750v1 (2026)</p>
+<a class="text-link" href="papers/use-39.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/use-44.html">Reexamination of quantum bit commitment: The possible and the impossible</a></h3>
+<p class="citation">G. M. D'Ariano et al. · <i>Physical Review A</i> 76, 032328 (2007)</p>
+<a class="text-link" href="papers/use-44.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/use-45.html">Quantum Private Information Retrieval has Linear Communication Complexity</a></h3>
+<p class="citation">Ä. Baumeler and A. Broadbent · <i>Journal of Cryptology</i> 28, 161–175 (2015)</p>
+<a class="text-link" href="papers/use-45.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/use-46.html">On the (Quantum) Communication Complexity of Secure MPC from a Random Oracle</a></h3>
+<p class="citation">Alexander Hoover et al. · <i>arXiv</i> 2611.04052v1 (2026)</p>
+<a class="text-link" href="papers/use-46.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+</section>
+<section class="field" id="measurement"><h2>Quantum measurement and interferometry</h2>
+<article><h3><a href="papers/use-05.html">Channel steering</a></h3>
+<p class="citation">M. Piani · <i>Journal of the Optical Society of America B</i> 32, A1–A7 (2015)</p>
+<a class="text-link" href="papers/use-05.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/use-16.html">Generalization of the geometric phase to completely positive maps</a></h3>
+<p class="citation">M. Ericsson et al. · <i>Physical Review A</i> 67, 020101 (2003)</p>
+<a class="text-link" href="papers/use-16.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/use-17.html">Interference of Quantum Channels</a></h3>
+<p class="citation">D. K. L. Oi · <i>Physical Review Letters</i> 91, 067902 (2003)</p>
+<a class="text-link" href="papers/use-17.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/use-18.html">Quantum speed limit for mixed states using an experimentally realizable metric</a></h3>
+<p class="citation">D. Mondal and A. K. Pati · <i>Physics Letters A</i> 380, 1395–1400 (2016)</p>
+<a class="text-link" href="papers/use-18.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/use-19.html">Enhancing phase retrievability of quantum channels via interferometric coupling</a></h3>
+<p class="citation">K. Liu et al. · <i>Journal of Physics A: Mathematical and Theoretical</i> 59, 445301 (2026)</p>
+<a class="text-link" href="papers/use-19.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/use-20.html">Noise cancellation by superposition of channels and superactivation of quantum capacity: Experimental realization by NMR</a></h3>
+<p class="citation">D. Bhargava et al. · <i>arXiv</i> 2606.10744v1 (2026)</p>
+<a class="text-link" href="papers/use-20.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+</section>
+<section class="field" id="verification"><h2>Quantum complexity and verification</h2>
+<article><h3><a href="papers/use-08.html">Coherent Quantum Channel Discrimination</a></h3>
+<p class="citation">M. M. Wilde · <i>ISIT 2020</i> 1915–1920 (2020)</p>
+<a class="text-link" href="papers/use-08.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/use-09.html">Estimating distinguishability measures on quantum computers</a></h3>
+<p class="citation">S. Rethinasamy et al. · <i>Physical Review A</i> 108, 012409 (2023)</p>
+<a class="text-link" href="papers/use-09.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/use-22.html">On the Hardness of Distinguishing Mixed-State Quantum Computations</a></h3>
+<p class="citation">B. Rosgen and J. Watrous · <i>CCC 2005</i> 344–354 (2005)</p>
+<a class="text-link" href="papers/use-22.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/use-23.html">Additivity and distinguishability of random unitary channels</a></h3>
+<p class="citation">B. Rosgen · <i>Journal of Mathematical Physics</i> 49, 102107 (2008)</p>
+<a class="text-link" href="papers/use-23.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/use-24.html">Two-message quantum interactive proofs and the quantum separability problem</a></h3>
+<p class="citation">P. Hayden et al. · <i>Quantum Information and Computation</i> 14, 384–416 (2014)</p>
+<a class="text-link" href="papers/use-24.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/use-29.html">Quantum computational complexity and symmetry</a></h3>
+<p class="citation">S. Rethinasamy et al. · <i>Canadian Journal of Physics</i> 103, 215–239 (2025)</p>
+<a class="text-link" href="papers/use-29.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/use-50.html">Quantum Proofs</a></h3>
+<p class="citation">T. Vidick and J. Watrous · <i>Foundations and Trends in Theoretical Computer Science</i> 11, 1–215 (2016)</p>
+<a class="text-link" href="papers/use-50.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+</section>
+<section class="field" id="higher-order"><h2>Higher-order quantum processes</h2>
+<article><h3><a href="papers/use-03.html">Measuring Incompatibility and Clustering Quantum Observables with a Quantum Switch</a></h3>
+<p class="citation">N. Gao et al. · <i>Physical Review Letters</i> 130, 170201 (2023)</p>
+<a class="text-link" href="papers/use-03.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/use-36.html">Quantum communication using a quantum switch of quantum switches</a></h3>
+<p class="citation">D. Das and S. Bandyopadhyay · <i>Proceedings of the Royal Society A: Mathematical, Physical and Engineering Sciences</i> 478, 20220231 (2022)</p>
+<a class="text-link" href="papers/use-36.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/use-40.html">Programming with Quantum-Controlled Quantum Channels</a></h3>
+<p class="citation">K. Hirata and T. Tsukada · <i>arXiv</i> 2607.15873v1 (2026)</p>
+<a class="text-link" href="papers/use-40.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+<article><h3><a href="papers/use-43.html">Time-delocalized quantum subsystems and operations: on the existence of processes with indefinite causal structure in quantum mechanics</a></h3>
+<p class="citation">O. Oreshkov · <i>Quantum</i> 3, 206 (2019)</p>
+<a class="text-link" href="papers/use-43.html">Read catalogue entry <span aria-hidden="true">→</span></a></article>
+</section>
+  </div>
+</div></div>
+</main>
+<footer class="wrap foot"><span>Dilation Catalogue</span><a href="#top">Back to top ↑</a></footer>
+<script src="assets/suggest-paper.js"></script>
+</body></html>

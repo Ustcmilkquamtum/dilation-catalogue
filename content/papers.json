@@ -1,0 +1,1183 @@
+[
+  {
+    "slug": "mele-bittel-learning",
+    "review": "manuscript",
+    "field": "quantum-learning",
+    "title": "Learning an unknown quantum channel",
+    "lead": "Mele and Bittel grant a learner access to the environment in their lower-bound proof. Their tomography algorithm prepares each Choi state with an ordinary channel query.",
+    "paper": "Optimal learning of quantum channels in diamond distance",
+    "authors": "Antonio Anna Mele and Lennart Bittel",
+    "shortAuthors": "A. A. Mele and L. Bittel",
+    "journal": "Nature Physics",
+    "publication": "(2026)",
+    "doi": "10.1038/s41567-026-03499-7"
+  },
+  {
+    "slug": "gilyen-petz",
+    "review": "manuscript",
+    "field": "algorithms",
+    "title": "Petz recovery",
+    "description": "The cost of supplying a noise dilation and the cost of Petz recovery on a family of matching channels.",
+    "lead": "For a matching channel and a maximally mixed reference state, one query to the noise implements Petz recovery exactly. At fixed high accuracy, supplying two calls to its dilation takes at least linearly many queries in the dimension in the worst case.",
+    "paper": "Quantum Algorithm for Petz Recovery Channels and Pretty Good Measurements",
+    "authors": "András Gilyén, Seth Lloyd, Iman Marvian, Yihui Quek, and Mark M. Wilde",
+    "shortAuthors": "A. Gilyén et al.",
+    "journal": "Physical Review Letters",
+    "volume": "128",
+    "publication": ", 220502 (2022)",
+    "doi": "10.1103/PhysRevLett.128.220502"
+  },
+  {
+    "slug": "hasegawa-counting",
+    "review": "manuscript",
+    "field": "thermodynamics",
+    "title": "Counting events in the environment",
+    "lead": "Two couplings can induce the same identity channel on the system and give different counts at the detector. The survival activity depends on which coupling the experiment uses.",
+    "paper": "Thermodynamic Uncertainty Relation for General Open Quantum Systems",
+    "authors": "Yoshihiko Hasegawa",
+    "shortAuthors": "Y. Hasegawa",
+    "journal": "Physical Review Letters",
+    "volume": "126",
+    "publication": ", 010602 (2021)",
+    "doi": "10.1103/PhysRevLett.126.010602"
+  },
+  {
+    "slug": "ishida-hasegawa-moments",
+    "review": "manuscript",
+    "field": "thermodynamics",
+    "title": "Measuring survival activity",
+    "lead": "The probability of consecutive zero outcomes gives a moment of the no-count effect. The protocol measures it by alternating a system–environment unitary with its inverse.",
+    "paper": "Quantum-computer-based verification of quantum thermodynamic uncertainty relation",
+    "authors": "Nobumasa Ishida and Yoshihiko Hasegawa",
+    "shortAuthors": "N. Ishida and Y. Hasegawa",
+    "journal": "Physical Review E",
+    "volume": "112",
+    "publication": ", 034124 (2025)",
+    "doi": "10.1103/9xpz-62cw"
+  },
+  {
+    "slug": "bennett-coherent-feedback",
+    "review": "manuscript",
+    "field": "shannon",
+    "title": "Channel simulation with coherent feedback",
+    "lead": "Bob receives the channel output while Alice keeps the environment. A simulation of coherent feedback must preserve the correlations of both outputs with the source reference.",
+    "paper": "The Quantum Reverse Shannon Theorem and Resource Tradeoffs for Simulating Quantum Channels",
+    "authors": "Charles H. Bennett, Igor Devetak, Aram W. Harrow, Peter W. Shor, and Andreas Winter",
+    "shortAuthors": "C. H. Bennett et al.",
+    "journal": "IEEE Transactions on Information Theory",
+    "volume": "60",
+    "publication": ", 2926–2959 (2014)",
+    "doi": "10.1109/TIT.2014.2309968"
+  },
+  {
+    "slug": "gour-wilde-merging",
+    "review": "manuscript",
+    "field": "shannon",
+    "title": "Quantum channel merging",
+    "lead": "A block of broadcast isometries distributes systems to Bob and environments to Eve. The merging rate measures the entanglement they can gain once that block is available.",
+    "paper": "Entropy of a quantum channel",
+    "authors": "Gilad Gour and Mark M. Wilde",
+    "shortAuthors": "G. Gour and M. M. Wilde",
+    "journal": "Physical Review Research",
+    "volume": "3",
+    "publication": ", 023096 (2021)",
+    "doi": "10.1103/PhysRevResearch.3.023096"
+  },
+  {
+    "slug": "chiesa-quantum-rewinding",
+    "review": "manuscript",
+    "field": "cryptography",
+    "title": "Quantum rewinding",
+    "lead": "The repeated game measures whether a response wins and then runs the response unitary in reverse. The same oracle also supplies the forward calls that enter the dilation bound.",
+    "paper": "Post-Quantum Succinct Arguments: Breaking the Quantum Rewinding Barrier",
+    "authors": "Alessandro Chiesa, Fermi Ma, Nicholas Spooner, and Mark Zhandry",
+    "shortAuthors": "A. Chiesa et al.",
+    "shortJournal": "FOCS 2021",
+    "journal": "2021 IEEE 62nd Annual Symposium on Foundations of Computer Science (FOCS)",
+    "publication": ", pp. 49–58 (IEEE, 2022)",
+    "doi": "10.1109/FOCS52979.2021.00014"
+  },
+  {
+    "slug": "use-02",
+    "review": "gpt-assisted",
+    "field": "algorithms",
+    "title": "Synthesizing polynomials in Kraus operators",
+    "lead": "Keeping the Kraus labels coherent allows two histories to add on the same output. The algorithm uses a specified environment basis to give those histories their meaning.",
+    "paper": "Quantum Algorithms for Multivariable Polynomial Transformations: From Efficient Synthesis to Quantum Channel Transformations",
+    "authors": "Zheyu Shen, Yusen Wu, Xiao Yuan, Xiao-Ming Zhang, and Yukun Zhang",
+    "shortAuthors": "Z. Shen et al.",
+    "journal": "arXiv",
+    "publication": "2610.08714v1 (2026)",
+    "url": "https://arxiv.org/abs/2610.08714v1",
+    "sourceVersion": "2610.08714v1",
+    "sourcePassages": [
+      {
+        "file": "main.tex",
+        "lines": [
+          1468
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "use-03",
+    "review": "gpt-assisted",
+    "field": "higher-order",
+    "title": "Measuring noncommutativity with a quantum switch",
+    "lead": "A measurement of the switch control converts the commutator of two Kraus operators into a probability. The gate that prepares this interference is a universal switch.",
+    "paper": "Measuring Incompatibility and Clustering Quantum Observables with a Quantum Switch",
+    "authors": "Ning Gao, Dantong Li, Anchit Mishra, Junchen Yan, Kyrylo Simonov, and Giulio Chiribella",
+    "shortAuthors": "N. Gao et al.",
+    "journal": "Physical Review Letters",
+    "volume": "130",
+    "publication": ", 170201 (2023)",
+    "doi": "10.1103/physrevlett.130.170201",
+    "sourceVersion": "2208.06210v4",
+    "sourcePassages": [
+      {
+        "file": "main.tex",
+        "lines": [
+          197
+        ]
+      }
+    ],
+    "operation": "switch"
+  },
+  {
+    "slug": "use-04",
+    "review": "gpt-assisted",
+    "field": "thermodynamics",
+    "title": "Erasing the work register of a quantum process",
+    "lead": "A general channel implementation leaves an auxiliary register correlated with the system. Erasing that register costs work calculated from the joint output.",
+    "paper": "Thermal Efficiency of Quantum Memory Compression",
+    "authors": "Samuel P. Loomis and James P. Crutchfield",
+    "shortAuthors": "S. P. Loomis and J. P. Crutchfield",
+    "journal": "Physical Review Letters",
+    "volume": "125",
+    "publication": ", 020601 (2020)",
+    "doi": "10.1103/physrevlett.125.020601",
+    "sourceVersion": "1911.00998v1",
+    "sourcePassages": [
+      {
+        "file": "manuscript.tex",
+        "lines": [
+          770
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "use-05",
+    "review": "gpt-assisted",
+    "field": "measurement",
+    "title": "Choosing a channel instrument by measuring its environment",
+    "lead": "A single dilation realizes different instruments of the same channel. The choice of measurement on its environment determines which subchannels Bob sees.",
+    "paper": "Channel steering",
+    "authors": "Marco Piani",
+    "shortAuthors": "M. Piani",
+    "journal": "Journal of the Optical Society of America B",
+    "volume": "32",
+    "publication": ", A1–A7 (2015)",
+    "doi": "10.1364/josab.32.0000a1",
+    "sourceVersion": "1411.0397v1",
+    "sourcePassages": [
+      {
+        "file": "source.tex",
+        "lines": [
+          179
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "use-06",
+    "review": "gpt-assisted",
+    "field": "quantum-learning",
+    "title": "Filtering an environment to estimate gate fidelity",
+    "lead": "The environment of a maximally mixed input contains a spectral subspace used in the fidelity search. Preparing and filtering that state require different operations on the channel implementation.",
+    "paper": "An exponential query advantage in learning a channel property from access to a Stinespring dilation unitary and its inverse",
+    "authors": "Manaki Arihara, Satoshi Yoshida, Natsuto Isogai, Philip Taranto, and Mio Murao",
+    "shortAuthors": "M. Arihara et al.",
+    "journal": "arXiv",
+    "publication": "2609.40001v2 (2026)",
+    "url": "https://arxiv.org/abs/2609.40001v2",
+    "sourceVersion": "2609.40001v2",
+    "sourcePassages": [
+      {
+        "file": "exponential_separation_arXiv_v2.tex",
+        "lines": [
+          179,
+          246,
+          483,
+          570,
+          1050
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "use-07",
+    "review": "gpt-assisted",
+    "field": "quantum-learning",
+    "title": "Certifying a channel with source-code access",
+    "lead": "The source-code tester can call the unitary implementing the unknown channel and reverse it. A tester holding quantum memory and the channel output has a different interface.",
+    "paper": "Strict Hierarchy for Quantum Channel Certification to Unitary",
+    "authors": "Kean Chen, Qisheng Wang, and Zhicheng Zhang",
+    "shortAuthors": "K. Chen et al.",
+    "journal": "53rd International Colloquium on Automata, Languages, and Programming (ICALP 2026)",
+    "shortJournal": "ICALP 2026",
+    "publication": "Article 59 (2026)",
+    "doi": "10.4230/lipics.icalp.2026.59",
+    "sourceVersion": "2604.26900v1",
+    "sourcePassages": [
+      {
+        "file": "main.tex",
+        "lines": [
+          200,
+          582
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "use-08",
+    "review": "gpt-assisted",
+    "field": "verification",
+    "title": "Uncomputing a coherent channel guess",
+    "lead": "The verifier keeps the environment while the prover acts, then reverses the controlled channel implementation. The final measurement tests whether the prover’s guess remains coherent.",
+    "paper": "Coherent Quantum Channel Discrimination",
+    "authors": "Mark M. Wilde",
+    "shortAuthors": "M. M. Wilde",
+    "journal": "2020 IEEE International Symposium on Information Theory (ISIT)",
+    "shortJournal": "ISIT 2020",
+    "publication": "1915–1920 (2020)",
+    "doi": "10.1109/isit44484.2020.9174425",
+    "sourceVersion": "2001.02668v1",
+    "sourcePassages": [
+      {
+        "file": "coh-ch-disc_isit20-actual-sw.tex",
+        "lines": [
+          328,
+          350
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "use-09",
+    "review": "gpt-assisted",
+    "field": "verification",
+    "title": "Channel fidelity and fixed points in interactive proofs",
+    "lead": "A verifier sends the channel environment to a prover. With two competing provers the game estimates channel fidelity. With one prover and an identity comparison it can produce a fixed point.",
+    "paper": "Estimating distinguishability measures on quantum computers",
+    "authors": "Soorya Rethinasamy, Rochisha Agarwal, Kunal Sharma, and Mark M. Wilde",
+    "shortAuthors": "S. Rethinasamy et al.",
+    "journal": "Physical Review A",
+    "volume": "108",
+    "publication": ", 012409 (2023)",
+    "doi": "10.1103/physreva.108.012409",
+    "sourceVersion": "2108.08406v4",
+    "sourcePassages": [
+      {
+        "file": "estimating-dist-measures.tex",
+        "lines": [
+          1124,
+          1146,
+          1547,
+          3207,
+          3275
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "use-11",
+    "review": "gpt-assisted",
+    "field": "shannon",
+    "title": "Adaptive identification with coherent feedback",
+    "lead": "After each transmission the receiver keeps the channel output and the sender gets the environment. The sender uses that environment to prepare the next input.",
+    "paper": "Identification Via Quantum Channels in the Presence of Prior Correlation and Feedback",
+    "authors": "Andreas Winter",
+    "shortAuthors": "A. Winter",
+    "journal": "Lecture Notes in Computer Science",
+    "volume": "4123",
+    "publication": ", 486–504 (2006)",
+    "doi": "10.1007/11889342_27",
+    "sourceVersion": "quant-ph/0403203v4",
+    "sourcePassages": [
+      {
+        "file": "qid.update4.tex",
+        "lines": [
+          874
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "use-12",
+    "review": "gpt-assisted",
+    "field": "shannon",
+    "title": "Environment-assisted quantum error correction",
+    "lead": "A helper measures the channel environments across a block and tells the decoder which recovery to apply. The environment must reach the helper before this classical message exists.",
+    "paper": "On environment-assisted capacities of quantum channels",
+    "authors": "Andreas Winter",
+    "shortAuthors": "A. Winter",
+    "journal": "Markov Processes and Related Fields",
+    "volume": "13",
+    "publication": ", 297–314 (2007)",
+    "url": "https://math-mprf.org/journal/articles/id1120/",
+    "sourceVersion": "quant-ph/0507045v1",
+    "sourcePassages": [
+      {
+        "file": "C-ass.tex",
+        "lines": [
+          243,
+          318,
+          393
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "use-13",
+    "review": "gpt-assisted",
+    "field": "shannon",
+    "title": "Using the destination’s environment as a relay output",
+    "lead": "In an isometric relay channel the destination and the relay receive the two parts of the same coupling. The relay can use its first output to choose its next transmission.",
+    "paper": "Quantum Relay Channels",
+    "authors": "Uzi Pereg",
+    "shortAuthors": "U. Pereg",
+    "journal": "IEEE Transactions on Information Theory",
+    "volume": "71",
+    "publication": ", 8595–8612 (2025)",
+    "doi": "10.1109/tit.2025.3613067",
+    "sourceVersion": "2411.16263v2",
+    "sourcePassages": [
+      {
+        "file": "arXiv_V2.tex",
+        "lines": [
+          369,
+          930,
+          932
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "use-14",
+    "review": "gpt-assisted",
+    "field": "shannon",
+    "title": "Public and private communication through the same isometry",
+    "lead": "Bob receives the channel output and Eve receives the full environment. These two ports determine which correlations a communication code makes public and which it can keep private.",
+    "paper": "Public and private resource trade-offs for a quantum channel",
+    "authors": "Mark M. Wilde and Min-Hsiu Hsieh",
+    "shortAuthors": "M. M. Wilde and M.-H. Hsieh",
+    "journal": "Quantum Information Processing",
+    "volume": "11",
+    "publication": ", 1465–1501 (2012)",
+    "doi": "10.1007/s11128-011-0317-z",
+    "sourceVersion": "1005.3818v1",
+    "sourcePassages": [
+      {
+        "file": "private-dynamic.tex",
+        "lines": [
+          228,
+          300
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "use-15",
+    "review": "gpt-assisted",
+    "field": "algorithms",
+    "title": "A Bell projection inside a communication decoder",
+    "lead": "The Petz-like decoder tests a Bell pair across the channel environment and a local register. Its gate count therefore includes the cost of the coherent channel implementation.",
+    "paper": "Explicit decoders using fixed-point amplitude amplification based on QSVT",
+    "authors": "Takeru Utsumi and Yoshifumi Nakata",
+    "shortAuthors": "T. Utsumi and Y. Nakata",
+    "journal": "Quantum",
+    "volume": "10",
+    "publication": ", 2024 (2026)",
+    "doi": "10.22331/q-2026-03-13-2024",
+    "sourceVersion": "2405.06051v6",
+    "sourcePassages": [
+      {
+        "file": "1_introduction.tex",
+        "lines": [
+          39
+        ]
+      },
+      {
+        "file": "2_preliminaries.tex",
+        "lines": [
+          136,
+          248
+        ]
+      },
+      {
+        "file": "3_main_results.tex",
+        "lines": [
+          396,
+          453
+        ]
+      },
+      {
+        "file": "5_Plikeproof.tex",
+        "lines": [
+          170
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "use-16",
+    "review": "gpt-assisted",
+    "field": "measurement",
+    "title": "Reading a Kraus phase with an environment flip",
+    "lead": "A flip in the reference arm selects one environmental record. The displacement and visibility of the fringe then determine a complex amplitude for that record.",
+    "paper": "Generalization of the geometric phase to completely positive maps",
+    "authors": "Marie Ericsson, Erik Sjöqvist, Johan Brännlund, Daniel K. L. Oi, and Arun K. Pati",
+    "shortAuthors": "M. Ericsson et al.",
+    "journal": "Physical Review A",
+    "volume": "67",
+    "publication": ", 020101 (2003)",
+    "doi": "10.1103/physreva.67.020101",
+    "sourceVersion": "quant-ph/0205160v2",
+    "sourcePassages": [
+      {
+        "file": "cpint03.tex",
+        "lines": [
+          114,
+          162
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "use-17",
+    "review": "gpt-assisted",
+    "field": "measurement",
+    "title": "Interference of two channel implementations",
+    "lead": "With a separate environment in each arm, the paths interfere through the amplitudes for both environments to return to their initial states.",
+    "paper": "Interference of Quantum Channels",
+    "authors": "Daniel K. L. Oi",
+    "shortAuthors": "D. K. L. Oi",
+    "journal": "Physical Review Letters",
+    "volume": "91",
+    "publication": ", 067902 (2003)",
+    "doi": "10.1103/physrevlett.91.067902",
+    "sourceVersion": "quant-ph/0303178v2",
+    "sourcePassages": [
+      {
+        "file": "CPMapInter03.tex",
+        "lines": [
+          155,
+          193,
+          279
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "use-18",
+    "review": "gpt-assisted",
+    "field": "measurement",
+    "title": "Measuring a speed limit on the joint system",
+    "lead": "The interferometer reads a return amplitude of the system and ancilla. The angle extracted from that amplitude enters a speed limit for their specified evolution.",
+    "paper": "Quantum speed limit for mixed states using an experimentally realizable metric",
+    "authors": "Debasis Mondal and Arun Kumar Pati",
+    "shortAuthors": "D. Mondal and A. K. Pati",
+    "journal": "Physics Letters A",
+    "volume": "380",
+    "publication": ", 1395–1400 (2016)",
+    "doi": "10.1016/j.physleta.2016.02.018",
+    "sourceVersion": "1403.5182v1",
+    "sourcePassages": [
+      {
+        "file": "main.tex",
+        "lines": [
+          426,
+          484
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "use-19",
+    "review": "gpt-assisted",
+    "field": "measurement",
+    "title": "Phase retrieval with a common environment basis",
+    "lead": "Matching the Kraus labels in the two arms produces a phase-sensitive cross term. Its dependence on the pairing explains why the experiment specifies a common environment basis.",
+    "paper": "Enhancing phase retrievability of quantum channels via interferometric coupling",
+    "authors": "Kai Liu, Deguang Han, and Omar Nour",
+    "shortAuthors": "K. Liu et al.",
+    "journal": "Journal of Physics A: Mathematical and Theoretical",
+    "volume": "59",
+    "publication": ", 445301 (2026)",
+    "doi": "10.1088/1751-8121/aeb83a",
+    "sourceVersion": "2604.24363v1",
+    "sourcePassages": [
+      {
+        "file": "Enhancing_phase_retrievability_of_quantum_channels_via_interferometric_coupling.tex",
+        "lines": [
+          823,
+          849
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "use-20",
+    "review": "gpt-assisted",
+    "field": "measurement",
+    "title": "Selecting a noise-cancelling output port",
+    "lead": "A control superposes two specified channel implementations. Postselecting the control adds their Kraus amplitudes before the environment is traced out.",
+    "paper": "Noise cancellation by superposition of channels and superactivation of quantum capacity: Experimental realization by NMR",
+    "authors": "Deepika Bhargava, Arijit Chatterjee, Vishal Varma, and T. S. Mahesh",
+    "shortAuthors": "D. Bhargava et al.",
+    "journal": "arXiv",
+    "publication": "2606.10744v1 (2026)",
+    "url": "https://arxiv.org/abs/2606.10744v1",
+    "sourceVersion": "2606.10744v1",
+    "sourcePassages": [
+      {
+        "file": "main.tex",
+        "lines": [
+          119,
+          154,
+          193
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "use-22",
+    "review": "gpt-assisted",
+    "field": "verification",
+    "title": "Converting Close Images into channel distinguishability",
+    "lead": "The reduction exchanges the roles of a circuit’s ordinary output and discarded qubits. Coherence in the retained qubits converts overlap of channel images into a distinguishability signal.",
+    "paper": "On the Hardness of Distinguishing Mixed-State Quantum Computations",
+    "authors": "Bill Rosgen and John Watrous",
+    "shortAuthors": "B. Rosgen and J. Watrous",
+    "journal": "20th Annual IEEE Conference on Computational Complexity (CCC'05)",
+    "shortJournal": "CCC 2005",
+    "publication": "344–354 (2005)",
+    "doi": "10.1109/ccc.2005.21",
+    "sourceVersion": "cs/0407056v1",
+    "sourcePassages": [
+      {
+        "file": "single.tex",
+        "lines": [
+          948,
+          981,
+          1208,
+          1270
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "use-23",
+    "review": "gpt-assisted",
+    "field": "verification",
+    "title": "Compiling a random-unitary approximation",
+    "lead": "A random-unitary compiler acts on a larger input space. On the clean-ancilla subspace its output contains the original channel together with a maximally mixed register.",
+    "paper": "Additivity and distinguishability of random unitary channels",
+    "authors": "Bill Rosgen",
+    "shortAuthors": "B. Rosgen",
+    "journal": "Journal of Mathematical Physics",
+    "volume": "49",
+    "publication": ", 102107 (2008)",
+    "doi": "10.1063/1.2992977",
+    "sourceVersion": "0804.1936v2",
+    "sourcePassages": [
+      {
+        "file": "single.tex",
+        "lines": [
+          294,
+          450,
+          958
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "use-24",
+    "review": "gpt-assisted",
+    "field": "verification",
+    "title": "A separability test on the image of a channel",
+    "lead": "The verifier returns the channel environment to the prover. Acting on that register, the prover can extend the output before the verifier tests permutation symmetry.",
+    "paper": "Two-message quantum interactive proofs and the quantum separability problem",
+    "authors": "Patrick Hayden, Kevin Milner, and Mark M. Wilde",
+    "shortAuthors": "P. Hayden et al.",
+    "journal": "Quantum Information and Computation",
+    "volume": "14",
+    "publication": ", 384–416 (2014)",
+    "doi": "10.26421/qic14.5-6-2",
+    "sourceVersion": "1211.6120v5",
+    "sourcePassages": [
+      {
+        "file": "separability.tex",
+        "lines": [
+          975,
+          1017,
+          1721,
+          1752,
+          1805
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "use-26",
+    "review": "gpt-assisted",
+    "field": "shannon",
+    "title": "Merging one output of a bipartite channel",
+    "lead": "Ash sends her share to Eve while Bob keeps his output. The merging criterion preserves their correlations with a reference across the entire transmission block.",
+    "paper": "Conditional entropy and information of quantum processes",
+    "authors": "Siddhartha Das, Kaumudibikash Goswami, and Vivek Pandey",
+    "shortAuthors": "S. Das et al.",
+    "journal": "arXiv",
+    "publication": "2410.01740v2 (2024)",
+    "url": "https://arxiv.org/abs/2410.01740v2",
+    "sourceVersion": "2410.01740v2",
+    "sourcePassages": [
+      {
+        "file": "output.tex",
+        "lines": [
+          1137
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "use-27",
+    "review": "gpt-assisted",
+    "field": "shannon",
+    "title": "Distributing EPR and GHZ entanglement",
+    "lead": "An isometric broadcast sends the ordinary channel output to Bob and the complementary output to Charlie. Their decoders use both shares to establish two kinds of entanglement.",
+    "paper": "Quantum Broadcast Channels",
+    "authors": "Jon Yard, Patrick Hayden, and Igor Devetak",
+    "shortAuthors": "J. Yard et al.",
+    "journal": "IEEE Transactions on Information Theory",
+    "volume": "57",
+    "publication": ", 7147–7162 (2011)",
+    "doi": "10.1109/tit.2011.2165811",
+    "sourceVersion": "quant-ph/0603098v2",
+    "sourcePassages": [
+      {
+        "file": "bcast-IEEE-final4.tex",
+        "lines": [
+          254,
+          912,
+          968
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "use-28",
+    "review": "gpt-assisted",
+    "field": "cryptography",
+    "title": "Private randomness from a trusted server",
+    "lead": "A trusted sender prepares the channel input, Bob receives the system, and Eve holds the environment. Bob’s randomness is required to be private from each of the other parties individually.",
+    "paper": "Distributed Private Randomness Distillation",
+    "authors": "Dong Yang, Karol Horodecki, and Andreas Winter",
+    "shortAuthors": "D. Yang et al.",
+    "journal": "Physical Review Letters",
+    "volume": "123",
+    "publication": ", 170501 (2019)",
+    "doi": "10.1103/physrevlett.123.170501",
+    "sourceVersion": "1803.09989v4",
+    "sourcePassages": [
+      {
+        "file": "randomness.26Sep19.tex",
+        "lines": [
+          449,
+          1836
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "use-29",
+    "review": "gpt-assisted",
+    "field": "verification",
+    "title": "Testing whether a channel image approaches a state",
+    "lead": "The Close Image problem supplies two circuits, one for a channel extension and one for a purification of a specified state. The optimization compares a channel output to that state.",
+    "paper": "Quantum computational complexity and symmetry",
+    "authors": "Soorya Rethinasamy, Margarite L. LaBorde, and Mark M. Wilde",
+    "shortAuthors": "S. Rethinasamy et al.",
+    "journal": "Canadian Journal of Physics",
+    "volume": "103",
+    "publication": ", 215–239 (2025)",
+    "doi": "10.1139/cjp-2023-0260",
+    "sourceVersion": "2309.10081v2",
+    "sourcePassages": [
+      {
+        "file": "main.tex",
+        "lines": [
+          514,
+          542
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "use-32",
+    "review": "gpt-assisted",
+    "field": "thermodynamics",
+    "title": "The entropy of a physical intervention",
+    "lead": "The implementation of an intervention leaves an ancilla correlated with the system. Keeping that ancilla changes the entropy balance for a system initially correlated with a bath.",
+    "paper": "Entropy bounds for quantum processes with initial correlations",
+    "authors": "Sai Vinjanampathy and Kavan Modi",
+    "shortAuthors": "S. Vinjanampathy and K. Modi",
+    "journal": "Physical Review A",
+    "volume": "92",
+    "publication": ", 052310 (2015)",
+    "doi": "10.1103/physreva.92.052310",
+    "sourceVersion": "1405.6140v2",
+    "sourcePassages": [
+      {
+        "file": "20151015-HSI.tex",
+        "lines": [
+          102,
+          122,
+          169
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "use-33",
+    "review": "gpt-assisted",
+    "field": "shannon",
+    "title": "Decoding with separate system and environment measurements",
+    "lead": "A receiver and an environment observer measure their own outputs. Combining the two outcomes can distinguish encodings that the receiver's system alone merges.",
+    "paper": "Minimal Help, Maximal Gain: Environmental Assistance Unlocks Encoding Strength",
+    "authors": "Snehasish Roy Chowdhury, Sutapa Saha, Subhendu B. Ghosh, Ranendu Adhikary, and Tamal Guha",
+    "shortAuthors": "S. R. Chowdhury et al.",
+    "journal": "arXiv",
+    "publication": "2509.09340v1 (2025)",
+    "url": "https://arxiv.org/abs/2509.09340v1",
+    "sourceVersion": "2509.09340v1",
+    "sourcePassages": [
+      {
+        "file": "main.tex",
+        "lines": [
+          193,
+          328,
+          345,
+          401
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "use-34",
+    "review": "gpt-assisted",
+    "field": "shannon",
+    "title": "Unlocking a scrambled channel environment",
+    "lead": "A scrambling operation hides the environment at the receiver. In the successful branch of a separate erasure channel, the receiver learns the key and reverses the scrambling.",
+    "paper": "Private Capacity of Quantum Channels is Not Additive",
+    "authors": "Ke Li, Andreas Winter, XuBo Zou, and GuangCan Guo",
+    "shortAuthors": "K. Li et al.",
+    "journal": "Physical Review Letters",
+    "volume": "103",
+    "publication": ", 120501 (2009)",
+    "doi": "10.1103/physrevlett.103.120501",
+    "sourceVersion": "0903.4308v2",
+    "sourcePassages": [
+      {
+        "file": "C_p_nonadd.8jul09aw-PRL-final+AM.tex",
+        "lines": [
+          402,
+          431,
+          507,
+          565,
+          825
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "use-35",
+    "review": "gpt-assisted",
+    "field": "shannon",
+    "title": "Antidegradability as a guessing game",
+    "lead": "The eavesdropper plays with the channel's complementary output. For an antidegradable channel that output is sufficient to simulate the receiver's strategy.",
+    "paper": "Game-theoretic characterization of antidegradable channels",
+    "authors": "Francesco Buscemi, Nilanjana Datta, and Sergii Strelchuk",
+    "shortAuthors": "F. Buscemi et al.",
+    "journal": "Journal of Mathematical Physics",
+    "volume": "55",
+    "publication": ", 092202 (2014)",
+    "doi": "10.1063/1.4895918",
+    "sourceVersion": "1404.0277v2",
+    "sourcePassages": [
+      {
+        "file": "ad_last_resub.tex",
+        "lines": [
+          169,
+          200,
+          219,
+          349
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "use-36",
+    "review": "gpt-assisted",
+    "field": "higher-order",
+    "title": "Two quantum switches in a coherently controlled order",
+    "lead": "One qubit controls the calls inside the two switches. A second controls which switch acts first. The inner operation must preserve its control until the two switches have been composed.",
+    "paper": "Quantum communication using a quantum switch of quantum switches",
+    "authors": "Debarshi Das and Somshubhro Bandyopadhyay",
+    "shortAuthors": "D. Das and S. Bandyopadhyay",
+    "journal": "Proceedings of the Royal Society A: Mathematical, Physical and Engineering Sciences",
+    "volume": "478",
+    "publication": ", 20220231 (2022)",
+    "doi": "10.1098/rspa.2022.0231",
+    "sourceVersion": "2111.08266v3",
+    "sourcePassages": [
+      {
+        "file": "Das-Bandyopadhyay-PRSA-02.tex",
+        "lines": [
+          274,
+          297
+        ]
+      }
+    ],
+    "operation": "switch"
+  },
+  {
+    "slug": "use-37",
+    "review": "gpt-assisted",
+    "field": "algorithms",
+    "title": "Reading the environments of successive channels",
+    "lead": "A fresh ancilla records the Kraus outcome of each simulated channel. Measuring the whole record resolves transitions that are summed when the circuit returns only the system.",
+    "paper": "Quantum Simulation of Quantum Channels and Applications",
+    "authors": "Lúcio S. Fassarella",
+    "shortAuthors": "L. S. Fassarella",
+    "journal": "arXiv",
+    "publication": "2611.12784v2 (2026)",
+    "url": "https://arxiv.org/abs/2611.12784v2",
+    "sourceVersion": "2611.12784v2",
+    "sourcePassages": [
+      {
+        "file": "sqc_pra.tex",
+        "lines": [
+          319,
+          431,
+          512,
+          567,
+          606
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "use-38",
+    "review": "gpt-assisted",
+    "field": "algorithms",
+    "title": "Completing a Kraus column at low time–energy cost",
+    "lead": "The Kraus matrices specify the first columns of a larger unitary. Completing the remaining columns gives a concrete implementation whose eigenphases bound the channel's time–energy cost.",
+    "paper": "Time-energy measure for quantum processes",
+    "authors": "Chi-Hang Fred Fung and H. F. Chau",
+    "shortAuthors": "C.-H. F. Fung and H. F. Chau",
+    "journal": "Physical Review A",
+    "volume": "88",
+    "publication": ", 012307 (2013)",
+    "doi": "10.1103/physreva.88.012307",
+    "sourceVersion": "1305.5776v2",
+    "sourcePassages": [
+      {
+        "file": "eff_unitary_v08_rc.tex",
+        "lines": [
+          168,
+          344,
+          915
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "use-39",
+    "review": "gpt-assisted",
+    "field": "cryptography",
+    "title": "Two confidential messages on a broadcast channel",
+    "lead": "The unintended receiver and the channel environment can pool their outputs. A secrecy criterion for either message must therefore retain correlations between these two systems.",
+    "paper": "Quantum Broadcast Channels with Mutually Confidential Messages",
+    "authors": "Paula Belzig, Sukanya Ghosal, Farzin Salek, and Graeme Smith",
+    "shortAuthors": "P. Belzig et al.",
+    "journal": "arXiv",
+    "publication": "2609.26750v1 (2026)",
+    "url": "https://arxiv.org/abs/2609.26750v1",
+    "sourceVersion": "2609.26750v1",
+    "sourcePassages": [
+      {
+        "file": "likelihood_marton_confidential.tex",
+        "lines": [
+          2670,
+          2721
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "use-40",
+    "review": "gpt-assisted",
+    "field": "higher-order",
+    "title": "Compiling a quantum switch from its arguments",
+    "lead": "A quantum conditional places two function calls in opposite orders. The compiler realizes the term by bringing the unitary implementations of both arguments into the conditional.",
+    "paper": "Programming with Quantum-Controlled Quantum Channels",
+    "authors": "Kengo Hirata and Takeshi Tsukada",
+    "shortAuthors": "K. Hirata and T. Tsukada",
+    "journal": "arXiv",
+    "publication": "2607.15873v1 (2026)",
+    "url": "https://arxiv.org/abs/2607.15873v1",
+    "sourceVersion": "2607.15873v1",
+    "sourcePassages": [
+      {
+        "file": "arxiv.tex",
+        "lines": [
+          1438,
+          2701,
+          2763
+        ]
+      }
+    ],
+    "operation": "switch"
+  },
+  {
+    "slug": "use-41",
+    "review": "gpt-assisted",
+    "field": "shannon",
+    "title": "Giving a squashing channel access to the environment",
+    "lead": "Eve acts on the environment while the receiver keeps the transmitted system. The correlations that survive her operation determine the squashed entanglement in the capacity bound.",
+    "paper": "Energy-constrained two-way assisted private and quantum capacities of quantum channels",
+    "authors": "Noah Davis, Maksim E. Shirokov, and Mark M. Wilde",
+    "shortAuthors": "N. Davis et al.",
+    "journal": "Physical Review A",
+    "volume": "97",
+    "publication": ", 062310 (2018)",
+    "doi": "10.1103/physreva.97.062310",
+    "sourceVersion": "1801.08102v1",
+    "sourcePassages": [
+      {
+        "file": "EngConstrained2wayAstPrivQCapforQChannels.tex",
+        "lines": [
+          370
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "use-42",
+    "review": "gpt-assisted",
+    "field": "algorithms",
+    "title": "Reversing a probabilistic subroutine",
+    "lead": "A compiler copies a subroutine's answer and runs its unitary implementation backwards. Keeping the workspace during that reversal is what makes an intermediate nonunitary gate a coherent circuit resource.",
+    "paper": "Quantum circuits with mixed states",
+    "authors": "Dorit Aharonov, Alexei Kitaev, and Noam Nisan",
+    "shortAuthors": "D. Aharonov et al.",
+    "journal": "Proceedings of the Thirtieth Annual ACM Symposium on Theory of Computing",
+    "shortJournal": "STOC 1998",
+    "publication": "20–30 (1998)",
+    "doi": "10.1145/276698.276708",
+    "sourceVersion": "quant-ph/9806029v1",
+    "sourcePassages": [
+      {
+        "file": "stoc.tex",
+        "lines": [
+          782,
+          796,
+          819,
+          901,
+          930
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "use-43",
+    "review": "gpt-assisted",
+    "field": "higher-order",
+    "title": "Testing a quantum operation spread across two times",
+    "lead": "Alice's input subsystem can be assembled from wires at different times. The laboratory can test her coherent operation by preparing that input, including her auxiliary system, and measuring the joint output.",
+    "paper": "Time-delocalized quantum subsystems and operations: on the existence of processes with indefinite causal structure in quantum mechanics",
+    "authors": "Ognyan Oreshkov",
+    "shortAuthors": "O. Oreshkov",
+    "journal": "Quantum",
+    "volume": "3",
+    "publication": ", 206 (2019)",
+    "doi": "10.22331/q-2019-12-02-206",
+    "sourceVersion": "1801.07594v4",
+    "sourcePassages": [
+      {
+        "file": "Time-delocalized_quantum_subsystems_and_operations_Quantum.tex",
+        "lines": [
+          190,
+          253,
+          279
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "use-44",
+    "review": "gpt-assisted",
+    "field": "cryptography",
+    "title": "Keeping a bit commitment coherent",
+    "lead": "Alice sends the honest commitment messages while retaining a purification of her private strategy. That memory lets her choose how to open the commitment.",
+    "paper": "Reexamination of quantum bit commitment: The possible and the impossible",
+    "authors": "Giacomo Mauro D’Ariano, Dennis Kretschmann, Dirk Schlingemann, and Reinhard F. Werner",
+    "shortAuthors": "G. M. D'Ariano et al.",
+    "journal": "Physical Review A",
+    "volume": "76",
+    "publication": ", 032328 (2007)",
+    "doi": "10.1103/physreva.76.032328",
+    "sourceVersion": "quant-ph/0605224v2",
+    "sourcePassages": [
+      {
+        "file": "qbc_PRA_13.tex",
+        "lines": [
+          1366,
+          1419,
+          2029
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "use-45",
+    "review": "gpt-assisted",
+    "field": "cryptography",
+    "title": "The final view of a purified server",
+    "lead": "A private information retrieval protocol can deliver the correct answer while its server keeps every workspace. The privacy test includes that workspace together with its correlations with the input reference.",
+    "paper": "Quantum Private Information Retrieval has Linear Communication Complexity",
+    "authors": "Ämin Baumeler and Anne Broadbent",
+    "shortAuthors": "Ä. Baumeler and A. Broadbent",
+    "journal": "Journal of Cryptology",
+    "volume": "28",
+    "publication": ", 161–175 (2015)",
+    "doi": "10.1007/s00145-014-9180-2",
+    "sourceVersion": "1304.5490v2",
+    "sourcePassages": [
+      {
+        "file": "jofc.tex",
+        "lines": [
+          195,
+          249,
+          321,
+          589
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "use-46",
+    "review": "gpt-assisted",
+    "field": "cryptography",
+    "title": "A coalition’s view after each round",
+    "lead": "Purifying the local steps preserves every message in a multiparty protocol. It also gives the corrupted parties a record that the security simulation must reproduce after each round.",
+    "paper": "On the (Quantum) Communication Complexity of Secure MPC from a Random Oracle",
+    "authors": "Alexander Hoover, Giuseppe Persiano, and Kevin Yeo",
+    "shortAuthors": "Alexander Hoover et al.",
+    "journal": "arXiv",
+    "publication": "2611.04052v1 (2026)",
+    "url": "https://arxiv.org/abs/2611.04052v1",
+    "sourceVersion": "2611.04052v1",
+    "sourcePassages": [
+      {
+        "file": "02-prelim.tex",
+        "lines": [
+          94,
+          117,
+          323
+        ]
+      },
+      {
+        "file": "app_prelim.tex",
+        "lines": [
+          20
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "use-47",
+    "review": "gpt-assisted",
+    "field": "shannon",
+    "title": "Splitting a broadcast output between two receivers",
+    "lead": "The sender applies the broadcast isometry locally and keeps its environment. State splitting then distributes the two receiver outputs while preserving their correlations with a reference.",
+    "paper": "Quantum Broadcast Channel Simulation via Multipartite Convex Splitting",
+    "authors": "Hao-Chung Cheng, Li Gao, and Mario Berta",
+    "shortAuthors": "H.-C. Cheng et al.",
+    "journal": "Communications in Mathematical Physics",
+    "volume": "406",
+    "publication": ", 36 (2025)",
+    "doi": "10.1007/s00220-024-05191-4",
+    "sourceVersion": "2304.12056v2",
+    "sourcePassages": [
+      {
+        "file": "main.tex",
+        "lines": [
+          1997
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "use-49",
+    "review": "gpt-assisted",
+    "field": "shannon",
+    "title": "Compressing a state with channel side information",
+    "lead": "Bob already holds the channel output of Alice’s state. A shared Stinespring representation lets him convert a reconstructed joint state back into her input.",
+    "paper": "New One Shot Quantum Protocols With Application to Communication Complexity",
+    "authors": "Anurag Anshu, Rahul Jain, Priyanka Mukhopadhyay, Ala Shayeghi, and Penghui Yao",
+    "shortAuthors": "A. Anshu et al.",
+    "journal": "IEEE Transactions on Information Theory",
+    "volume": "62",
+    "publication": ", 7566–7577 (2016)",
+    "doi": "10.1109/tit.2016.2616125",
+    "sourceVersion": "1404.1366v4",
+    "sourcePassages": [
+      {
+        "file": "q-br-compress.tex",
+        "lines": [
+          212,
+          334,
+          702
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "use-50",
+    "review": "gpt-assisted",
+    "field": "verification",
+    "title": "Testing both halves of an interactive proof",
+    "lead": "A verifier receives a claimed midpoint of a computation and checks one half at random. Checking the earlier half requires reversing the gates on its private memory and the returned messages.",
+    "paper": "Quantum Proofs",
+    "authors": "Thomas Vidick and John Watrous",
+    "shortAuthors": "T. Vidick and J. Watrous",
+    "journal": "Foundations and Trends in Theoretical Computer Science",
+    "volume": "11",
+    "publication": ", 1–215 (2016)",
+    "doi": "10.1561/0400000068",
+    "sourceVersion": "1610.01664v1",
+    "sourcePassages": [
+      {
+        "file": "QIP_survey_arXiv.tex",
+        "lines": [
+          4413,
+          4925,
+          4979
+        ]
+      }
+    ]
+  }
+]
