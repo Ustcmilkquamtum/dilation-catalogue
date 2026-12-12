@@ -1,6 +1,27 @@
 # Dilation Catalogue
 
-## New proof · 12 December 2026
+## Version 4 submitted to arXiv · December 12, 2026
+
+**[Read the submitted manuscript (PDF, 55 pages)](https://ustcmilkquamtum.github.io/dilation-catalogue/v4/2611.10615v4.pdf)** · [LaTeX source (ZIP)](https://ustcmilkquamtum.github.io/dilation-catalogue/v4/2611.10615v4-source.zip) · [arXiv record](https://arxiv.org/abs/2611.10615) · [Browse the catalogue](https://ustcmilkquamtum.github.io/dilation-catalogue/#fields)
+
+**Simulating the quantum switch and Stinespring dilation with quantum circuits is too inefficient to be possible**  
+Caisheng Cheng · arXiv:2611.10615v4
+
+> **Submitted to arXiv on Saturday, December 12, 2026** at **11:36 in Vienna (CET)** · 05:36 US Eastern (EST) · 10:36 UTC.  
+> **Expected on arXiv on Tuesday, December 15, 2026** at 02:00 in Vienna (01:00 UTC), corresponding to Monday, December 14 at 20:00 US Eastern (EST). The full submitted paper is available here now.
+
+### What v4 settles
+
+We believe this is the **first work to settle the optimal query complexity of approximation for both tasks**. For every fixed $0 < \varepsilon < 1/2$, the optimal worst-case cost is $\Theta(d^2)$ ordinary channel queries in each case, where $d$ is the system dimension.
+
+- **Quantum switch.** A single circuit must reproduce the switch for every pair of unknown channels. [Theorem 2](https://ustcmilkquamtum.github.io/dilation-catalogue/v4/2611.10615v4.pdf#page=4) gives the optimal total number of queries to the pair.
+- **Stinespring dilation.** The circuit must supply two successive uses of the same random dilation of an unknown channel. The second input may depend on the first output, including its environment. [Corollary S4.1](https://ustcmilkquamtum.github.io/dilation-catalogue/v4/2611.10615v4.pdf#page=51) gives the matching bounds for this joint task.
+
+[Version 3](https://arxiv.org/abs/2611.10615v3) left a gap between a linear lower bound and a quadratic upper bound. Version 4 closes it with a [quadratic lower bound](https://ustcmilkquamtum.github.io/dilation-catalogue/v4/2611.10615v4.pdf#page=35).
+
+Earlier versions also proved that no finite number of ordinary queries suffices for exact universal simulation of either task. The [applications in five fields](https://ustcmilkquamtum.github.io/dilation-catalogue/v4/2611.10615v4.pdf#page=50) trace the cost of supplying dilation access in quantum learning, quantum algorithms and error correction, quantum thermodynamics, quantum Shannon theory, and quantum cryptography. We believe that coherent control of channel order and direct access to the channel environment are **two manifestations of a new form of quantum advantage**.
+
+## Original proof and required attribution · December 12, 2026
 
 **[Optimal query complexity of quantum switch simulation and sequential Stinespring dilation](https://ustcmilkquamtum.github.io/dilation-catalogue/optimality/)** · Caisheng Cheng
 
@@ -10,7 +31,7 @@ At each fixed error $0 < \varepsilon < 1/2$, both simulating the quantum switch 
 
 [Full proof (PDF)](docs/optimality/optimality.pdf) · [LaTeX source](docs/optimality/optimality-source.zip) · [BibTeX](docs/optimality/cite.bib)
 
-This proof was developed in discussions with ChatGPT, which contributed to the derivation, checking and writing of the argument. We expect the next arXiv announcement on Monday, 14 December at 8 p.m. US Eastern time, corresponding to Tuesday, 15 December at 2 a.m. in Vienna.
+This proof was developed in discussions with ChatGPT, which contributed to the derivation, checking and writing of the argument. The submitted v4 manuscript contains the revised proof in Section S3.D and the dilation result in Section S4.
 
 ## Research catalogue
 
@@ -22,7 +43,9 @@ Each entry points to the operation in the original paper, explains which query b
 
 ## A note from the author
 
-I have personally verified only the seven applications discussed in the Letter and its [Supplemental Material](docs/sources/supplement.pdf). These are marked **Author-confirmed** in the field index. I wrote the other 43 entries with assistance from GPT. They may contain errors. If you spot a mistake, please email me at [ccs112202@mail.ustc.edu.cn](mailto:ccs112202@mail.ustc.edu.cn?subject=Dilation%20Catalogue%20correction) with the entry title and the passage or equation in question.
+I have personally verified only the seven applications discussed in the Letter and its [Supplemental Material](https://ustcmilkquamtum.github.io/dilation-catalogue/v4/2611.10615v4.pdf#page=50). These are marked **Author-confirmed** in the field index. I wrote the other 43 entries with assistance from GPT. They may contain errors. If you spot a mistake, please email me at [ccs112202@mail.ustc.edu.cn](mailto:ccs112202@mail.ustc.edu.cn?subject=Dilation%20Catalogue%20correction) with the entry title and the passage or equation in question.
+
+The individual catalogue entries still use the [v3 supplement](docs/sources/supplement.pdf) for their original equation and page numbers.
 
 ## Suggest a paper
 

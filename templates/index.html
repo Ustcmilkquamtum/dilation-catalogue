@@ -3,29 +3,56 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="A research catalogue of how quantum information protocols use channel dilations and what it costs to supply them.">
+  <meta name="description" content="Version 4 submitted to arXiv. Read the full manuscript on optimal query bounds for the quantum switch and Stinespring dilation, and explore 50 applications.">
   <title>Applications of channel dilations · Dilation Catalogue</title>
   <link rel="stylesheet" href="assets/catalogue.css">
-  <link rel="stylesheet" href="assets/optimality.css">
+  <link rel="stylesheet" href="assets/optimality.css?v=4">
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="wrap mast-inner">
   <a class="brand" href="index.html"><span class="mark" aria-hidden="true">𝒱</span>Dilation Catalogue</a>
-  <nav aria-label="Main"><a class="here" href="#fields">Field index</a><a href="sources/supplement.pdf#page=31">Supplement <span aria-hidden="true">↗</span></a></nav>
+  <nav aria-label="Main"><a class="here" href="#fields">Field index</a><a href="v4/2611.10615v4.pdf#page=9">v4 Supplement <span aria-hidden="true">↗</span></a></nav>
 </div></header>
 <main id="main">
-<section class="announcement" aria-labelledby="result">
+<section class="release" id="v4" aria-labelledby="v4-title">
+  <div class="wrap release-grid">
+    <div class="release-intro">
+      <p class="release-status"><strong>v4 submitted to arXiv</strong><span>Caisheng Cheng · <a href="https://arxiv.org/abs/2611.10615">arXiv:2611.10615</a></span></p>
+      <h2 id="v4-title"><a href="v4/2611.10615v4.pdf">Simulating the quantum switch and Stinespring dilation with quantum circuits is too inefficient to be possible</a></h2>
+    </div>
+    <div class="release-downloads">
+      <a class="paper-pdf" href="v4/2611.10615v4.pdf">Read v4 <span>PDF · 55 pages ↗</span></a>
+      <a href="v4/2611.10615v4-source.zip" download>LaTeX source (ZIP)</a>
+    </div>
+    <div class="release-calendar">
+      <div>
+        <p class="dateline">Submitted to arXiv</p>
+        <p><time datetime="2026-12-12T11:36:00+01:00">Saturday, December 12, 2026</time></p>
+        <p>11:36 Vienna (CET) · 05:36 US Eastern (EST) · 10:36 UTC</p>
+      </div>
+      <div>
+        <p class="dateline">Expected on arXiv</p>
+        <p><time datetime="2026-12-15T02:00:00+01:00">Tuesday, December 15, 2026</time></p>
+        <p>02:00 Vienna (CET) · 01:00 UTC<br>Monday, December 14 at 20:00 US Eastern (EST)</p>
+      </div>
+    </div>
+    <div class="release-results">
+      <h3>What v4 settles</h3>
+      <p>We believe this is the <strong>first work to settle both approximation problems</strong>. At every fixed error 0 &lt; ε &lt; 1/2, the optimal worst-case cost is <strong>Θ(<i>d</i>²) ordinary queries</strong> for both <a href="v4/2611.10615v4.pdf#page=35">simulating the quantum switch</a> and <a href="v4/2611.10615v4.pdf#page=51">supplying two successive uses of the same random Stinespring dilation</a>. Our new quadratic lower bound closes the gap left in <a href="https://arxiv.org/abs/2611.10615v3">v3</a>.</p>
+    </div>
+  </div>
+</section>
+<section class="release-context" aria-labelledby="earlier-title">
   <div class="wrap">
     <div>
-      <p class="dateline">New proof · 12 December 2026 · Caisheng Cheng</p>
-      <h2 id="result"><a href="optimality/index.html">The optimal query cost is Θ(<i>d</i>²)</a></h2>
-      <p>This bound holds for simulating the quantum switch and for supplying two sequential uses of the same random Stinespring dilation at any fixed error 0 &lt; ε &lt; 1/2.</p>
-      <p class="source-line">Developed in discussions with ChatGPT. If you use this proof, <a href="optimality/index.html#cite">credit the author and cite both sources</a>.</p>
+      <h2 id="earlier-title">Exact impossibility and quantum advantage</h2>
+      <p>Our earlier versions showed that no finite number of ordinary queries suffices to implement either task exactly for all input channels. We trace the cost of dilation access through <a href="v4/2611.10615v4.pdf#page=50">seven applications across five fields</a>. We believe that coherent control of channel order and direct access to the channel environment are two manifestations of a new form of quantum advantage.</p>
     </div>
-    <div class="proof-links">
-      <a href="optimality/optimality.pdf">Read the proof <span aria-hidden="true">↗</span></a>
-      <a href="optimality/index.html">Theorems and sources</a>
+    <div class="proof-archive">
+      <h2><a href="optimality/index.html">Original proof · December 12, 2026</a></h2>
+      <p>Developed in discussions with ChatGPT. If you use this proof, <a href="optimality/index.html#cite">credit the author and cite both sources</a>.</p>
+      <p><a href="optimality/optimality.pdf">Proof PDF ↗</a> · <a href="optimality/index.html">Theorems and sources</a></p>
     </div>
   </div>
 </section>
@@ -56,6 +83,7 @@
   <div class="wrap">
     <h2 id="author-note-title">A note from the author</h2>
     <p>I have personally verified only the seven applications discussed in the Letter and its Supplemental Material. These are marked <strong>Author-confirmed</strong> in the field index. I wrote the other 43 entries with assistance from GPT. They may contain errors. If you spot a mistake, please email me at <a href="mailto:ccs112202@mail.ustc.edu.cn?subject=Dilation%20Catalogue%20correction">ccs112202@mail.ustc.edu.cn</a> with the entry title and the passage or equation in question.</p>
+    <p>The catalogue entries retain the page and equation numbers of the <a href="sources/supplement.pdf#page=31">v3 supplement</a>. The revised proofs are in <a href="v4/2611.10615v4.pdf#page=50">Section S4 of v4</a>.</p>
   </div>
 </section>
 <div class="index-band" id="fields"><div class="wrap index-layout">

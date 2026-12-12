@@ -5,6 +5,52 @@
 .announcement p {max-width:78ch; margin:0}
 .announcement .source-line {margin-top:.7rem; color:#f1d9e3; font-size:.91rem}
 .dateline {text-transform:uppercase; letter-spacing:.105em; font:650 .75rem/1.5 var(--sans); color:var(--berry)}
+.release {background:var(--berry-dark); color:var(--paper)}
+.release-grid {display:grid; grid-template-columns:minmax(0,1.75fr) minmax(305px,1fr); grid-template-areas:"intro calendar" "links calendar" "results results"; gap:1.35rem clamp(2rem,5vw,5rem); padding-block:clamp(1.55rem,3vw,2.7rem)}
+.release-intro {grid-area:intro}
+.release-status,.release-downloads {display:flex; flex-wrap:wrap; align-items:center; gap:.75rem 1.3rem}
+.release-status {color:#f7dce8; font-size:.92rem}
+.release-status strong {display:inline-block; background:#fcead0; color:#4c1b30; border-radius:3px; font-size:.79rem; line-height:1.45; text-transform:uppercase; letter-spacing:.08em; padding:.36rem .7rem}
+.release h2 {font:500 clamp(1.8rem,2.65vw,2.55rem)/1.12 var(--serif); letter-spacing:-.016em; text-wrap:pretty; margin-top:1rem}
+.release h2 a {text-decoration:none}
+.release a:hover {color:#ffead0; text-decoration:underline}
+.release a:focus-visible {outline-color:#ffead0}
+.release-downloads {grid-area:links; font-size:.94rem; font-weight:600}
+.release .paper-pdf {display:inline-flex; align-items:baseline; gap:.9rem; font-weight:700; background:var(--paper); color:var(--berry-dark); border-radius:4px; padding:.65rem 1.1rem; font-size:1.04rem; text-decoration:none}
+.paper-pdf span {font-size:.82rem; font-weight:550}
+.release .paper-pdf:hover {background:#ffead0; color:var(--berry-dark)}
+.release-calendar {grid-area:calendar; align-self:stretch; display:flex; flex-direction:column; justify-content:center; gap:1.3rem; padding-left:clamp(1.65rem,3vw,3rem); border-left:1px solid #ffffff50; font-size:.95rem; color:#f9e6ec; font-variant-numeric:tabular-nums; text-wrap:pretty}
+.release-calendar .dateline {color:#ffd6aa}
+.release-calendar time {display:block; color:var(--paper); margin:.23rem 0 .35rem; font:500 clamp(1.23rem,1.65vw,1.56rem)/1.25 var(--serif)}
+.release-results {grid-area:results; border-top:1px solid #ffffff50; padding-top:1.15rem; display:grid; grid-template-columns:auto 1fr; gap:.65rem 2rem; font-size:1rem; line-height:1.58}
+.release-results h3 {font:500 1.55rem/1.2 var(--serif); color:#ffd6aa}
+.release-results a {text-decoration-color:#deb2c3}
+.release-context {background:#f6edef; border-bottom:1px solid var(--line)}
+.release-context .wrap {display:grid; grid-template-columns:minmax(0,1.75fr) minmax(305px,1fr); gap:1.3rem clamp(2rem,5vw,5rem); padding-block:1.55rem; font-size:.96rem; line-height:1.54}
+.release-context h2 {font:600 1.25rem/1.25 var(--serif); color:var(--berry-dark); margin-bottom:.45rem}
+.release-context a {color:var(--berry)}
+.proof-archive p+p,.author-note p+p {margin-top:.5rem}
+.release-notice {background:var(--berry-dark); color:var(--paper); padding:1rem 0; line-height:1.55}
+.release-notice a:hover {color:#ffead0}
+.release-notice a:focus-visible {outline-color:white}
+.release-notice .wrap {display:flex; gap:.7rem 1.5rem; align-items:center; justify-content:space-between; flex-wrap:wrap}
+.release-notice a {font-weight:600}
+@media (max-width:920px) {
+  .release-grid {grid-template-columns:1fr; grid-template-areas:"intro" "links" "calendar" "results"; gap:1.2rem}
+  .release-calendar {display:grid; grid-template-columns:1fr 1fr; gap:1rem; border:0; border-top:1px solid #ffffff50; padding:1rem 0 0}
+  .release-results,.release-context .wrap {grid-template-columns:1fr}
+}
+@media (max-width:630px) {
+  .release-grid {gap:1.05rem}
+  .release-calendar {grid-template-columns:1fr; gap:1rem; font-size:.88rem}
+  .release-status {font-size:.86rem; gap:.55rem 1rem}
+  .release h2 {font-size:clamp(1.58rem,6.8vw,1.84rem); margin-top:.7rem}
+  .release-downloads {font-size:.86rem; gap:.7rem 1rem}
+  .release .paper-pdf {font-size:.96rem; gap:.5rem; padding:.6rem .8rem}
+  .paper-pdf span {font-size:.76rem}
+  .release-results {font-size:.96rem}
+  .proof-archive {padding-top:1rem; border-top:1px solid var(--line)}
+}
 .announcement .dateline {color:#edc7d6}
 .announcement a:hover {color:white; text-decoration:underline}
 .announcement a:focus-visible {outline-color:white}
