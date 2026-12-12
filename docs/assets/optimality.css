@@ -26,10 +26,10 @@
 .release-results h3 {font:500 1.55rem/1.2 var(--serif); color:#ffd6aa}
 .release-results a {text-decoration-color:#deb2c3}
 .release-context {background:#f6edef; border-bottom:1px solid var(--line)}
-.release-context .wrap {display:grid; grid-template-columns:minmax(0,1.75fr) minmax(305px,1fr); gap:1.3rem clamp(2rem,5vw,5rem); padding-block:1.55rem; font-size:.96rem; line-height:1.54}
+.release-context .wrap {padding-block:1.55rem; font-size:.96rem; line-height:1.54}
 .release-context h2 {font:600 1.25rem/1.25 var(--serif); color:var(--berry-dark); margin-bottom:.45rem}
 .release-context a {color:var(--berry)}
-.proof-archive p+p,.author-note p+p {margin-top:.5rem}
+.author-note p+p {margin-top:.5rem}
 .release-notice {background:var(--berry-dark); color:var(--paper); padding:1rem 0; line-height:1.55}
 .release-notice a:hover {color:#ffead0}
 .release-notice a:focus-visible {outline-color:white}
@@ -38,7 +38,7 @@
 @media (max-width:920px) {
   .release-grid {grid-template-columns:1fr; grid-template-areas:"intro" "links" "calendar" "results"; gap:1.2rem}
   .release-calendar {display:grid; grid-template-columns:1fr 1fr; gap:1rem; border:0; border-top:1px solid #ffffff50; padding:1rem 0 0}
-  .release-results,.release-context .wrap {grid-template-columns:1fr}
+  .release-results {grid-template-columns:1fr}
 }
 @media (max-width:630px) {
   .release-grid {gap:1.05rem}
@@ -49,7 +49,6 @@
   .release .paper-pdf {font-size:.96rem; gap:.5rem; padding:.6rem .8rem}
   .paper-pdf span {font-size:.76rem}
   .release-results {font-size:.96rem}
-  .proof-archive {padding-top:1rem; border-top:1px solid var(--line)}
 }
 .announcement .dateline {color:#edc7d6}
 .announcement a:hover {color:white; text-decoration:underline}
