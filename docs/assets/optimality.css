@@ -1,0 +1,31 @@
+.announcement {background:var(--berry-dark); color:var(--paper)}
+.announcement .wrap {display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:1.2rem 4rem; padding-block:clamp(1.4rem,3vw,2.4rem)}
+.announcement h2 {font:500 clamp(1.95rem,3vw,2.75rem)/1.14 var(--serif); margin:.5rem 0}
+.announcement h2 a {text-decoration:none}
+.announcement p {max-width:78ch; margin:0}
+.announcement .source-line {margin-top:.7rem; color:#f1d9e3; font-size:.91rem}
+.dateline {text-transform:uppercase; letter-spacing:.105em; font:650 .75rem/1.5 var(--sans); color:var(--berry)}
+.announcement .dateline {color:#edc7d6}
+.announcement a:hover {color:white; text-decoration:underline}
+.announcement a:focus-visible {outline-color:white}
+.proof-links {display:flex; flex-direction:column; gap:.9rem; align-items:center; font-weight:600; font-size:.94rem}
+.proof-links a:first-child {background:var(--paper); color:var(--berry-dark); padding:.7rem 1.2rem; border-radius:4px; font-size:1rem; text-decoration:none}
+.proof-links a:first-child:hover {background:var(--tint)}
+.research-note.wrap {max-width:780px; padding-block:clamp(2rem,6vw,4rem); font:1.19rem/1.6 var(--serif)}
+.research-note h1 {font:500 clamp(2rem,4.2vw,3.4rem)/1.08 var(--serif); margin:.65rem 0 1.1rem; letter-spacing:-.02em; text-wrap:balance}
+.research-note h2 {color:var(--berry-dark); font:600 1.65rem/1.2 var(--serif); margin:0 0 .9rem}
+.research-note p {margin:.7rem 0}
+.research-note .byline,.research-note .entry-actions,.research-note footer {font: .97rem/1.55 var(--sans)}
+.research-note .byline {color:var(--muted)}
+.research-note .entry-actions {margin:1.4rem 0 2rem}
+.research-note a:not(.entry-button) {color:var(--berry)}
+.research-note section {border-top:1px solid var(--line); padding-top:1.65rem; margin-top:1.8rem}
+.research-note .credit {margin-block:1.7rem; border-left:4px solid var(--berry); padding:1.1rem 1.35rem; background:var(--tint)}
+.credit p:last-child {font:600 .94rem/1.5 var(--sans); margin-bottom:0}
+.research-note footer {margin-top:2rem; padding-top:1rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; border-top:1px solid var(--line)}
+@media (max-width:780px) {
+  .announcement .wrap {grid-template-columns:1fr}
+  .proof-links {flex-direction:row; flex-wrap:wrap; column-gap:1.3rem}
+  .research-note.wrap {font-size:1.12rem}
+  .mast-inner {flex-wrap:wrap; gap:.65rem; padding-block:.8rem}
+}

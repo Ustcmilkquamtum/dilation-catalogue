@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Optimal query complexity of quantum switch simulation and sequential Stinespring dilation · Caisheng Cheng</title>
+  <meta name="description" content="A quadratic lower bound for simulating the quantum switch and supplying two sequential uses of a common random Stinespring dilation at fixed accuracy.">
+  <meta name="citation_author" content="Caisheng Cheng">
+  <meta name="citation_title" content="Optimal query complexity of quantum switch simulation and sequential Stinespring dilation">
+  <meta name="citation_publication_date" content="2026/12/12">
+  <meta name="citation_pdf_url" content="https://ustcmilkquamtum.github.io/dilation-catalogue/optimality/optimality.pdf">
+  <link rel="canonical" href="https://ustcmilkquamtum.github.io/dilation-catalogue/optimality/">
+  <link rel="stylesheet" href="../assets/catalogue.css">
+  <link rel="stylesheet" href="../assets/optimality.css">
+</head>
+<body>
+<header class="mast"><div class="wrap mast-inner">
+  <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">𝒱</span>Dilation Catalogue</a>
+  <nav aria-label="Main"><a href="#cite">Cite</a><a href="optimality.pdf">Proof PDF ↗</a></nav>
+</div></header>
+<main class="research-note wrap">
+  <p class="dateline">Research note · 12 December 2026</p>
+  <h1>Optimal query complexity of quantum switch simulation and sequential Stinespring dilation</h1>
+  <p class="byline">Caisheng Cheng · University of Science and Technology of China</p>
+  <div class="entry-actions">
+    <a class="entry-button" href="optimality.pdf">Read the full proof <span aria-hidden="true">↗</span></a>
+    <a href="optimality-source.zip">TeX source</a>
+    <a href="https://arxiv.org/abs/2611.10615">Related paper</a>
+    <a href="cite.bib">BibTeX</a>
+  </div>
+  <section class="result-box" aria-labelledby="theorems">
+    <h2 id="theorems">The optimal query cost is quadratic</h2>
+    <p>For each fixed 0 &lt; ε &lt; 1/2, both tasks require and admit order <i>d</i>² ordinary queries in the worst case. On <i>n</i> qubits, this is order 4<sup><i>n</i></sup>.</p>
+    <p><strong>Quantum switch.</strong> A single deterministic circuit must work for every pair of unknown channels on a <i>d</i>-dimensional system. With fewer than quadratic total queries in the sense of <i>o</i>(<i>d</i>²), its worst-case diamond distance has lower limit at least 1/2. Measuring the control already attains 1/2 with two queries.</p>
+    <p><strong>Sequential dilation.</strong> The circuit must supply two uses of the same randomly chosen Stinespring dilation. The experimenter can keep the first environment and use it to prepare the second input. The guarantee applies to the joint output, including any reference and intervening memory.</p>
+  </section>
+  <aside class="credit" id="cite" aria-labelledby="credit-heading">
+    <h2 id="credit-heading">Required attribution</h2>
+    <p>Anyone using or adapting this proof must explicitly credit <strong>Caisheng Cheng</strong> and cite both <a href="https://arxiv.org/abs/2611.10615">arXiv:2611.10615</a> and <a href="optimality.pdf">this research note dated 12 December 2026</a>.</p>
+    <p><a href="cite.bib" download>Download both citations in BibTeX</a></p>
+  </aside>
+  <section>
+    <h2>Why the number of calls matters</h2>
+    <p>The <a href="https://arxiv.org/abs/2611.10615v2">6 December version</a> established a linear lower bound. Its hard channels return the partner of a basis label in a hidden matching. Once the circuit has learned all but one pair, it knows the entire matching. A linear number of queries therefore suffices on that family.</p>
+    <p>The new proof uses noisy channels obtained from random isometries. Every call leaves its own inaccessible environment. Below quadratic cost, those records suppress interference between different pairs of query positions. If the positions agree, one of the two orders must run backwards in time. The depolarizing component lets us bound all those contributions on a common state.</p>
+    <p>Now consider a device supplying the two dilation calls. Placing a single query to the second channel between them and exchanging the environment records implements the switch without increasing the error. The switch lower bound therefore transfers to the device. Two groups of entangled pairs prepared with the same random dilation attain the matching upper bound.</p>
+    <p>The optimal joint dependence on dimension and error remains open. Appendix E of the note gives quantitative bounds when the error varies.</p>
+  </section>
+  <section>
+    <h2>Origin and publication</h2>
+    <p>This proof was developed on 12 December 2026 in discussions with ChatGPT, which contributed to the derivation, checking and writing of the argument.</p>
+    <p>The linear lower bound first appeared in <a href="https://arxiv.org/abs/2611.10615v2">v2</a>. The <a href="https://arxiv.org/abs/2611.10615v3">9 December revision</a> discussed applications. We are incorporating the quadratic bound into the next revision. We expect the arXiv announcement on Monday, 14 December at 8 p.m. US Eastern time, corresponding to Tuesday, 15 December at 2 a.m. in Vienna.</p>
+  </section>
+  <footer><a href="../index.html">← Back to the catalogue</a><a href="mailto:ccs112202@mail.ustc.edu.cn">Contact the author</a></footer>
+</main>
+</body>
+</html>
