@@ -14,10 +14,12 @@ For message $m_2$ the trace is over $B_2^n$. Including $E^n$ tests what each uni
 
 ## Cost of supplying the dilation
 
-The code takes a parallel block as its resource. To supply the underlying broadcast isometry as a gate, a circuit must additionally permit two sequential uses, releasing $B_1B_2E$ before the user chooses the second input. Treat $B_1B_2$ as the ordinary system output. The universal class includes channels with $\dim A=\dim(B_1B_2)=d$, for which this gate supplies the two calls in Fig. S2(b). Finitely many ordinary queries cannot supply it exactly for all such channels. At fixed joint error $0<\varepsilon<1/2$ the worst-case cost is $\Omega(d)$.
+The ordinary output here is $B_1B_2$. The complete broadcast gate also releases $E$. A user who receives all three systems before choosing a new input can route two calls to the same gate around one intervening channel. On arbitrary unknown channels with $\dim A=\dim(B_1B_2)=d$, the resulting switch gives a worst-case cost of $\Omega(d^2)$ ordinary queries at fixed high joint accuracy and rules out exact finite supply. The code begins with a parallel block of those outputs.
 
-[Supplement, Fig. S2(b) and Eqs. (114)–(115)](../sources/supplement.pdf#page=31)
+For the forward pair with a shared Haar rotation of the environment, the optimal worst-case cost at fixed $0<\varepsilon<1/2$ is $\Theta(d^2)$.
+
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51)
 
 ## Consequence for the protocol
 
-The authors bound the decoding errors and the information left with each coalition. For the first message their constructions achieve $I(M_1;B_2^nE^n|M_2)\to0$, so the adversary can even know its own intended message. An isometric change of basis on $E^n$ preserves this quantity because the entire environment belongs to the coalition. The query bound concerns preparing the broadcast gate whose outputs enter that test. The code rates count confidential bits per use of the given broadcast channel.
+The authors bound the decoding errors and the information left with each coalition. For the first message their constructions achieve $I(M_1;B_2^nE^n|M_2)\to0$, so the adversary can even know its own intended message. An isometric change of basis on $E^n$ preserves this quantity because the entire environment belongs to the coalition. The code rates count confidential bits per use of this broadcast channel.

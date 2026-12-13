@@ -6,9 +6,9 @@ Alice encodes a message across a main channel and a public side channel. The mai
 
 ## Cost of supplying the dilation
 
-An implementation of the main link must distribute $BE$ with their input correlations intact. If the implementation is universally callable in sequence, the two uses can instead be wired into Fig. S2(b), with both outputs of the first call available before the second. A $q$-query implementation of this resource gives a $(q+1)$-query switch. For arbitrary unknown $d$-dimensional channels no finite deterministic circuit supplies it exactly, and fixed joint error $0<\varepsilon<1/2$ requires $\Omega(d)$ ordinary queries in the worst case. The public channel in the game is supplied separately.
+Keep the public side channel fixed. A device for the main link releases $BE$ coherently, so a user can store the first $E$ and choose a second input for the same extension. The switch uses just this freedom with one query between the calls. For arbitrary unknown $d$-dimensional channels, the joint device requires $\Omega(d^2)$ ordinary queries in the worst case at fixed high accuracy. Exact supply is impossible at finite cost. The shared Haar choice attains the quadratic order.
 
-[Supplement, Fig. S2(b) and Eqs. (114)–(115)](../sources/supplement.pdf#page=31)
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51)
 
 ## Consequence for the protocol
 

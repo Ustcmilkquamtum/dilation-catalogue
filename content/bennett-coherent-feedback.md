@@ -13,15 +13,15 @@ $$
 
 An ordinary query traces out $E$ and sums only the diagonal blocks $i=j$. The off-diagonal blocks are part of the joint state that coherent feedback must deliver.
 
-[Original paper, v5, pp. 3–4, definition of coherent feedback](https://arxiv.org/pdf/0912.5537v5#page=3) · [Supplement, Sec. S4.D, Eq. (119)](../sources/supplement.pdf#page=33)
+[Original paper, v5, pp. 3–4, definition of coherent feedback](https://arxiv.org/pdf/0912.5537v5#page=3) · [v4, Sec. S4.D, Eq. (152)](../v4/2611.10615v4.pdf#page=53)
 
 ## Cost of supplying the dilation
 
-Alice’s first environment is precisely the register the switch circuit needs to keep while it queries $\mathcal B$ and prepares the second input. After a second use of the same feedback isometry, a controlled exchange of the two environments recovers the switch upon tracing out the auxiliary registers. Neither operation increases the joint error. A deterministic circuit that supplies these two successive feedback calls using $q$ ordinary queries to an arbitrary unknown $\mathcal A$ therefore gives a switch simulation at the same accuracy using $q+1$ queries in total.
+The timing of Alice’s feedback matters. If she receives $E_1$ before choosing the second input, she can store it through an intervening operation and compare it coherently with $E_2$. The controlled exchange in Fig. 1(b) uses exactly this freedom. With $q$ queries for the two calls and one for the intervening channel, it implements the switch within the joint error of the feedback device.
 
-Exact universal supply is impossible with finitely many queries for $d=\dim T=\dim B\ge 2$. For $d=2^n$ and fixed joint error $0<\varepsilon<1/2$, the switch lower bound requires $\Omega(d)$ ordinary queries in the worst case.
+For arbitrary unknown channels with $\dim T=\dim B=d\ge2$, no finite number of ordinary queries supplies the two calls exactly. At fixed $0<\varepsilon<1/2$ the worst-case cost is $\Omega(d^2)$. When both calls use one hidden Haar rotation of the environment, $\Theta(d^2)$ queries are optimal. If both inputs arrive together, the averaged parallel pair for that same distribution takes just two ordinary queries exactly.
 
-[Supplement, Fig. S2(b)](../sources/supplement.pdf#page=23) · [Eqs. (114)–(115)](../sources/supplement.pdf#page=31)
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51) · [Sec. S4.D, parallel and sequential access](../v4/2611.10615v4.pdf#page=53)
 
 ## Consequence for the protocol
 

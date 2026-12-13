@@ -12,9 +12,9 @@ Each argument has its own initialized workspace. The translated program discards
 
 ## Cost of supplying the switch
 
-The execution corollary uses the implementations of the actual arguments. If the arguments instead arrive as ordinary black boxes for arbitrary unknown $d$-dimensional channels, executing the same SWITCH on every input would supply a universal switch. Theorem S2.7 excludes a deterministic implementation with finite query count. At fixed diamond error $0<\varepsilon<1/2$, the two channel oracles together must be called $\Omega(d)$ times in the worst case. This is a bound on providing the complete controlled-order transformation.
+The execution corollary starts with implementations of its arguments. Given only ordinary access to two arbitrary unknown channels on $d$ dimensions, executing SWITCH on the joint input would realize the universal quantum switch. No finite deterministic circuit does this exactly. At fixed diamond distance $0<\varepsilon<1/2$, the $O(d^2/\varepsilon)$ construction and the $\Omega(d^2)$ lower bound give an optimal worst-case total of $\Theta(d^2)$ queries to the two channels.
 
-[Supplement, Theorem S2.7 and Sec. S3](../sources/supplement.pdf)
+[v4, Theorem S3.4](../v4/2611.10615v4.pdf#page=35) · [Corollary S3.10](../v4/2611.10615v4.pdf#page=50)
 
 ## Consequence for the protocol
 

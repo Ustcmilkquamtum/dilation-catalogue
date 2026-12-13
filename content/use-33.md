@@ -13,9 +13,11 @@ The sum accounts for all pairs decoded as $j$. If the environment outcome is dis
 
 ## Cost of supplying the dilation
 
-The protocol uses $V$ before either observer measures. Imagine supplying this gate for any unknown channel with equal input and system-output dimension $d$, with the user free to keep both quantum outputs and choose the next input. Two calls to the same $V$ could then be used on either side of one call to a second channel in Fig. S2(b). Consequently an exact deterministic supplier cannot use a finite number of ordinary queries, and at fixed joint error $0<\varepsilon<1/2$ the worst-case number is $\Omega(d)$. This estimate refers to the joint gate made available before the local POVMs. The paper also studies rectangular channels whose output dimension is smaller than their input dimension.
+The two observers receive quantum systems before choosing their local POVMs. A device delivering both systems on demand lets a user keep the first environment through an intervening operation and apply the same $V$ again. For arbitrary unknown channels with equal input and system-output dimension $d$, these calls implement the switch with one extra query. This rules out finite exact supply and gives an $\Omega(d^2)$ worst-case cost at fixed high joint accuracy. The square-channel comparison uses a different dimension choice from the rectangular example below.
 
-[Supplement, Fig. S2(b) and Eqs. (114)–(115)](../sources/supplement.pdf#page=31)
+For the forward pair with a shared Haar rotation of the environment, the optimal worst-case cost at fixed $0<\varepsilon<1/2$ is $\Theta(d^2)$.
+
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51)
 
 ## Consequence for the protocol
 

@@ -15,11 +15,10 @@ The second equality follows from $\sum_a M_a=I_A$. The instrument decomposition 
 
 ## Cost of supplying the dilation
 
-To supply the common dilation, an ordinary-query circuit would have to return both registers before Alice chooses her measurement. If that device is available for a second call to the same dilation with an intervening operation on the first output, it supplies the two calls used in the switch reduction. Exact deterministic supply for arbitrary channels is impossible with finitely many queries. At fixed high joint accuracy the worst-case supply cost is $\Omega(d)$ on $d$-dimensional channels.
+Keeping $A$ coherent gives Alice the freedom to decide later which instrument to realize. A reusable joint device also lets her retain $A$ through an intervening operation before using the same $V$ again. For arbitrary unknown channels with $\dim C=\dim B=d$, this permits the environment exchange in Fig. 1(b). Finite ordinary queries cannot supply the pair exactly. The worst-case cost at fixed high accuracy is $\Omega(d^2)$, attained for a shared Haar rotation. Selecting a particular instrument additionally requires the POVM in the corresponding environment basis.
 
-[Supplement, Sec. S4, Eqs. (113)–(115)](../sources/supplement.pdf#page=31)
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51)
 
 ## Consequence for the protocol
 
-Bob reconstructs the subchannels conditioned on Alice’s measurement choices and outcomes. Their compatibility with a common classical description determines the steering question. The universal supply cost belongs to the apparatus that lets Alice choose how to measure the full environment. An apparatus dedicated to a particular instrument only has to return the corresponding conditional outputs.
-
+Bob reconstructs the subchannels conditioned on Alice’s measurement choices and outcomes. Their compatibility with a common classical description determines the steering question. An apparatus that returns the outcome of a fixed instrument has already made the choice that this steering test leaves to Alice.

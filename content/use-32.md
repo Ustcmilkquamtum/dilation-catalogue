@@ -13,10 +13,10 @@ Tracing out $F$ gives the ordinary final system state. Keeping $F$ includes the 
 
 ## Cost of supplying the dilation
 
-The joint output required from the intervention is already present just after $V$, before $U_{SE}$ acts. Suppose a circuit must furnish this operation for arbitrary $d$-dimensional interventions from ordinary queries to $\mathcal A$, and must let the user call the same implementation twice in sequence. The user can then keep the first ancilla through one intervening channel call, precisely the wiring in Fig. S2(b). A supplier using $q$ queries would implement the switch with $q+1$ calls. Exact universal supply is impossible with finite $q$. At fixed joint error $0<\varepsilon<1/2$, the worst case requires $q=\Omega(d)$.
+The output of interest is available just after $V$, before $U_{SE}$ acts. At that point the ancilla can be kept while the user prepares the next input to the same intervention. Two such calls and one intervening channel yield the switch. For arbitrary $d$-dimensional interventions, exact deterministic supply from the reduced channel is impossible with finitely many queries. At fixed high joint accuracy the worst-case cost is $\Omega(d^2)$, attained when a shared Haar rotation is allowed.
 
-[Supplement, Fig. S2(b) and Eqs. (114)–(115)](../sources/supplement.pdf#page=31)
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51)
 
 ## Consequence for the protocol
 
-With $\sigma_S=\operatorname{Tr}_E\rho_{SE}$, the authors assign the change $S(\Upsilon_{SF})-S(\sigma_S)$ to the enlarged experiment. Keeping the ancilla changes the final entropy by $S(F|S)_\Upsilon$ relative to retaining $S$ alone. The query cost concerns preparing the coherent intervention that makes this joint state available. A laboratory that performs the intervention itself already has the coupling used in the calculation.
+With $\sigma_S=\operatorname{Tr}_E\rho_{SE}$, the authors assign the change $S(\Upsilon_{SF})-S(\sigma_S)$ to the enlarged experiment. Keeping the ancilla changes the final entropy by $S(F|S)_\Upsilon$ relative to retaining $S$ alone. An experimenter who carries out the intervention can keep the ancilla and evaluate the entropy of the enlarged state.

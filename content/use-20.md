@@ -15,9 +15,11 @@ Here $K_i$ and $\widetilde K_i$ are the corresponding blocks of the two unitarie
 
 ## Cost of supplying the dilation
 
-The circuit assumes coherent control of the two implementations with their relative phase fixed. A reusable implementation of even one arm would supply its full system–ancilla output twice on successive inputs. With another channel between those calls the controlled exchange in the switch circuit would yield both orders coherently. Supplying an arbitrary arm deterministically from ordinary channel queries is therefore impossible exactly with finite cost and requires $\Omega(d)$ queries in the worst case at fixed high joint accuracy for $d=2^n$.
+A definite control value selects one implementation. Using that branch twice with fresh ancillas and keeping both joint outputs gives two calls to one dilation. The first ancilla can be stored through an intervening channel for the exchange in Fig. 1(b). For arbitrary unknown $d$-dimensional channels, exact universal supply is impossible with finitely many ordinary queries. Fixed high joint accuracy requires $\Omega(d^2)$ queries in the worst case, even before the two implementations are given a common phase reference.
 
-[Supplement, Sec. S4, Eqs. (114)–(115)](../sources/supplement.pdf#page=31)
+For the forward pair with a shared Haar rotation of the environment, the optimal worst-case cost at fixed $0<\varepsilon<1/2$ is $\Theta(d^2)$.
+
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51)
 
 ## Consequence for the protocol
 

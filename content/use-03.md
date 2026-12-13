@@ -10,11 +10,10 @@ $$
 
 ## Cost of supplying the switch
 
-The experiment prepares the control in the plus state, applies the switch, and measures the control at the output. The switch itself accepts an arbitrary control and target state. No deterministic circuit with finitely many ordinary channel queries supplies this operation exactly for all channel pairs. At fixed high accuracy its worst-case total query cost is $\Omega(d)$ for channels on a $d$-dimensional system. The construction in the Supplement uses $O(d^2/\varepsilon)$ queries for diamond distance at most $\varepsilon$.
+The experimenter chooses the control preparation and readout. The intervening switch acts on the whole control and target, including inputs correlated with a reference. For arbitrary pairs of $d$-dimensional channels, no finite deterministic circuit implements this operation exactly. At fixed diamond distance $0<\varepsilon<1/2$, the lower bound $Q_d(\varepsilon)\ge c_\varepsilon d^2$ and the construction with $O(d^2/\varepsilon)$ calls give the optimal worst-case total $\Theta(d^2)$.
 
-[Supplement, Secs. S2 and S3.D](../sources/supplement.pdf#page=27)
+[v4, Theorem S3.4](../v4/2611.10615v4.pdf#page=35) · [Corollary S3.10](../v4/2611.10615v4.pdf#page=50)
 
 ## Consequence for the protocol
 
-A universal switch simulator of diamond error $\varepsilon$ changes $p_-$ by at most $\varepsilon$ at this fixed preparation and readout. The paper uses the observed probability to report the noncommutativity $\sqrt{2p_-}$. Estimating this one number asks for a single measurement statistic. The lower bound here prices the switch that lets the experimenter choose the input, the target state and the final measurement.
-
+A universal switch simulator of diamond error $\varepsilon$ changes $p_-$ by at most $\varepsilon$ at this fixed preparation and readout. The paper uses the observed probability to report the noncommutativity $\sqrt{2p_-}$. The experiment reads one probability from the output of a device that also accepts other preparations and measurements.

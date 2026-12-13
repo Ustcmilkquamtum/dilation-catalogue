@@ -6,11 +6,15 @@ In Hasegawa’s counting experiment, a system interacts with an environment init
 
 ## Cost of supplying the dilation
 
-Suppose a deterministic circuit must furnish two successive uses of the same isometry, with both environment outputs available, from $q$ ordinary queries to an arbitrary unknown $\mathcal A$. Placing the calls on either side of one query to a second channel gives the quantum switch with $q+1$ queries. The final environment exchange and partial trace cannot increase the joint error of the supplied calls. Exact universal supply would therefore contradict Theorem S2.7. For $d=2^n$ and fixed joint error $0<\varepsilon<1/2$, Eq. (115) requires $q=\Omega(d)$ in the worst case.
+Before the detector fires, the apparatus makes a joint state available. Rotating the environment by $W$ replaces $A_m$ by $A'_m=\sum_i W_{mi}A_i$. Summing over $m$ cancels the cross terms by unitarity. A single detector outcome retains them,
 
-Hasegawa’s detector resolves an individual environment label $m$. Rotating the output environment by $W$ leaves $\mathcal A$ invariant and replaces the operator for that label by $\sum_i\langle\phi_m\rvert W\lvert\phi_i\rangle A_i$. The same detector can therefore register different counts for two couplings with identical system outputs.
+$$
+p'_m=\sum_{i,j}W_{mi}\overline{W_{mj}}\operatorname{Tr}(A_i\rho A_j^\dagger).
+$$
 
-[Supplement, Eqs. (114)–(115)](../sources/supplement.pdf#page=31) · [Sec. S4.C, Eq. (118)](../sources/supplement.pdf#page=33)
+Even if the supplier can choose the environment basis, two successive calls to the same isometry with both records available allow the exchange in Fig. 1(b). For arbitrary unknown $d$-dimensional channels, finite ordinary queries cannot supply that operation exactly. At fixed joint error $0<\varepsilon<1/2$ the worst-case cost is $\Omega(d^2)$. A common Haar rotation attains this order when the choice of basis is free. The laboratory detector fixes a particular basis.
+
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51) · [Sec. S4.C, Eq. (151)](../v4/2611.10615v4.pdf#page=53)
 
 ## Consequence for the protocol
 

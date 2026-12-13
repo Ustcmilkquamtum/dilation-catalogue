@@ -12,11 +12,10 @@ Summing the conditional outputs before recovery would discard precisely the labe
 
 ## Cost of supplying the dilation
 
-The code uses a parallel block and permits Charlie to wait for all $m$ environments. A reusable device for the elementary coupling $U$ delivers $BC$ after one call and accepts a fresh input after an intervening operation. For arbitrary unknown channels on a $d$-dimensional system, providing two such calls would supply the dilation in the switch circuit. No finite ordinary-query circuit supplies the exact universal device deterministically. At fixed high joint accuracy the worst-case query cost is $\Omega(d)$.
+Charlie can wait until all $m$ environments arrive. A callable elementary coupling $U$ also lets a user keep the first $BC$ and act on it before choosing a second input. The two calls to $U$ then allow the controlled exchange in Fig. 1(b). For arbitrary unknown $d$-dimensional channels this sequential access is impossible to supply exactly with finitely many ordinary queries. At fixed high joint accuracy the worst-case cost is $\Omega(d^2)$. For a common Haar rotation the sequential cost is quadratic, while the averaged parallel pair takes just two queries.
 
-[Supplement, Sec. S4, Eqs. (113)–(115)](../sources/supplement.pdf#page=31)
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51)
 
 ## Consequence for the protocol
 
-The assisted quantum capacity counts reliably transmitted qubits per channel use when Charlie has this access. Winter gives the capacity formula $\max_\rho\min\{S(\rho),S(\mathcal N(\rho))\}$, citing the theorem of Smolin, Verstraete and Winter. For a unital channel on equal input and output dimensions the maximally mixed state reaches $\log_2 d$ qubits per use. That rate assumes the helper already receives the environment. The supply estimate prices the joint channel needed to put it in Charlie’s hands on demand.
-
+The assisted quantum capacity counts reliably transmitted qubits per channel use when Charlie has this access. Winter gives the capacity formula $\max_\rho\min\{S(\rho),S(\mathcal N(\rho))\}$, citing the theorem of Smolin, Verstraete and Winter. For a unital channel on equal input and output dimensions the maximally mixed state reaches $\log_2 d$ qubits per use. Charlie’s access to the environment is part of the channel model in that capacity formula.

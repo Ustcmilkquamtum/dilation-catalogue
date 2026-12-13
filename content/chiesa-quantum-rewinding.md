@@ -12,14 +12,12 @@ Answers with the same predicate value can remain in superposition. The inverse a
 
 ## Cost of supplying the dilation
 
-The authors' guarantee holds for any choice of dilation. Once the implementing unitary $U$ is chosen, initializing its ancillary input to zero gives a particular Stinespring isometry. Running $U$ forward twice with fresh zero ancillas supplies the same isometry on two successive inputs and exposes both environments.
+The definition allows any unitary dilation. Fix one choice and initialize the auxiliary input to zero on each of two forward calls. This gives two successive uses of the same isometry. Retaining the first environment through an intervening operation allows the exchange in Fig. 1(b), so supplying the pair from $q$ ordinary queries yields a switch simulator with $q+1$ queries.
 
-Suppose a deterministic circuit could supply this pair for any unknown channel $\mathcal A$ of dimension $d\ge2$ using $q$ ordinary queries. An operation with memory can retain the first environment while another channel $\mathcal B$ is called. The controlled exchange in Fig. S2(b) then gives the switch at the cost of $q+1$ queries. Exact universal simulation is impossible for finite $q$. If the two calls have joint error at most $\varepsilon$ for every such test, the final exchange and partial trace preserve that bound. For $d=2^n$ and fixed $0<\varepsilon<1/2$, supplying even the forward pair requires $\Omega(d)$ ordinary queries in the worst case.
+For arbitrary unknown channels of dimension $d\ge2$, exact deterministic supply is impossible at finite cost. At fixed joint error $0<\varepsilon<1/2$ the forward pair requires $\Omega(d^2)$ ordinary queries in the worst case. A shared Haar rotation attains this order for the forward pair. Rewinding also uses the inverse of the chosen unitary.
 
-[Supplement, Fig. S2(b)](../sources/supplement.pdf#page=23) · [Eqs. (114)–(115)](../sources/supplement.pdf#page=31)
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51) · [Sec. S4.E, quantum rewinding](../v4/2611.10615v4.pdf#page=54)
 
 ## Consequence for the protocol
 
-From a circuit description of the operation, Chiesa and coauthors obtain a unitary dilation of comparable circuit size. With only ordinary queries to the unknown operation, preparing the two forward calls already incurs the query lower bound above. Once the oracle is supplied, the extractor’s running time counts the operations it performs with that oracle.
-
-[Supplement, Sec. S4.E, pp. 33–34](../sources/supplement.pdf#page=33)
+A circuit description lets the authors build a unitary dilation of comparable size. Running it backward after the predicate measurement restores the input registers while preserving coherence among winning answers. The extractor counts uses of that oracle once it is available. The quadratic lower bound measures the additional task of constructing its forward calls from an unknown reduced operation.

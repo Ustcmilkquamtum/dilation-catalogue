@@ -13,11 +13,10 @@ The protocol erases $A$ while preserving $S$. The side information available for
 
 ## Cost of supplying the dilation
 
-A device that supplies this coupling for arbitrary inputs can release $SA$ after the first call and accept a second input prepared using that output. Two such calls to the same dilation can flank another channel in the switch circuit. Consequently, for arbitrary unknown $d$-dimensional channels the exact deterministic device cannot be supplied by finite ordinary queries. At fixed high joint accuracy the number of queries grows at least linearly with $d$ in the worst case. The average state $\rho_S$ enters once a thermodynamic experiment chooses its input.
+The coupling produces $SA$ before erasure. A device that makes this output available on demand lets the user keep the first $A$ and prepare a new input for the same coupling. Placing a second channel between those two calls gives the switch with one extra query. For arbitrary unknown channels on a $d$-dimensional $S$, exact universal supply is impossible at finite cost. The two forward calls require $\Omega(d^2)$ ordinary queries in the worst case at fixed high joint accuracy. A common Haar rotation attains this order when the choice of dilation is free.
 
-[Supplement, Sec. S4, Eqs. (113)–(115)](../sources/supplement.pdf#page=31)
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51)
 
 ## Consequence for the protocol
 
-The conditional smooth max-entropy of $A$ given $S$ bounds the work of the erasure step. In the independent-copy limit the resulting work per use approaches $k_{\mathrm B}T\ln 2\, [S(\rho_S)-S(\rho'_S)]$, with entropies in bits. The physical accounting thus starts from an available coupling and prices the restoration of its auxiliary register. Ordinary queries price an earlier resource, the coherent coupling that produces the joint state in the first place.
-
+The conditional smooth max-entropy of $A$ given $S$ bounds the work of the erasure step. In the independent-copy limit the resulting work per use approaches $k_{\mathrm B}T\ln 2\, [S(\rho_S)-S(\rho'_S)]$, with entropies in bits. Once the coupling has prepared the joint state, the erasure work depends on the correlations between the auxiliary register and the system.

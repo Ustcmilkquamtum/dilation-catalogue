@@ -13,9 +13,11 @@ The reference $R$ can be entangled with the inputs and remains in the comparison
 
 ## Cost of supplying the dilation
 
-Consider furnishing one party’s round operation to a user with only ordinary calls to its unknown reduced channel. A user of the coherent device can keep the first joint output in memory and choose a subsequent input before calling the same implementation again. This gives exactly the access needed to place an intervening channel in Fig. S2(b). With one extra query to that intervening channel, a supplier of the two calls becomes a switch simulator. On arbitrary channels acting on a $d$-dimensional system, exact supply is impossible with finitely many ordinary queries. The high-accuracy worst-case cost of the pair grows at least linearly in $d$.
+Isolate one party’s operation in one round. To supply it coherently for two successive inputs, a circuit must let the user retain its first environment while preparing the second input. With a common dilation this allows the controlled exchange in Fig. 1(b). On arbitrary unknown $d$-dimensional channels the cost of that access is $\Omega(d^2)$ ordinary queries in the worst case at fixed high joint accuracy. Exact universal supply is impossible with finitely many queries.
 
-[Supplement, Eqs. (113)–(115)](../sources/supplement.pdf#page=31)
+For the forward pair with a shared Haar rotation of the environment, the optimal worst-case cost at fixed $0<\varepsilon<1/2$ is $\Theta(d^2)$.
+
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51)
 
 ## Consequence for the protocol
 

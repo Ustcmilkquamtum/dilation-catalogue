@@ -12,11 +12,12 @@ The system trace leaves $G$ on the environment. The filtering routine uses $U$ a
 
 ## Cost of supplying the dilation
 
-Preparing a single copy of $G$ fixes the system input. The oracle assumed by the algorithm acts on any input and can be called again. Initializing a fresh environment at each forward call gives two uses of the same isometry, with the first output available before the second input is chosen. Supplying those uses from ordinary queries for every $d$-dimensional channel already costs $\Omega(d)$ queries at fixed high joint accuracy in the worst case, and admits no finite exact deterministic implementation. The inverse required for filtering is a further operation.
+The state $G$ uses one specified input. The gate used to prepare it accepts arbitrary inputs. Run that gate twice with clean ancillas and keep the first environment while preparing the second input. These two forward uses of the same isometry already suffice for Fig. 1(b). For arbitrary unknown $d$-dimensional channels, exact supply from finitely many ordinary queries is impossible, and the worst-case cost at fixed high joint accuracy is $\Omega(d^2)$. The filter also calls the gate in reverse.
 
-[Supplement, Sec. S4, Eqs. (113)–(115)](../sources/supplement.pdf#page=31)
+For the forward pair with a shared Haar rotation of the environment, the optimal worst-case cost at fixed $0<\varepsilon<1/2$ is $\Theta(d^2)$.
+
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51)
 
 ## Consequence for the protocol
 
-The algorithm returns a classical estimate of optimal average gate fidelity. Its upper bound counts queries to the supplied unitary and its inverse and can use the environment dimension as an upper bound on Kraus rank. The paper separately studies how oracle access changes the query complexity of estimating this scalar property. The dilation-supply bound identifies what it costs to furnish even the reusable forward part of the learner’s stronger oracle.
-
+The algorithm returns a classical estimate of optimal average gate fidelity. Its upper bound counts queries to the supplied unitary and its inverse and can use the environment dimension as an upper bound on Kraus rank. The learner can choose new inputs to that gate throughout the estimation procedure.

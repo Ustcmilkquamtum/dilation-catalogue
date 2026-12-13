@@ -15,9 +15,11 @@ The first expression gives Eve her correlated side information. The second is th
 
 ## Cost of supplying the dilation
 
-Bob alone receives $B$ in the cryptographic task. Consider the cost to a simulator of furnishing the whole link, including Eve’s port, for two sequential calls from ordinary queries to unknown $\mathcal N$. A user with both joint outputs can make the intervening call and exchange the two environments in the switch circuit. Exact deterministic universal supply is therefore impossible with finitely many queries. For fixed high joint accuracy the worst-case supply cost is $\Omega(d)$ on the subfamily $\dim A'=\dim B=d=2^n$.
+Bob receives $B$ in the extraction protocol. To furnish the entire link from his marginal, a simulator must also deliver Eve’s port. If both are available before each new input, the user can retain Eve’s first output and exchange it with her second after an intervening channel acts. On arbitrary unknown channels with $\dim A'=\dim B=d$, this switch test rules out finite exact supply and gives a worst-case cost of $\Omega(d^2)$ ordinary queries at fixed high joint accuracy.
 
-[Supplement, Sec. S4, Eqs. (114)–(115)](../sources/supplement.pdf#page=31)
+For the forward pair with a shared Haar rotation of the environment, the optimal worst-case cost at fixed $0<\varepsilon<1/2$ is $\Theta(d^2)$.
+
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51)
 
 ## Consequence for the protocol
 

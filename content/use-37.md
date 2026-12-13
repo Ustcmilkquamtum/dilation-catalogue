@@ -13,9 +13,11 @@ Summing over $i,j$ gives the probability of the system outcome $\phi$ in the red
 
 ## Cost of supplying the dilation
 
-In the simulation the Kraus matrices specify the gates and their readout bases. Suppose instead that an individual gate must be supplied as a callable dilation of an arbitrary unknown $d$-dimensional channel using queries to its reduced action alone. Two sequential uses of the same gate, with their environment outputs retained, give the two coherent calls of Fig. S2(b). No finite deterministic supplier can realize that service exactly. At fixed joint error $0<\varepsilon<1/2$ its worst-case cost is $\Omega(d)$ queries. Assigning the original meaning to a particular record $i$ also requires the basis prescribed by the implementation.
+The Kraus matrices in the simulation specify a gate and the basis in which its environment is read. Two successive uses of that gate before readout give the same dilation on either side of an intervening channel. On arbitrary unknown $d$-dimensional channels, the switch test rules out finite exact supply of this gate and requires $\Omega(d^2)$ ordinary queries in the worst case at fixed high joint accuracy. Reading a prescribed record $i$ additionally requires the original detector basis.
 
-[Supplement, Fig. S2(b) and Eqs. (114)–(115)](../sources/supplement.pdf#page=31)
+For the forward pair with a shared Haar rotation of the environment, the optimal worst-case cost at fixed $0<\varepsilon<1/2$ is $\Theta(d^2)$.
+
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51)
 
 ## Consequence for the protocol
 

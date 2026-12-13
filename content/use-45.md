@@ -13,9 +13,11 @@ The simulator has to reproduce the correlations in this marginal. In particular,
 
 ## Cost of supplying the dilation
 
-The server can retain the purifying registers when it implements its own rounds. Suppose instead that one such round is supplied as an arbitrary unknown channel and a circuit must make its joint output available on successive calls. The first call must return the workspace in time for an intervening operation to use it. A circuit supplying two such calls to the same implementation with $q$ ordinary queries would give a switch simulator with $q+1$ queries. For general channels on a $d$-dimensional system this rules out deterministic finite-query exact supply and gives a worst-case lower bound of $\Omega(d)$ at fixed high joint accuracy.
+The purified server keeps a workspace after each round. To supply a round as an on-demand gate from ordinary access alone, a circuit must return this workspace before accepting the next input. Two uses of the same purified gate can then surround a channel call in Fig. 1(b). For arbitrary unknown $d$-dimensional rounds this rules out exact supply at finite cost and gives a worst-case requirement of $\Omega(d^2)$ ordinary queries at fixed high joint accuracy.
 
-[Supplement, Eqs. (113)–(115)](../sources/supplement.pdf#page=31)
+For the forward pair with a shared Haar rotation of the environment, the optimal worst-case cost at fixed $0<\varepsilon<1/2$ is $\Theta(d^2)$.
+
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51)
 
 ## Consequence for the protocol
 

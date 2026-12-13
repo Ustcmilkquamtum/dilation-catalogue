@@ -15,9 +15,13 @@ Thus a measured frequency gives the corresponding moment for the initial state $
 
 ## Cost of supplying the dilation
 
-The forward evolution already provides a callable Stinespring isometry. Run $U_{SE}$ with the environment initialized to zero and retain its output before the detector measures it. Repeating this operation gives two calls to the same isometry, with an arbitrary operation allowed between them. If a deterministic circuit supplied these calls from $q$ ordinary queries to an unknown reduced channel $\mathcal A$, one additional query to $\mathcal B$ would implement the switch with the same joint error bound. Exact supply for arbitrary channels is impossible at finite $q$. For $d=2^n$ and fixed joint error $0<\varepsilon<1/2$, the two forward calls alone require $\Omega(d)$ ordinary queries in the worst case.
+Stop the forward evolution just before readout. Its two outputs give $V_A=U_{SE}(I\otimes\lvert0\rangle_E)$. Preparing a fresh environment on the next forward call gives the same isometry again. A user can retain the first record and choose the second input after an intervening operation. In particular, one intervening channel query completes the switch construction.
 
-[Supplement, Eqs. (114)–(115)](../sources/supplement.pdf#page=31) · [Sec. S4.C, alternating forward and reverse calls](../sources/supplement.pdf#page=33)
+For arbitrary unknown $d$-dimensional channels, this forward access alone rules out exact deterministic supply from finitely many ordinary queries. At fixed joint error $0<\varepsilon<1/2$ it costs $\Omega(d^2)$ queries in the worst case. The moments also depend on which physical coupling defines the zero outcome. Even for the identity channel, appending $\cos\alpha\lvert0\rangle+\sin\alpha\lvert1\rangle$ gives $\Pr(0^{2\ell})=\cos^{4\ell}\alpha$ while the system output stays fixed.
+
+For the forward pair with a shared Haar rotation of the environment, the optimal worst-case cost at fixed $0<\varepsilon<1/2$ is $\Theta(d^2)$.
+
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51) · [Sec. S4.C, alternating couplings](../v4/2611.10615v4.pdf#page=53)
 
 ## Consequence for the protocol
 

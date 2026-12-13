@@ -13,10 +13,12 @@ Identities on spectator registers are implicit. To rotate about this projector, 
 
 ## Cost of supplying the dilation
 
-Even the forward part of this gate, initialized twice with fresh ancillas, supplies the same $V_{\mathcal F}$ to two successive inputs. Suppose a deterministic circuit furnishes those calls from $q$ ordinary queries to an arbitrary unknown channel, with joint error at most $\varepsilon$ under an intervening operation. Putting the calls on either side of a second channel gives the switch in $q+1$ queries. On the family with equal input and system-output dimensions $d=2^n$, no finite query budget suffices for exact universal supply. At fixed high accuracy the two forward calls require $\Omega(d)$ in the worst case. The adjoint is an additional capability used by this decoder.
+Preparing $F$ afresh on each forward call selects the same $V_{\mathcal F}$. The first environment can be kept through an intervening channel and exchanged with the second. This makes a switch simulator out of the forward calls alone. On arbitrary unknown composite channels with $\dim(AB)=\dim D=d$, exact universal supply at finite cost is impossible. At fixed high joint accuracy, the forward pair costs $\Omega(d^2)$ ordinary queries in the worst case. The decoder also needs the adjoint of the supplied gate.
 
-[Supplement, Sec. S4, Eqs. (114)–(115)](../sources/supplement.pdf#page=31)
+For the forward pair with a shared Haar rotation of the environment, the optimal worst-case cost at fixed $0<\varepsilon<1/2$ is $\Theta(d^2)$.
+
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51)
 
 ## Consequence for the protocol
 
-The paper counts the circuit complexity of $U_{\mathcal F}$ in each amplification step. The decoding guarantee comes from decoupling: the environment $E$ must be nearly independent of the message reference $R$. Thus access to the gate and correctability answer successive questions. Supplying the gate pays for the Bell test, and decoupling explains when the resulting amplification recovers a message.
+The paper counts the circuit complexity of $U_{\mathcal F}$ in each amplification step. The Bell projection uses the environment made available by this gate. Amplification recovers a message when the decoupling condition makes $E$ nearly independent of the message reference $R$.

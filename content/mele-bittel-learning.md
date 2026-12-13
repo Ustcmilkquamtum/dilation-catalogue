@@ -6,20 +6,22 @@ Mele and Bittel ask how many uses of an unknown channel $\mathcal A$ suffice to 
 
 ## Cost of supplying the dilation
 
-The rank promise determines which unknown channels a circuit must handle when it supplies the learner with two successive dilation calls. Set $d_{\rm in}=d_{\rm out}=d=2^n$. A matching channel measures a basis label $x$ and prepares its partner $\pi(x)$. Its Kraus operators are $E_x=\lvert\pi(x)\rangle\langle x\rvert$. In the input-first convention its Choi matrix is
+How much of an arbitrary channel fits inside the rank promise? Take $d=2^n$ and let $m$ be the largest power of two with $m^2\le k\le d^2$. An arbitrary channel $\mathcal N$ on an $m$-dimensional factor $T_1$ can act alongside the identity on $T_2$ of dimension $d/m$. For $\mathcal A=\mathcal N\otimes\operatorname{id}_{T_2}$ the identity contributes a rank-one Choi factor, so $\operatorname{rank}J^{\mathcal A}=\operatorname{rank}J^{\mathcal N}\le m^2$.
+
+One query to $\mathcal N$ implements an ordinary query to $\mathcal A$. Conversely, feed $\lvert0\rangle$ into $T_2$ at each dilation call and retain the output $T_2E$. The restricted isometry $V_{\mathcal N}=V_A(I\otimes\lvert0\rangle)$ satisfies
 
 $$
-J^{\mathcal E_\pi}=\sum_x
-  \lvert x\rangle\langle x\rvert\otimes
-  \lvert\pi(x)\rangle\langle\pi(x)\rvert .
+\operatorname{Tr}_{T_2E}(V_{\mathcal N}X V_{\mathcal N}^{\dagger})
+=\operatorname{Tr}_{T_2}\!\left[\mathcal N(X)\otimes\lvert0\rangle\langle0\rvert\right]
+=\mathcal N(X).
 $$
 
-The $d$ summands project onto orthogonal vectors. The Choi rank is therefore $d$, so every matching belongs to the promised class as soon as $k\ge d$. Suppose a deterministic circuit supplied the two calls using $q$ ordinary queries, with joint error at most $\varepsilon$ for any reference input and intervening operation with memory. We could place the calls on either side of one further query to $\mathcal E_\pi$ in the switch circuit. All $q+1$ queries would then be to the same matching channel. The switch lower bound on this family implies $q=\Omega(d)$ at fixed $0<\varepsilon<1/2$.
+Two successive calls therefore give the same dilation of $\mathcal N$ twice, even when the second input depends on the first output. Inserting a second channel between them implements its switch with $\mathcal N$. Exact universal supply is impossible with finitely many queries for $m\ge2$. At fixed joint error $0<\varepsilon<1/2$, the worst-case count $q$ obeys $q+1\ge Q_m(\varepsilon)\ge c_\varepsilon m^2$ for large $m$. Since $m^2>k/4$, this costs $\Omega(k)$ queries as $k$ grows, reaching $\Omega(d^2)$ at full rank.
 
-[Supplement, Eqs. (114)–(115)](../sources/supplement.pdf#page=31) · [Sec. S4.A, Eq. (116)](../sources/supplement.pdf#page=32)
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51) · [Sec. S4.A, Eq. (149)](../v4/2611.10615v4.pdf#page=52)
 
 ## Consequence for the protocol
 
-The authors’ tomography algorithm starts by applying $\mathcal A$ to one half of a maximally entangled pair. In equal dimensions this prepares the normalized Choi state $J^{\mathcal A}/d$ with one ordinary query. The algorithm collects these copies in parallel, then uses them for purification and state tomography. It can therefore obtain every sample directly from the reduced channel. The linear supply cost arises when the learner is also to receive the environments granted in Theorem IV.1.
+The tomography algorithm prepares a maximally entangled pair and sends one half through $\mathcal A$. One ordinary query gives the normalized Choi state $J^{\mathcal A}/d$ directly. The algorithm collects these samples in parallel. The extra resource in the lower-bound model is the learner’s ability to keep the environment and use it to choose a later input.
 
-[Original paper, v3, description of the tomography algorithm, p. 2](https://arxiv.org/pdf/2512.10214v3#page=2)
+[Original paper, v3, tomography algorithm, p. 2](https://arxiv.org/pdf/2512.10214v3#page=2)

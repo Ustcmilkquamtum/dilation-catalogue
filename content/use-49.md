@@ -13,9 +13,11 @@ Alice computes the description of $\omega(\rho)$ and Bob that of $\omega(\sigma)
 
 ## Cost of supplying the dilation
 
-The shared description fixes which enlarged states the parties compute and which inverse Bob implements. Suppose the description is replaced by ordinary calls to an unknown channel, and a supplier must furnish a coherent device usable on arbitrary inputs. On fresh zero ancillas its forward operation alone gives two calls to the same dilation, even if the second input is chosen using the first output. In Fig. S2(b) this suffices to implement the switch with one further channel query. Hence no deterministic finite-query supplier works exactly for all channels. For channels acting on a $d$-dimensional system, supplying even the two forward calls costs $\Omega(d)$ ordinary queries in the worst case at fixed high accuracy.
+The shared description specifies the enlarged states and the inverse Bob should implement. With ordinary calls to an arbitrary unknown $d$-dimensional channel, even the forward direction presents a resource question. Initialize the ancilla twice and keep the first output while a second channel acts. The same isometry then supplies both sides of the exchange in Fig. 1(b). Exact supply at finite cost is impossible and the worst-case cost at fixed high joint accuracy is $\Omega(d^2)$ ordinary queries.
 
-[Supplement, Eqs. (113)–(115)](../sources/supplement.pdf#page=31)
+For the forward pair with a shared Haar rotation of the environment, the optimal worst-case cost at fixed $0<\varepsilon<1/2$ is $\Theta(d^2)$.
+
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51)
 
 ## Consequence for the protocol
 

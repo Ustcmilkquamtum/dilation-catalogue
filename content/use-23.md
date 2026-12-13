@@ -17,9 +17,11 @@ Immediately before the final randomization, the circuit still has the entire dil
 
 ## Cost of supplying the dilation
 
-The compilation starts from a circuit and uses its coherent gate $U$. If $\Phi$ arrives only as an ordinary unknown channel, a universal device supplying $U$ would also supply its clean column twice in sequence. Those two calls can surround one call to another channel in the switch circuit. The exact query obstruction and the $\Omega(d)$ worst-case bound at fixed high joint accuracy therefore apply to supplying the coherent gate, already on the family $\dim\mathcal H=\dim\mathcal K=d=2^n$.
+Isolate the clean input column of $U$ before the randomization step. Used twice with fresh ancillas, it returns the same dilation of $\Phi$ on either side of an intervening operation. This suffices for the switch test. For arbitrary unknown $\Phi$ with $\dim\mathcal H=\dim\mathcal K=d$, supplying $U$ from ordinary queries is impossible exactly with a finite budget and requires $\Omega(d^2)$ queries in the worst case at fixed high joint accuracy.
 
-[Supplement, Sec. S4, Eqs. (114)–(115)](../sources/supplement.pdf#page=31)
+For the forward pair with a shared Haar rotation of the environment, the optimal worst-case cost at fixed $0<\varepsilon<1/2$ is $\Theta(d^2)$.
+
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51)
 
 ## Consequence for the protocol
 

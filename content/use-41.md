@@ -15,10 +15,12 @@ The order of operations locates the channel environment: it is the quantum input
 
 ## Cost of supplying the dilation
 
-Suppose the laboratory must deliver the unsquashed $BE$ outputs as a reusable gate for all unknown channels on a $d$-dimensional system. If it delivers both registers before each subsequent input, the user can retain the first environment through an intervening channel call and use the same $V$ again. The resulting switch circuit would be exact if the two calls were exact, which Theorem S2.7 excludes for any finite query budget. At fixed joint error $0<\varepsilon<1/2$, Eqs. (114)–(115) give a worst-case cost of $\Omega(d)$ ordinary queries. This comparison uses the unrestricted finite-dimensional class. An energy-constrained input family has a different error criterion and requires its own resource analysis.
+Take the joint output $BE$ before Eve chooses a squashing map. Releasing it before the next input lets the user keep the first $E$ and query the same extension after another channel acts. For arbitrary unknown $d$-dimensional channels and unrestricted inputs, the switch reduction rules out finite exact supply and Eq. (148) gives a worst-case cost of $\Omega(d^2)$ ordinary queries at fixed high joint accuracy. The energy constraint enters later, in the capacity optimization.
 
-[Supplement, Fig. S2(b) and Eqs. (114)–(115)](../sources/supplement.pdf#page=31)
+For the forward pair with a shared Haar rotation of the environment, the optimal worst-case cost at fixed $0<\varepsilon<1/2$ is $\Theta(d^2)$.
+
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51)
 
 ## Consequence for the protocol
 
-In the energy-constrained capacity converse, Alice’s supremum runs only over states with $\operatorname{Tr}(G\phi_A)\le P$. Eve’s optimization determines how much conditional correlation remains for each admissible state. The paper uses this optimized quantity to bound communication rates. The supply estimate concerns the physical dilation to which any chosen squashing map can be connected, before either optimization is performed.
+In the energy-constrained capacity converse, Alice’s supremum runs only over states with $\operatorname{Tr}(G\phi_A)\le P$. Eve’s optimization determines how much conditional correlation remains for each admissible state. The paper uses this optimized quantity to bound communication rates. Both optimizations start with the unsquashed environment available to Eve.

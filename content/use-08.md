@@ -13,11 +13,12 @@ Only $B$ goes to the prover. The verifier retains $E$ until the prover returns $
 
 ## Cost of supplying the dilation
 
-Holding the branch register fixed at $i$ and initializing $G$ selects the forward isometry $W_i(I_A\otimes\lvert0\rangle_G)$. A reusable implementation supplies that isometry again after the client has processed the first joint output. Uniformly furnishing even these forward calls for arbitrary unknown $d$-dimensional channels from their ordinary outputs has no exact deterministic finite-query solution and has worst-case cost $\Omega(d)$ at fixed high joint accuracy. Coherent branch selection and reversal are further features of the verifier’s oracle.
+Fix the branch register at $i$ and initialize $G$ to select $W_i(I_A\otimes\lvert0\rangle_G)$. The verifier keeps the first environment throughout the prover’s turn. Allowing arbitrary processing between two forward uses of this same column gives the switch test in Fig. 1(b). For arbitrary unknown $d$-dimensional channels, even this part of the controlled oracle requires $\Omega(d^2)$ ordinary queries in the worst case at fixed high joint accuracy. No finite deterministic supplier is exact.
 
-[Supplement, Sec. S4, Eqs. (113)–(115)](../sources/supplement.pdf#page=31)
+For the forward pair with a shared Haar rotation of the environment, the optimal worst-case cost at fixed $0<\varepsilon<1/2$ is $\Theta(d^2)$.
+
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51)
 
 ## Consequence for the protocol
 
-The prover must place its answer in $F$ while preserving enough coherence for the final Bell test. The acceptance probability therefore evaluates a particular discrimination game with the controlled implementations already available. The supply estimate prices the verifier’s ability to retain a channel’s environment through a response and use the same underlying gate again.
-
+The prover must place its answer in $F$ while preserving enough coherence for the final Bell test. The acceptance probability therefore evaluates a particular discrimination game with the controlled implementations already available. The verifier can run the final test because the first environment survives the prover’s response.

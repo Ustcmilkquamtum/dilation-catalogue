@@ -13,10 +13,12 @@ The fidelity here uses the reduced state on $B$. The input specification neverth
 
 ## Cost of supplying the dilation
 
-An implementation of the supplied gate can be run twice on fresh inputs with $E'$ initialized each time. Its environment outputs are then available on either side of an intervening channel call. A deterministic procedure furnishing this gate from $q$ ordinary calls to arbitrary unknown $\mathcal N$ would give a switch simulation with $q+1$ calls. Exact finite-query supply is impossible in general. Fixed high joint accuracy requires $\Omega(d)$ ordinary queries in the worst case on the square-channel family $\dim A=\dim B=d=2^n$. The fixed-state preparation circuit is a separate input throughout.
+Leave the state-preparation circuit untouched. Initializing $E'$ afresh at the channel gate supplies the same dilation on two successive inputs. Retaining the environment between calls permits one intervening channel query and the exchange in Fig. 1(b). For arbitrary unknown $\mathcal N$ with $\dim A=\dim B=d$, no finite circuit supplies the gate exactly from ordinary calls. The two forward uses alone cost $\Omega(d^2)$ queries in the worst case at fixed high joint accuracy.
 
-[Supplement, Sec. S4, Eqs. (114)–(115)](../sources/supplement.pdf#page=31)
+For the forward pair with a shared Haar rotation of the environment, the optimal worst-case cost at fixed $0<\varepsilon<1/2$ is $\Theta(d^2)$.
+
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51)
 
 ## Consequence for the protocol
 
-For a pure target $\rho_B=\lvert b\rangle\langle b\rvert$ and a supplied trial $\sigma_A$, a projection onto $\lvert b\rangle$ after a single ordinary channel call has success probability $\langle b\rvert\mathcal N(\sigma_A)\lvert b\rangle$, the squared fidelity used in the paper. The full decision problem optimizes over inputs and includes mixed targets. The supply bound concerns the more informative gate included in the instance. In the ensemble variant the entanglement-breaking restriction applies to the prover’s action.
+For a pure target $\rho_B=\lvert b\rangle\langle b\rvert$ and a supplied trial $\sigma_A$, a projection onto $\lvert b\rangle$ after a single ordinary channel call has success probability $\langle b\rvert\mathcal N(\sigma_A)\lvert b\rangle$, the squared fidelity used in the paper. The full decision problem optimizes over inputs and includes mixed targets. The ensemble variant places the entanglement-breaking restriction on the prover’s action.

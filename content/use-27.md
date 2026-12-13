@@ -13,9 +13,11 @@ Bob and Charlie then decode the common label $m$ coherently into local registers
 
 ## Cost of supplying the dilation
 
-The code takes a parallel block of broadcast uses. A provider offering the individual isometry on successive inputs must deliver both outputs of the first use before the second. If only $\mathcal N_B$ is given as an ordinary unknown channel, a user of such a joint device can route the calls around another channel and exchange the complementary outputs to realize the switch. No finite deterministic circuit can furnish that service exactly for arbitrary channels. At fixed high joint accuracy it costs $\Omega(d)$ queries in the worst case when $\dim A'=\dim B=d=2^k$.
+Take Bob’s marginal $\mathcal N_B$ as the ordinary channel. A device that delivers both outputs of the same isometry on successive inputs lets the user store the first complementary output until the second arrives. One intervening query then yields the switch. For arbitrary unknown marginals with $\dim A'=\dim B=d$, no finite number of queries suffices exactly. At fixed high joint accuracy the worst-case cost is $\Omega(d^2)$. The entanglement code starts with the broadcast uses already available in parallel.
 
-[Supplement, Sec. S4, Eqs. (114)–(115)](../sources/supplement.pdf#page=31)
+For the forward pair with a shared Haar rotation of the environment, the optimal worst-case cost at fixed $0<\varepsilon<1/2$ is $\Theta(d^2)$.
+
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51)
 
 ## Consequence for the protocol
 

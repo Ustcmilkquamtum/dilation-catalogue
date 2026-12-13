@@ -6,9 +6,11 @@ Shen and coauthors synthesize operations such as $K_1K_2+K_2K_1$ from a specifie
 
 ## Cost of supplying the dilation
 
-Two forward calls with the same input label supply successive uses of one dilation, with a fresh label register at each call. If a circuit supplied this operation for arbitrary unknown $d$-dimensional channels using $q$ ordinary queries, it could place a second channel between the two calls and simulate the switch in $q+1$ queries. This rules out exact deterministic supply with finitely many queries and gives $q=\Omega(d)$ in the worst case at fixed high joint accuracy. Specifying the Kraus basis and its phase reference gives the synthesis circuit additional implementation data.
+Fix the input label and initialize it afresh for each call. The two output columns implement one and the same isometry. Keeping the first label through an intervening operation gives exactly the freedom needed for the controlled exchange in Fig. 1(b). For arbitrary unknown $d$-dimensional channels, no finite number of ordinary queries suffices exactly. At fixed high joint accuracy even this forward part costs $\Omega(d^2)$ queries in the worst case. The polynomial also depends on the chosen Kraus basis and phase reference.
 
-[Supplement, Sec. S4, Eqs. (113)–(115)](../sources/supplement.pdf#page=31)
+For the forward pair with a shared Haar rotation of the environment, the optimal worst-case cost at fixed $0<\varepsilon<1/2$ is $\Theta(d^2)$.
+
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51)
 
 ## Consequence for the protocol
 
@@ -18,5 +20,4 @@ $$
 \rho\longmapsto \frac{1}{\beta^2}\sum_b F_b(K)\rho F_b(K)^\dagger .
 $$
 
-Its trace is the success probability on $\rho$. The synthesis query count measures calls to the complete coherent oracle. The dilation bound identifies a cost already incurred in making its forward column available, before either the polynomial or the successful outcome is selected.
-
+Its trace is the success probability on $\rho$. The synthesis query count measures calls to the complete coherent oracle. The forward column has to be available before the circuit can select a successful sector.

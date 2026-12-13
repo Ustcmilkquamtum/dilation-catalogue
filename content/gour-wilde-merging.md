@@ -13,11 +13,19 @@ Bob then uses local operations and classical communication to Eve so that she ho
 
 ## Cost of supplying the dilation
 
-Equation (54) feeds all $m$ inputs to the broadcast device together. A sequential device also releases $BE$ after the first call, so the user can prepare the second input using that output and a memory. When both calls implement the same $V_A$, the circuit in Fig. S2(b) retains the first environment, queries a second channel once, and exchanges the environments after the second dilation. The exchange and final partial trace preserve the joint error bound. Supplying the pair with $q$ ordinary queries to $\mathcal A$ therefore gives a switch simulation with $q+1$ total queries.
+Take two uses and keep the same hidden Haar rotation of a $d^2$-dimensional environment for both. When the two inputs are ready together, averaging over that rotation gives
 
-For arbitrary unknown channels with $\dim T=\dim B=d\ge2$, exact supply of the sequential device with finitely many queries is impossible. At $d=2^n$ and fixed joint error $0<\varepsilon<1/2$, supplying its two calls requires $\Omega(d)$ ordinary queries in the worst case.
+$$
+\begin{aligned}
+&\int \mu_{\mathcal A}(\mathrm d V_A)
+(\mathcal V_A^{\otimes 2}\otimes\operatorname{id}_R)(\rho)\\
+&\quad =[\Xi_2(\mathcal A^{\otimes 2})\otimes\operatorname{id}_R](\rho).
+\end{aligned}
+$$
 
-[Supplement, Eqs. (114)–(115)](../sources/supplement.pdf#page=31) · [Sec. S4.D, Eq. (119)](../sources/supplement.pdf#page=33)
+Here $\mathcal V_A(X)=V_AXV_A^\dagger$ and $\Xi_2$ converts the two ordinary calls into the averaged parallel operation exactly. Now let the user choose the second input after receiving $BE$ from the first. Keeping the first environment while another channel acts allows the exchange in Fig. 1(b). For arbitrary unknown channels with $\dim T=\dim B=d\ge2$, no finite number of queries suffices exactly in this sequential setting. At fixed joint error $0<\varepsilon<1/2$ the optimal worst-case cost for the shared random dilation is $\Theta(d^2)$.
+
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51) · [Sec. S4.D, parallel and sequential access](../v4/2611.10615v4.pdf#page=53)
 
 ## Consequence for the protocol
 

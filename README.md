@@ -35,17 +35,17 @@ This proof was developed in discussions with ChatGPT, which contributed to the d
 
 ## Research catalogue
 
-**[Browse the catalogue — 50 papers across 8 fields](https://ustcmilkquamtum.github.io/dilation-catalogue/)**
+**[Browse the catalogue — 150 papers across 8 fields](https://ustcmilkquamtum.github.io/dilation-catalogue/)**
 
 An ordinary call to a quantum channel returns the system output. Some protocols also need the environment, for instance to choose the next input or to make two alternatives interfere. What would it cost to supply that operation if the experimenter could query only the unknown channel?
 
-Each entry points to the operation in the original paper, explains which query bound applies to supplying it, and follows the argument back to the protocol’s own task. A useful place to start is [Petz recovery](https://ustcmilkquamtum.github.io/dilation-catalogue/papers/gilyen-petz.html). For the family of matching channels in that example, a single ordinary query implements recovery, even though supplying the dilation at high accuracy takes many more queries in the worst case.
+Each entry points to the operation in the original paper, explains which query bound applies to supplying it, and follows the argument back to the protocol’s own task. A useful place to start is [Petz recovery](https://ustcmilkquamtum.github.io/dilation-catalogue/papers/gilyen-petz.html). In that example one ordinary query and a reset implement recovery exactly. On the same family of channels, supplying two successive calls to a common dilation takes $\Omega(d^2)$ queries in the worst case at fixed high accuracy.
 
 ## A note from the author
 
-I have personally verified only the seven applications discussed in the Letter and its [Supplemental Material](https://ustcmilkquamtum.github.io/dilation-catalogue/v4/2611.10615v4.pdf#page=50). These are marked **Author-confirmed** in the field index. I wrote the other 43 entries with assistance from GPT. They may contain errors. If you spot a mistake, please email me at [ccs112202@mail.ustc.edu.cn](mailto:ccs112202@mail.ustc.edu.cn?subject=Dilation%20Catalogue%20correction) with the entry title and the passage or equation in question.
+I have personally verified only the seven applications discussed in the Letter and its [Supplemental Material](https://ustcmilkquamtum.github.io/dilation-catalogue/v4/2611.10615v4.pdf#page=50). These are marked **Author-confirmed** in the field index. I wrote the other 143 entries with assistance from GPT. They may contain errors. If you spot a mistake, please email me at [ccs112202@mail.ustc.edu.cn](mailto:ccs112202@mail.ustc.edu.cn?subject=Dilation%20Catalogue%20correction) with the entry title and the passage or equation in question.
 
-The individual catalogue entries still use the [v3 supplement](docs/sources/supplement.pdf) for their original equation and page numbers.
+The entries use [the v4 results](docs/v4/2611.10615v4.pdf#page=50). The field index includes 137 examples involving dilations and 13 involving the full switch. Each entry separates the cost of supplying an operation from the cost of the task that uses it.
 
 ## Suggest a paper
 

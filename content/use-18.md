@@ -17,10 +17,12 @@ The reduced channel sums over every final ancilla state. The interference experi
 
 ## Cost of supplying the dilation
 
-The joint arm also acts on a new system input with a freshly initialized ancilla. If a deterministic circuit supplies this forward operation twice in sequence for any unknown channel, its two ancilla outputs are available for the switch construction. One intervening channel call then turns a $q$-query supplier into a $(q+1)$-query switch circuit with the same joint error bound. Exact finite supply is impossible in general. For $d=2^n$ and fixed $0<\varepsilon<1/2$, the worst-case cost is $\Omega(d)$ queries.
+The system and ancilla emerge together from the Hamiltonian evolution. A device supplying the same joint operation on successive inputs lets a user keep the first ancilla while another channel acts. The controlled exchange in Fig. 1(b) converts a supplier using $q$ queries into a switch circuit with $q+1$ queries. For arbitrary unknown $d$-dimensional reduced channels, no finite budget works exactly. At fixed $0<\varepsilon<1/2$ the worst case requires $q=\Omega(d^2)$ ordinary queries.
 
-[Supplement, Sec. S4, Eqs. (114)–(115)](../sources/supplement.pdf#page=31)
+For the forward pair with a shared Haar rotation of the environment, the optimal worst-case cost at fixed $0<\varepsilon<1/2$ is $\Theta(d^2)$.
+
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51)
 
 ## Consequence for the protocol
 
-For a time-independent joint Hamiltonian the authors obtain $T\geq\hbar s_0/(2\Delta H_{AB})$. Its denominator is the energy uncertainty in the specified initial joint state, and its numerator is accessible through the interference measurement. The query estimate applies to obtaining a reusable joint evolution from an unknown reduced channel. With a known Hamiltonian and a prepared ancilla, the paper already specifies the evolution whose duration is being bounded.
+For a time-independent joint Hamiltonian the authors obtain $T\geq\hbar s_0/(2\Delta H_{AB})$. Its denominator is the energy uncertainty in the specified initial joint state, and its numerator is accessible through the interference measurement. The Hamiltonian and the prepared ancilla specify the evolution whose duration the experiment bounds.

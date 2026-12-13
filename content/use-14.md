@@ -12,11 +12,10 @@ Tracing over $E$ gives the ensemble available to Bob. Tracing over $B$ gives the
 
 ## Cost of supplying the dilation
 
-A reusable implementation of the elementary link must deliver both shares of the same extension, with correlations to any external reference intact. Suppose a circuit supplies two such calls and accepts the second input after the first joint output has been processed. Connecting the calls around another channel implements the switch in one additional query. For arbitrary unknown channels on $d$-dimensional systems, exact deterministic supply is impossible at finite cost and the approximate supply cost is $\Omega(d)$ in the worst case at fixed high joint accuracy. This timing condition specifies the gate being supplied even when a code uses a parallel block.
+The coding region starts with a shared extension. A device offering that extension on successive inputs releases both shares in time to choose the next input. The exchange of the two environment shares then gives the switch with one intervening query. For arbitrary unknown channels on $d$ dimensions, no deterministic circuit supplies this access exactly at finite cost. The worst-case cost at fixed high joint accuracy is $\Omega(d^2)$, attained when the two calls share one Haar rotation. The code itself can use a parallel block.
 
-[Supplement, Sec. S4, Eqs. (113)–(115)](../sources/supplement.pdf#page=31)
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51)
 
 ## Consequence for the protocol
 
-The authors describe a region of triples of public communication, private communication and secret-key generation or consumption per channel use. Giving Eve her share of $\omega_{XBE}$ specifies what information a private code must hide. The query estimate prices the jointly callable noisy link underlying the region. The achievable rates then depend on the code and on the additional public, private and key resources available to the parties.
-
+The authors describe a region of triples of public communication, private communication and secret-key generation or consumption per channel use. Giving Eve her share of $\omega_{XBE}$ specifies what information a private code must hide. The achievable rates depend on the code and the public, private and key resources the parties can use alongside the link.

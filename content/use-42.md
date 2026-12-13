@@ -12,10 +12,12 @@ Copying makes the answer register correlated with the computation. The authors t
 
 ## Cost of supplying the dilation
 
-The theorem counts gates from an available family of unitary substitutions and their adjoints. A black-box supplier of the corresponding reusable coherent gate for a general unknown channel would already furnish its forward isometry on a fresh ancilla. Two successive forward calls to the same implementation suffice for Fig. S2(b). For a universal family including equal input and output dimensions $d$, exact deterministic supply has no finite ordinary-query implementation. Fixed joint error $0<\varepsilon<1/2$ requires $\Omega(d)$ queries in the worst case. The need for an inverse in uncomputation makes the compiler’s access assumption stronger still.
+A unitary substitution can be run twice on clean workspaces. Keeping the first workspace through an intervening channel gives the two successive calls to the same isometry in Fig. 1(b). A compiler restricted to ordinary queries to arbitrary unknown $d$-dimensional channels cannot supply these calls exactly at finite cost. Fixed high joint accuracy requires $\Omega(d^2)$ queries in the worst case, even before asking for the adjoint used in uncomputation.
 
-[Supplement, Fig. S2(b) and Eqs. (114)–(115)](../sources/supplement.pdf#page=31)
+For the forward pair with a shared Haar rotation of the environment, the optimal worst-case cost at fixed $0<\varepsilon<1/2$ is $\Theta(d^2)$.
+
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51)
 
 ## Consequence for the protocol
 
-For a subroutine of $k$ gates with $m$ input bits and $r$ answer bits, the construction uses $O(k+r+m)$ gates per substituted call. The $k$ term includes the forward and backward circuits, and the extra gates handle copying and the workspace. This overhead describes inlining given code. The dilation lower bound applies when a compiler is asked to manufacture a coherent replacement using only calls to the unknown reduced gate.
+For a subroutine of $k$ gates with $m$ input bits and $r$ answer bits, the construction uses $O(k+r+m)$ gates per substituted call. The $k$ term includes the forward and backward circuits, and the extra gates handle copying and the workspace. This overhead describes inlining given code. The compiler obtains its inverse by reversing the given circuit.

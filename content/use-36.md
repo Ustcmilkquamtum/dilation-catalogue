@@ -12,9 +12,9 @@ Both products act on the same target and inner control. The two control qubits c
 
 ## Cost of supplying the switch
 
-Consider furnishing just the first inner box on every pair of unknown $d$-dimensional input channels. Its specification is already the complete switch on the target and $C$. Theorem S2.7 rules out exact deterministic simulation with finitely many channel queries, even before a second box is connected. At fixed error $0<\varepsilon<1/2$, approximating this operation in diamond distance requires $\Omega(d)$ total queries in the worst case. The diamond distance includes inputs in which the outer control serves as a reference.
+The first inner box alone accepts the joint target and control $C$ and implements the full switch. The outer control can be part of a reference in the diamond-distance test. For arbitrary pairs of unknown $d$-dimensional channels, exact deterministic implementation of this inner box is impossible with finite ordinary queries. At fixed $0<\varepsilon<1/2$ its optimal worst-case total query cost is $\Theta(d^2)$, even before the next box is connected.
 
-[Supplement, Theorem S2.7 and Sec. S3](../sources/supplement.pdf)
+[v4, Theorem S3.4](../v4/2611.10615v4.pdf#page=35) · [Corollary S3.10](../v4/2611.10615v4.pdf#page=50)
 
 ## Consequence for the protocol
 

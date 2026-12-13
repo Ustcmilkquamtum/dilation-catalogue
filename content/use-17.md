@@ -15,9 +15,11 @@ where the tildes extend each arm by the identity on the spectator environment.
 
 ## Cost of supplying the dilation
 
-Take one of the arms as the device to be supplied. Running it twice with fresh environments gives two successive calls to one fixed dilation of its channel. As those calls expose their environments, a user can insert another channel between them and complete the switch. An exact deterministic supplier with a finite query budget would therefore give an exact switch. For fixed high joint accuracy, a supplier for arbitrary unknown $d$-dimensional channels needs $\Omega(d)$ ordinary queries in the worst case for $d=2^n$. A pair of phase-referenced arms also specifies their relative phase.
+Block one arm and run the other twice with a fresh environment each time. If the joint output is available before the next input, one intervening channel and a controlled exchange give the switch. A universal implementation of an arm for arbitrary unknown $d$-dimensional channels therefore costs $\Omega(d^2)$ ordinary queries in the worst case at fixed high joint accuracy and admits no finite exact construction. Interfering the two arms further requires a definite relative phase.
 
-[Supplement, Sec. S4, Eqs. (114)–(115)](../sources/supplement.pdf#page=31)
+For the forward pair with a shared Haar rotation of the environment, the optimal worst-case cost at fixed $0<\varepsilon<1/2$ is $\Theta(d^2)$.
+
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51)
 
 ## Consequence for the protocol
 

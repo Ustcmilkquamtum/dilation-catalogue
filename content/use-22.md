@@ -14,9 +14,11 @@ The second circuit $R_1$ dephases the control, so its corresponding block is zer
 
 ## Cost of supplying the dilation
 
-Circuit descriptions let the compiler control the constituent gates. Consider furnishing one of those initialized columns for reuse given only the unknown channel $Q_i$. Two successive calls to that column expose the two environment records used by the switch. One intervening channel call would therefore turn a $q$-query supplier into a $(q+1)$-query switch simulator. Exact universal supply is impossible at finite cost. At fixed joint error $0<\varepsilon<1/2$, a deterministic supplier needs $\Omega(d)$ queries on the worst-case equal-input/output family $d=2^n$.
+The compiler uses its circuit descriptions to select $W_i$ coherently. With only ordinary calls to $Q_i$, even furnishing that branch twice would expose the two records in $\mathcal F$ that the switch can exchange after one intervening query. On arbitrary unknown channels with $\dim\mathcal H=\dim\mathcal K=d$, the worst-case requirement for this gate is $\Omega(d^2)$ ordinary queries at fixed high joint accuracy. Exact universal supply would yield the finite-query switch excluded by Theorem S2.7.
 
-[Supplement, Sec. S4, Eqs. (114)–(115)](../sources/supplement.pdf#page=31)
+For the forward pair with a shared Haar rotation of the environment, the optimal worst-case cost at fixed $0<\varepsilon<1/2$ is $\Theta(d^2)$.
+
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51)
 
 ## Consequence for the protocol
 

@@ -12,11 +12,10 @@ The second input can therefore depend coherently on the first environment. The r
 
 ## Cost of supplying the dilation
 
-An ordinary query to $T$ delivers $B_1$, whereas $\varphi_2$ also needs $E_1$. A circuit charged with supplying the joint coupling must release that register in time for the encoder. If it supplies two sequential calls for arbitrary intervening processing, the circuit in Fig. 1(b) of the Letter can use that same timing to put another channel between them. Exact universal deterministic supply is impossible with finitely many ordinary queries. For square $d$-dimensional channels the worst-case cost at fixed high joint accuracy is $\Omega(d)$.
+The encoder $\varphi_2$ can use $E_1$ as soon as the first call returns. Give the encoder freedom to process that output and the same two feedback calls can surround a query to another channel in Fig. 1(b). Ordinary access to $T$ returns just $B_1$. For an arbitrary unknown square channel of dimension $d$, no finite circuit supplies the joint calls exactly. At fixed high accuracy the worst-case cost is $\Omega(d^2)$ and a common Haar rotation attains this order.
 
-[Supplement, Sec. S4, Eqs. (113)–(115)](../sources/supplement.pdf#page=31)
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51)
 
 ## Consequence for the protocol
 
-For each candidate message the receiver has a yes-or-no test on $B_1\cdots B_m$ after $m$ rounds. Winter counts the identification messages distinguishable with the stipulated probabilities of false acceptance and false rejection. The query bound prices the feedback resource available to the encoder before those tests. Bennett and coauthors instead ask how much communication and entanglement it takes to simulate the joint feedback output for a source. [Companion entry on coherent-feedback simulation](bennett-coherent-feedback.html)
-
+For each candidate message the receiver has a yes-or-no test on $B_1\cdots B_m$ after $m$ rounds. Winter counts the identification messages distinguishable with the stipulated probabilities of false acceptance and false rejection. The feedback register is already available when the encoder chooses each new input. Bennett and coauthors instead ask how much communication and entanglement it takes to simulate the joint feedback output for a source. [Companion entry on coherent-feedback simulation](bennett-coherent-feedback.html)

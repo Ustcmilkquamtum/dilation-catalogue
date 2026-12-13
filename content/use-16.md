@@ -14,9 +14,11 @@ Changing the flip selects a different Kraus component. An ordinary query sums ov
 
 ## Cost of supplying the dilation
 
-A device furnishing the general channel arm for reuse exposes the same isometry, including its environment, on successive inputs. Two such uses with one intervening channel implement the switch after a controlled exchange of the environment records. A deterministic supplier using ordinary queries alone thus cannot implement the general arm exactly with finite cost. At fixed joint error $0<\varepsilon<1/2$, the cost is $\Omega(d)$ in the worst case for $d=2^n$. The experiment additionally sets the environment basis and a phase reference against which the arm is compared.
+The reference flip chooses which environmental amplitude reaches the reference arm. A device implementing the channel arm on demand gives the full joint output before this comparison. Two uses with fresh ancillas allow a user to store the first environment and choose the next input, as in Fig. 1(b). For arbitrary unknown $d$-dimensional channels, finite ordinary queries cannot supply these calls exactly. Even the forward calls cost $\Omega(d^2)$ queries in the worst case at fixed high joint accuracy. A chosen flip also fixes a basis and phase reference.
 
-[Supplement, Sec. S4, Eqs. (114)–(115)](../sources/supplement.pdf#page=31)
+For the forward pair with a shared Haar rotation of the environment, the optimal worst-case cost at fixed $0<\varepsilon<1/2$ is $\Theta(d^2)$.
+
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51)
 
 ## Consequence for the protocol
 

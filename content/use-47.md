@@ -13,12 +13,14 @@ The sender retains $E^m$ and uses entanglement-assisted splitting to deliver $B_
 
 ## Cost of supplying the dilation
 
-The block in this calculation applies $V$ in parallel. To furnish the encoder with a reusable local gate, a supplier must also permit a second input chosen after the first joint output arrives. The first environment can then be kept until after the second call. With an intervening channel this gate realizes the switch as in Fig. S2(b). If a circuit could furnish the gate for every unknown broadcast channel, it could do so for the subclass in which one receiver obtains an arbitrary $d$-dimensional channel output and the other a fixed pure state. Discarding that fixed output leaves a dilation usable in the two-call test. Exact universal supply is therefore impossible with finitely many ordinary queries, and at fixed high accuracy the worst case takes $\Omega(d)$ queries.
+Give one receiver an arbitrary $d$-dimensional channel output and the other a fixed pure state. An ordinary broadcast query then costs one ordinary channel query. Conversely, the pure output factors out of every dilation, leaving a dilation of the arbitrary channel. A reusable encoder gate therefore supplies two calls to that same isometry with room for an intervening operation. The switch test rules out exact finite supply and gives an $\Omega(d^2)$ worst-case cost at fixed high joint accuracy. The splitting calculation uses a parallel block.
 
-[Supplement, Eqs. (113)–(115)](../sources/supplement.pdf#page=31)
+For the forward pair with a shared Haar rotation of the environment, the optimal worst-case cost at fixed $0<\varepsilon<1/2$ is $\Theta(d^2)$.
+
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51)
 
 ## Consequence for the protocol
 
-Once the local gate is available, the authors send $m r_1$ and $m r_2$ classical bits to the two receivers, respectively. Bounds from multipartite convex splitting control the joint state error. Tracing out the sender’s environment can only decrease that error, giving the receivers a simulation of the reduced broadcast channel. The two communication rates price the distribution of the gate’s outputs. The ordinary-query bound prices giving the sender successive uses of the gate in the first place.
+Once the local gate is available, the authors send $m r_1$ and $m r_2$ classical bits to the two receivers, respectively. Bounds from multipartite convex splitting control the joint state error. Tracing out the sender’s environment can only decrease that error, giving the receivers a simulation of the reduced broadcast channel. The two rates measure the communication needed to distribute these outputs once the sender has prepared them.
 
 [Original paper, v2, state-splitting error and subsequent partial trace](https://arxiv.org/abs/2304.12056v2)

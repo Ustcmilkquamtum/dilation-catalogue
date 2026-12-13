@@ -12,12 +12,14 @@ Here $Z_k$ is the verifier’s private memory and $X_k$ the message it sends. On
 
 ## Cost of supplying the dilation
 
-The compiler has circuit descriptions and can reverse the purified gates in the opposite order. Consider the part of this resource needed to implement a single arbitrary verifier operation coherently when the laboratory has only ordinary calls to its reduced channel. Two successive forward uses with fresh workspaces already provide the same dilation on both sides of an intervening channel. Consequently a universal implementation of that gate with $q$ queries would simulate the switch with $q+1$. On arbitrary $d$-dimensional channels, exact supply has no finite deterministic query budget. At fixed high accuracy, even the forward pair requires $\Omega(d)$ queries in the worst case.
+The compiler reverses the purified gates using their descriptions. Focus on supplying one arbitrary verifier step from ordinary calls to its reduced channel alone. Two forward uses of the step with fresh workspaces supply a common isometry on either side of an intervening operation. The switch then costs one additional query. For arbitrary unknown $d$-dimensional steps, exact supply exceeds every finite budget and fixed high joint accuracy requires $\Omega(d^2)$ ordinary queries in the worst case.
 
-[Supplement, Eqs. (113)–(115)](../sources/supplement.pdf#page=31)
+For the forward pair with a shared Haar rotation of the environment, the optimal worst-case cost at fixed $0<\varepsilon<1/2$ is $\Theta(d^2)$.
+
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51)
 
 ## Consequence for the protocol
 
-For an original interaction with $2^{r+1}+1$ turns, both branches of the new test use $2^r+1$ turns. An honest prover can supply the actual midpoint and pass either consistency test whenever the original interaction accepts with certainty. Iterating reduces the number of turns to three. The resource saved is rounds of communication with the prover. The query estimate concerns implementing a reversible verifier step when its circuit description is replaced by access to the reduced channel.
+For an original interaction with $2^{r+1}+1$ turns, both branches of the new test use $2^r+1$ turns. An honest prover can supply the actual midpoint and pass either consistency test whenever the original interaction accepts with certainty. Iterating reduces the number of turns to three. The resource saved is rounds of communication with the prover. The verifier can implement the backward test because it knows which gates prepared the midpoint.
 
 [Original survey, v1, count of forward and backward turns and perfect completeness](https://arxiv.org/abs/1610.01664v1)

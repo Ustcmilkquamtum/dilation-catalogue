@@ -13,10 +13,12 @@ The unspecified columns affect the spectrum of $U$ and hence its time–energy m
 
 ## Cost of supplying the dilation
 
-Given only ordinary queries to an unknown channel, even furnishing the initialized columns already has a cost. A supplier of a full implementing gate would let a user initialize two fresh ancillas, call the same gate before and after a second channel, and retain both outputs. This is the sequential dilation required by Fig. S2(b). Allowing the supplier to choose any valid dilation, deterministic exact supply for all channels remains impossible with finitely many calls. For fixed joint error $0<\varepsilon<1/2$, the worst-case ordinary-query cost grows at least linearly with $d$.
+Initialize the input ancilla of the completed unitary twice, keeping the first output while a second channel acts. The resulting two calls to the same Kraus column supply the switch circuit. For arbitrary unknown channels on $d$ dimensions, no deterministic circuit can supply even these columns exactly with finite ordinary queries. At fixed high joint accuracy they require $\Omega(d^2)$ queries in the worst case. Completing the unitary with a particular eigenphase spectrum imposes a further condition.
 
-[Supplement, Fig. S2(b) and Eqs. (114)–(115)](../sources/supplement.pdf#page=31)
+For the forward pair with a shared Haar rotation of the environment, the optimal worst-case cost at fixed $0<\varepsilon<1/2$ is $\Theta(d^2)$.
+
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51)
 
 ## Consequence for the protocol
 
-Each matrix completion that the authors construct yields an upper bound on their minimum time–energy cost, since it is a feasible unitary in that optimization. Their input includes the Kraus matrices needed to carry out the construction. The ordinary-query bound measures the additional cost of obtaining an executable coherent gate when that implementation data is absent.
+Each matrix completion that the authors construct yields an upper bound on their minimum time–energy cost, since it is a feasible unitary in that optimization. Their input includes the Kraus matrices needed to carry out the construction. Those matrices let the authors vary the unitary completion while holding the channel fixed.

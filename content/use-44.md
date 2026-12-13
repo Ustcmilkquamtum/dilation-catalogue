@@ -12,12 +12,14 @@ Here $\pi_x$ represents observables of the possible successor nodes on a larger 
 
 ## Cost of supplying the dilation
 
-Alice chooses and implements her own strategy in this model. A different resource question arises if a laboratory receives an unknown local channel through ordinary calls and must furnish its coherent implementation on demand. Fix a transcript and consider an arbitrary $d$-dimensional channel at that node. If the laboratory supplies two successive uses of the same dilation, its user can retain the first environment, insert a second channel, and exchange the environments after the second use. This realizes Fig. S2(b) with just one query beyond those spent by the laboratory. Exact universal supply takes more than any finite query budget. At fixed high accuracy, the worst case requires $\Omega(d)$ ordinary queries.
+Fix a transcript and consider Alice’s local operation at that node. A supplier of its coherent implementation must return her private memory. With two successive uses of that implementation, the user can keep the first memory through one intervening query and exchange the two records to recover the switch. For arbitrary unknown $d$-dimensional operations, the worst case requires $\Omega(d^2)$ ordinary queries at fixed high joint accuracy. No finite budget suffices exactly. In the commitment model Alice chooses her own strategy.
 
-[Supplement, Eqs. (113)–(115)](../sources/supplement.pdf#page=31)
+For the forward pair with a shared Haar rotation of the environment, the optimal worst-case cost at fixed $0<\varepsilon<1/2$ is $\Theta(d^2)$.
+
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51)
 
 ## Consequence for the protocol
 
-To open zero, Alice applies the revert operation to the memory she kept. To open one, she first transforms that memory by a transcript-dependent unitary. Bob’s view up to commitment is the same in either case because the choice acts locally on Alice’s side after commitment. The paper uses concealment to bound how well the second opening imitates an honest one. The query estimate prices the coherent implementation one would have to furnish to Alice if her local step were supplied only as a reduced channel.
+To open zero, Alice applies the revert operation to the memory she kept. To open one, she first transforms that memory by a transcript-dependent unitary. Bob’s view up to commitment is the same in either case because the choice acts locally on Alice’s side after commitment. The paper uses concealment to bound how well the second opening imitates an honest one. The freedom to delay this choice comes from keeping the private register coherent throughout commitment.
 
 [Original paper, v2, proof of the bit-commitment theorem, opening strategies](https://arxiv.org/abs/quant-ph/0605224v2)

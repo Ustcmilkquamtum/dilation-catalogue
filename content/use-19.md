@@ -17,10 +17,12 @@ Trace preservation gives the $2I$ term. The environment contraction pairs $A_i$ 
 
 ## Cost of supplying the dilation
 
-The input resource includes two coherent arms and fixes how their environment bases and relative phase fit together. A device that could supply such arms for reuse could supply either arm on two successive inputs. These two uses alone enable a switch by admitting one additional channel call between them. For an arbitrary unknown channel on a $d=2^n$ dimensional system, no deterministic finite-query supplier is exact, and fixed high joint accuracy requires $\Omega(d)$ ordinary queries in the worst case. Choosing an independently rotated dilation for each arm would change the specified pairing.
+Choose one arm and keep its environment before the two arms interfere. Supplying that arm on demand permits two successive calls to the same isometry with a channel between them. For arbitrary unknown $d$-dimensional channels, the resulting switch rules out exact deterministic supply with finitely many ordinary queries. At fixed high joint accuracy even this one arm costs $\Omega(d^2)$ queries in the worst case. The port map also depends on the pairing of the two environment bases.
 
-[Supplement, Sec. S4, Eqs. (114)–(115)](../sources/supplement.pdf#page=31)
+For the forward pair with a shared Haar rotation of the environment, the optimal worst-case cost at fixed $0<\varepsilon<1/2$ is $\Theta(d^2)$.
+
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51)
 
 ## Consequence for the protocol
 
-The paper studies when the port map distinguishes pure input states up to global phase. Independently rotating one set of Kraus operators preserves its individual channel and can change $T$, hence the observable port map. The query estimate concerns obtaining the coherent arms before they are paired. The frame conditions in the paper address the subsequent injectivity question for a given pairing.
+The paper studies when the port map distinguishes pure input states up to global phase. Independently rotating one set of Kraus operators preserves its individual channel and can change $T$, hence the observable port map. The frame conditions characterize injectivity once that pairing is fixed.

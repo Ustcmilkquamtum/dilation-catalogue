@@ -13,9 +13,11 @@ The prover acts on $R$ with a private memory and sends back $B_2,\ldots,B_k$. Th
 
 ## Cost of supplying the dilation
 
-A reusable channel circuit with the labeled output $R$ can return both $AB$ and $R$ after its first call and accept a new input for its second. Such a coherent implementation supplied from ordinary calls alone would yield a switch with one additional query. For arbitrary unknown channels, exact deterministic supply with finitely many queries is impossible. In the equal-dimension family $\dim S=\dim(AB)=d=2^n$, the worst-case supply cost is $\Omega(d)$ at fixed high joint accuracy.
+The verifier can hand $R$ to another party because the circuit returns it together with $AB$. Keeping the first $R$ while another channel acts and calling the same extension again permits the exchange in Fig. 1(b). On arbitrary unknown channels with $\dim S=\dim(AB)=d$, supplying this operation exactly exceeds every finite query budget. At fixed high joint accuracy the two forward calls cost $\Omega(d^2)$ ordinary queries in the worst case.
 
-[Supplement, Sec. S4, Eqs. (114)–(115)](../sources/supplement.pdf#page=31)
+For the forward pair with a shared Haar rotation of the environment, the optimal worst-case cost at fixed $0<\varepsilon<1/2$ is $\Theta(d^2)$.
+
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51)
 
 ## Consequence for the protocol
 

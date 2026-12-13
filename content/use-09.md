@@ -12,11 +12,12 @@ In the single-prover variant one prover both chooses the state and optimizes the
 
 ## Cost of supplying the dilation
 
-Both circuits grant the verifier a forward implementation on clean $E'$ and a choice of channel branch. Setting the control to the branch of the unknown channel selects a dilation on an arbitrary input. Supplying it for two successive verifier calls, including the environment each time, suffices for the switch reduction. The deterministic universal supply problem is impossible exactly with finitely many ordinary queries and costs $\Omega(d)$ in the worst case at fixed high joint accuracy. The maximizing prover’s response in a particular run is one specific use of the released environment.
+In either verification circuit, set the control to the unknown channel and initialize $E'$ afresh. A verifier with two uses of the selected branch can keep the first environment, perform an intervening operation and query the same isometry again. This permits the switch test with one extra channel query. For arbitrary unknown channels on $d$ dimensions, finite ordinary queries cannot supply this gate exactly. At fixed high joint accuracy its forward calls alone cost $\Omega(d^2)$ queries in the worst case.
 
-[Supplement, Sec. S4, Eqs. (113)–(115)](../sources/supplement.pdf#page=31)
+For the forward pair with a shared Haar rotation of the environment, the optimal worst-case cost at fixed $0<\varepsilon<1/2$ is $\Theta(d^2)$.
+
+[v4, Corollary S4.1 and Eqs. (147)–(148)](../v4/2611.10615v4.pdf#page=51)
 
 ## Consequence for the protocol
 
-For the competing provers the optimized Bell acceptance probability is $(1+\sqrt{F(\mathcal N_0,\mathcal N_1)})/2$. For the single prover an input that attains unit acceptance with the optimal response is itself a fixed point. At near-unit acceptance the input can instead have high fidelity with its image while remaining far from every exact fixed point, as the authors show. These are two distinct conclusions of using the verifier’s gate. The query bound applies once to furnishing that reusable gate.
-
+For the competing provers the optimized Bell acceptance probability is $(1+\sqrt{F(\mathcal N_0,\mathcal N_1)})/2$. For the single prover an input that attains unit acceptance with the optimal response is itself a fixed point. At near-unit acceptance the input can instead have high fidelity with its image while remaining far from every exact fixed point, as the authors show. Both tests depend on retaining the branch coherence until the Bell measurement.
