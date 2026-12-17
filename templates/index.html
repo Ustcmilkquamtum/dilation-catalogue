@@ -2,58 +2,59 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Version 4 submitted to arXiv. Read the full manuscript on optimal query bounds for the quantum switch and Stinespring dilation, and explore 150 applications.">
-  <title>Applications of channel dilations · Dilation Catalogue</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dilation Catalogue · Research notes and 150 applications</title>
+  <meta name="description" content="Explore 150 uses of channel dilations and the quantum switch across eight fields. Read the paper, its original proof and a new AI-generated note on accuracy.">
+  <link rel="stylesheet" href="assets/katex/katex.min.css">
   <link rel="stylesheet" href="assets/catalogue.css">
-  <link rel="stylesheet" href="assets/optimality.css?v=4.1">
+  <link rel="stylesheet" href="assets/research.css">
 </head>
-<body id="top">
+<body id="top" class="research catalogue">
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="wrap mast-inner">
   <a class="brand" href="index.html"><span class="mark" aria-hidden="true">𝒱</span>Dilation Catalogue</a>
-  <nav aria-label="Main"><a class="here" href="#fields">Field index</a><a href="v4/2611.10615v4.pdf#page=9">v4 Supplement <span aria-hidden="true">↗</span></a></nav>
+  <nav aria-label="Main">
+    <a href="https://arxiv.org/abs/2611.10615">Paper ↗</a>
+    <a href="accuracy/index.html">Accuracy bounds</a>
+    <a href="optimality/index.html">Original proof</a>
+    <a href="#fields">Field index</a>
+    <a href="https://github.com/Ustcmilkquamtum/dilation-catalogue">GitHub ↗</a>
+  </nav>
 </div></header>
 <main id="main">
-<section class="release" id="v4" aria-labelledby="v4-title">
-  <div class="wrap release-grid">
-    <div class="release-intro">
-      <p class="release-status"><strong>v4 submitted to arXiv</strong><span>Caisheng Cheng · <a href="https://arxiv.org/abs/2611.10615">arXiv:2611.10615</a></span></p>
-      <h2 id="v4-title"><a href="v4/2611.10615v4.pdf">Simulating the quantum switch and Stinespring dilation with quantum circuits is too inefficient to be possible</a></h2>
-    </div>
-    <div class="release-downloads">
-      <a class="paper-pdf" href="v4/2611.10615v4.pdf">Read v4 <span>PDF · 55 pages ↗</span></a>
-      <a href="v4/2611.10615v4-source.zip" download>LaTeX source (ZIP)</a>
-    </div>
-    <div class="release-calendar">
-      <div>
-        <p class="dateline">Submitted to arXiv</p>
-        <p><time datetime="2026-12-12T11:36:00+01:00">Saturday, December 12, 2026</time></p>
-        <p>11:36 Vienna (CET) · 05:36 US Eastern (EST) · 10:36 UTC</p>
-      </div>
-      <div>
-        <p class="dateline">Expected on arXiv</p>
-        <p><time datetime="2026-12-15T02:00:00+01:00">Tuesday, December 15, 2026</time></p>
-        <p>02:00 Vienna (CET) · 01:00 UTC<br>Monday, December 14 at 20:00 US Eastern (EST)</p>
-      </div>
-    </div>
-    <div class="release-results">
-      <h3>What v4 settles</h3>
-      <p>We believe this is the <strong>first work to settle both approximation problems</strong>. At every fixed error 0 &lt; ε &lt; 1/2, the optimal worst-case cost is <strong>Θ(<i>d</i>²) ordinary queries</strong> for both <a href="v4/2611.10615v4.pdf#page=35">simulating the quantum switch</a> and <a href="v4/2611.10615v4.pdf#page=51">supplying two successive uses of the same random Stinespring dilation</a>. Our new quadratic lower bound closes the gap left in <a href="https://arxiv.org/abs/2611.10615v3">v3</a>.</p>
-    </div>
+<section class="feature wrap" aria-labelledby="research-title">
+ <div class="edition"><strong>New research note · AI-generated derivations</strong><span>Draft 2 &nbsp; / &nbsp; <time datetime="2026-12-17">17 December 2026</time></span></div>
+ <h1 id="research-title"><a href="accuracy/index.html">Accuracy dependence of quantum switch simulation and Stinespring dilation</a></h1>
+ <p class="directors">Research directed by <b>Caisheng Cheng</b> and <b>Chenxu Li</b></p>
+ <p class="premise">At fixed high accuracy, both tasks require $\Theta(d^2)$ queries. How do their costs separate as the error $\varepsilon$ decreases?</p>
+ <div class="comparison">
+  <a href="accuracy/accuracy-note.pdf#page={{DILPAGE}}" aria-label="Dilation. Read Theorem S2.2 in the PDF">
+   <div><h2>Stinespring dilation</h2><p>Two successive uses of the same random dilation</p></div>
+   <div class="math-bound">$$\Theta\!\left(\frac{d^2}{\sqrt{\varepsilon}}\right)$$<small>Matching bounds</small></div>
+  </a>
+  <a href="accuracy/accuracy-note.pdf#page={{SWPAGE}}" aria-label="Quantum switch. Read Theorem S4.1 in the PDF">
+   <div><h2>Quantum switch</h2><p>Three batches of queries in a fixed causal order</p></div>
+   <div class="math-bound">$$O\!\left(\frac{d^2}{\varepsilon^{1/3}}\right)$$<small>Improved upper bound</small></div>
+  </a>
+ </div>
+ <div class="note-tools">
+  <div class="downloads">
+   <a class="entry-button" href="accuracy/index.html">Read the derivations <span aria-hidden="true">→</span></a>
+   <a href="accuracy/accuracy-note.pdf">PDF</a>
+   <a href="accuracy/accuracy-note.tex" download>TeX</a>
+   <a href="accuracy/cite.bib" download>BibTeX</a>
   </div>
+  <p class="verification"><strong>Verification in progress.</strong> AI developed the derivations and wrote the note under the authors’ direction. The authors have yet to complete their independent verification.</p>
+ </div>
 </section>
-<section class="release-context" aria-labelledby="earlier-title">
-  <div class="wrap">
-    <div>
-      <h2 id="earlier-title">Exact impossibility and quantum advantage</h2>
-      <p>Our earlier versions showed that no finite number of ordinary queries suffices to implement either task exactly for all input channels. We trace the cost of dilation access through <a href="v4/2611.10615v4.pdf#page=50">seven applications across five fields</a>. We believe that coherent control of channel order and direct access to the channel environment are two manifestations of a new form of quantum advantage.</p>
-    </div>
-  </div>
-</section>
+<div class="companion" id="v4"><div class="wrap">
+ <a href="https://arxiv.org/abs/2611.10615"><span>Associated paper</span><b>arXiv:2611.10615 ↗</b></a>
+ <a href="optimality/index.html"><span>Original fixed-accuracy proof</span><b>12 December 2026 →</b></a>
+</div></div>
 <section class="hero wrap" aria-labelledby="page-title">
   <div class="hero-copy">
-    <h1 id="page-title">Applications of<br><em>channel dilations</em></h1>
+    <a class="collection-size" href="#fields">150 papers · 8 research fields ↓</a>
+    <h2 id="page-title">Applications of<br><em>channel dilations</em></h2>
     <p>An ordinary query returns the output of a quantum channel. Many protocols also use its environment. What does it cost to supply that access?</p>
     <div class="entry-actions">
       <a class="entry-button" href="papers/gilyen-petz.html">Read the Petz recovery example <span aria-hidden="true">→</span></a>
@@ -78,7 +79,7 @@
   <div class="wrap">
     <h2 id="author-note-title">A note from the author</h2>
     <p>I have personally verified only the seven applications discussed in the Letter and its Supplemental Material. These are marked <strong>Author-confirmed</strong> in the field index. I wrote the other 143 entries with assistance from GPT. They may contain errors. If you spot a mistake, please email me at <a href="mailto:ccs112202@mail.ustc.edu.cn?subject=Dilation%20Catalogue%20correction">ccs112202@mail.ustc.edu.cn</a> with the entry title and the passage or equation in question.</p>
-    <p>The 150 entries use the <a href="v4/2611.10615v4.pdf#page=50">v4 query bounds</a>. Each entry identifies the operation a protocol uses and what it would cost to supply that operation from ordinary channel queries.</p>
+    <p>The 150 entries use the <a href="v4/2611.10615v4.pdf#page=50">fixed-accuracy bounds</a>. Each entry identifies the operation a protocol uses and what it would cost to supply that operation from ordinary channel queries.</p>
   </div>
 </section>
 <div class="index-band" id="fields"><div class="wrap index-layout">

@@ -1,0 +1,15 @@
+{
+  "DILPAGE": "10",
+  "SWPAGE": "18",
+  "TASKPAGE": "2",
+  "BATCHPAGE": "3",
+  "ORDERPAGE": "12",
+  "CANCELPAGE": "24",
+  "DEPHPAGE": "28",
+  "FRAMEPAGE": "30",
+  "FRAMEEND": "39",
+  "RAREPAGE": "39",
+  "CENTPAGE": "47",
+  "ENDPAGE": "51",
+  "PAGES": "52"
+}

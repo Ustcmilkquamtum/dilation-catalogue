@@ -1,25 +1,19 @@
 # Dilation Catalogue
 
-## Version 4 submitted to arXiv · December 12, 2026
+[Browse the catalogue](https://ustcmilkquamtum.github.io/dilation-catalogue/) · [Paper on arXiv](https://arxiv.org/abs/2611.10615) · [Explore 150 papers in eight fields](https://ustcmilkquamtum.github.io/dilation-catalogue/#fields)
 
-**[Read the submitted manuscript (PDF, 55 pages)](https://ustcmilkquamtum.github.io/dilation-catalogue/v4/2611.10615v4.pdf)** · [LaTeX source (ZIP)](https://ustcmilkquamtum.github.io/dilation-catalogue/v4/2611.10615v4-source.zip) · [arXiv record](https://arxiv.org/abs/2611.10615) · [Browse the catalogue](https://ustcmilkquamtum.github.io/dilation-catalogue/#fields)
+## [Accuracy dependence of quantum switch simulation and Stinespring dilation](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/)
 
-**Simulating the quantum switch and Stinespring dilation with quantum circuits is too inefficient to be possible**  
-Caisheng Cheng · arXiv:2611.10615v4
+**Draft 2 · 17 December 2026 · AI-generated research note**
 
-> **Submitted to arXiv on Saturday, December 12, 2026** at **11:36 in Vienna (CET)** · 05:36 US Eastern (EST) · 10:36 UTC.  
-> **Expected on arXiv on Tuesday, December 15, 2026** at 02:00 in Vienna (01:00 UTC), corresponding to Monday, December 14 at 20:00 US Eastern (EST). The full submitted paper is available here now.
+Caisheng Cheng and Chenxu Li directed this research. AI developed the mathematical derivations, wrote the note and performed preliminary checks. Independent verification by the authors is in progress. The note is separate from the paper's Supplemental Material.
 
-### What v4 settles
+At fixed high accuracy, both tasks have quadratic query cost in the dimension $d$. What changes as the error $\varepsilon$ decreases?
 
-We believe this is the **first work to settle the optimal query complexity of approximation for both tasks**. For every fixed $0 < \varepsilon < 1/2$, the optimal worst-case cost is $\Theta(d^2)$ ordinary channel queries in each case, where $d$ is the system dimension.
+- **Two successive uses of a common random Stinespring dilation** have matching upper and lower bounds of order $d^2/\sqrt{\varepsilon}$ in the draft.
+- **The quantum switch** admits a three-batch construction using $O(d^2/\varepsilon^{1/3})$ queries. The error exponent is optimal at fixed dimension. The optimal joint dependence on dimension and error remains open.
 
-- **Quantum switch.** A single circuit must reproduce the switch for every pair of unknown channels. [Theorem 2](https://ustcmilkquamtum.github.io/dilation-catalogue/v4/2611.10615v4.pdf#page=4) gives the optimal total number of queries to the pair.
-- **Stinespring dilation.** The circuit must supply two successive uses of the same random dilation of an unknown channel. The second input may depend on the first output, including its environment. [Corollary S4.1](https://ustcmilkquamtum.github.io/dilation-catalogue/v4/2611.10615v4.pdf#page=51) gives the matching bounds for this joint task.
-
-[Version 3](https://arxiv.org/abs/2611.10615v3) left a gap between a linear lower bound and a quadratic upper bound. Version 4 closes it with a [quadratic lower bound](https://ustcmilkquamtum.github.io/dilation-catalogue/v4/2611.10615v4.pdf#page=35).
-
-Earlier versions also proved that no finite number of ordinary queries suffices for exact universal simulation of either task. The [applications in five fields](https://ustcmilkquamtum.github.io/dilation-catalogue/v4/2611.10615v4.pdf#page=50) trace the cost of supplying dilation access in quantum learning, quantum algorithms and error correction, quantum thermodynamics, quantum Shannon theory, and quantum cryptography. We believe that coherent control of channel order and direct access to the channel environment are **two manifestations of a new form of quantum advantage**.
+[Read the derivations](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/) · [PDF](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/accuracy-note.pdf) · [Single-file TeX](docs/accuracy/accuracy-note.tex) · [Source ZIP](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/accuracy-source.zip) · [BibTeX](docs/accuracy/cite.bib)
 
 ## Original proof and required attribution · December 12, 2026
 
@@ -31,7 +25,7 @@ At each fixed error $0 < \varepsilon < 1/2$, both simulating the quantum switch 
 
 [Full proof (PDF)](docs/optimality/optimality.pdf) · [LaTeX source](docs/optimality/optimality-source.zip) · [BibTeX](docs/optimality/cite.bib)
 
-This proof was developed in discussions with ChatGPT, which contributed to the derivation, checking and writing of the argument. The submitted v4 manuscript contains the revised proof in Section S3.D and the dilation result in Section S4.
+This proof was developed in discussions with ChatGPT, which contributed to the derivation, checking and writing of the argument. The paper contains the revised proof in Section S3.D and the dilation result in Section S4.
 
 ## Research catalogue
 
@@ -45,7 +39,7 @@ Each entry points to the operation in the original paper, explains which query b
 
 I have personally verified only the seven applications discussed in the Letter and its [Supplemental Material](https://ustcmilkquamtum.github.io/dilation-catalogue/v4/2611.10615v4.pdf#page=50). These are marked **Author-confirmed** in the field index. I wrote the other 143 entries with assistance from GPT. They may contain errors. If you spot a mistake, please email me at [ccs112202@mail.ustc.edu.cn](mailto:ccs112202@mail.ustc.edu.cn?subject=Dilation%20Catalogue%20correction) with the entry title and the passage or equation in question.
 
-The entries use [the v4 results](docs/v4/2611.10615v4.pdf#page=50). The field index includes 137 examples involving dilations and 13 involving the full switch. Each entry separates the cost of supplying an operation from the cost of the task that uses it.
+The entries use [the fixed-accuracy results](docs/v4/2611.10615v4.pdf#page=50). The field index includes 137 examples involving dilations and 13 involving the full switch. Each entry separates the cost of supplying an operation from the cost of the task that uses it.
 
 ## Suggest a paper
 
@@ -55,11 +49,13 @@ The entries use [the v4 results](docs/v4/2611.10615v4.pdf#page=50). The field in
 
 Open `docs/index.html` in a browser to read the catalogue offline. The rendered pages, equation fonts and supplement are included. The source links open the original publications online.
 
-The editable entries are in `content/`. Each entry has a Markdown file and a bibliographic record in `content/papers.json`. To rebuild after editing, install Node.js and PowerShell 7 (available as `pwsh`), then run these commands from the repository root:
+The editable entries are in `content/`. Each entry has a Markdown file and a bibliographic record in `content/papers.json`. To rebuild after editing, install Node.js and PowerShell 7 (available as `pwsh`), then run these commands from the repository root.
 
 ```sh
 npm install
 npm run build
 ```
+
+The research pages use `templates/index.html` and `templates/accuracy.html`. Their links to PDF pages are set in `content/accuracy-pages.json`. Run `node build-entry.cjs --research-only` to refresh both pages without rebuilding the 150 catalogue entries.
 
 The GitHub Pages publishing source is the `/docs` folder on `main`.

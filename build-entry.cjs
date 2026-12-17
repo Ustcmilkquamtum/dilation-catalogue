@@ -78,7 +78,7 @@ function renderBody(slug, operation = 'dilation') {
 }
 
 fs.mkdirSync(path.join(__dirname, 'docs/papers'), {recursive: true});
-for (const paper of papers) {
+if (!process.argv.includes('--research-only')) for (const paper of papers) {
   if (!fields[paper.field]) throw Error('Unknown field for ' + paper.slug);
   const reviewLabels = {
     manuscript: 'Author-confirmed application from the Letter and its Supplemental Material.',
@@ -116,6 +116,20 @@ for (const [id, field] of Object.entries(fields)) {
   fieldLinks.push('<a href="#' + id + '">' + field + ' <span class="field-count">(' + entries.length + ')</span></a>');
   fieldSections.push('<section class="field" id="' + id + '"><h2>' + field + '</h2>\n' + entries.join('\n') + '\n</section>');
 }
-write('docs/index.html', read('templates/index.html')
+const pageNumbers = JSON.parse(read('content/accuracy-pages.json'));
+function researchTemplate(file) {
+  return read(file)
+    .replace(/\{\{([A-Z]+)\}\}/g, (slot, key) => {
+      if (key === 'FIELDS') return slot;
+      if (!Object.hasOwn(pageNumbers, key)) throw Error('No page for ' + key);
+      return pageNumbers[key];
+    })
+    .replace(/\$\$([\s\S]*?)\$\$|\$([^$\n]+)\$/g, (_, block, inline) =>
+      katex.renderToString((block ?? inline).trim(), {
+        displayMode: block !== undefined, output: 'htmlAndMathml', throwOnError: true
+      }));
+}
+write('docs/accuracy/index.html', researchTemplate('templates/accuracy.html'));
+write('docs/index.html', researchTemplate('templates/index.html')
   .replace('{{FIELD_LINKS}}', () => fieldLinks.join('\n'))
   .replace('{{FIELDS}}', () => fieldSections.join('\n')));
