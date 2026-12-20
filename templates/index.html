@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dilation Catalogue · Research notes and 150 applications</title>
-  <meta name="description" content="Explore 150 uses of channel dilations and the quantum switch across eight fields. Read the paper, the AI-generated accuracy note and their formal proofs in Lean 4.">
+  <meta name="description" content="Read the authors’ account of the paper and AI-generated accuracy note, inspect the Lean 4 proofs and checks for 37 results, and explore 150 applications of channel dilations.">
   <link rel="stylesheet" href="assets/katex/katex.min.css">
   <link rel="stylesheet" href="assets/catalogue.css">
-  <link rel="stylesheet" href="assets/research.css">
+  <link rel="stylesheet" href="assets/research.css?v=422e2f9d">
 </head>
 <body id="top" class="research catalogue">
 <a class="skip" href="#main">Skip to content</a>
@@ -23,22 +23,57 @@
   </nav>
 </div></header>
 <main id="main">
-<section class="lean-shelf" aria-labelledby="lean-title">
+<section class="lean-shelf" aria-labelledby="lean-title" id="proofs">
  <div class="wrap">
-  <div class="lean-heading">
-   <h2 id="lean-title"><a href="lean/index.html">Lean verification</a></h2>
-   <a href="lean/index.html#checks">How the tests work →</a>
+  <header class="lean-heading">
+   <div>
+    <h2 id="lean-title"><a href="lean/index.html">Formal proofs in <em>Lean 4</em></a></h2>
+    <p>A note from <b>Caisheng Cheng</b> and <b>Chenxu Li</b></p>
+   </div>
+   <svg class="lean-orders" width="340" viewBox="0 0 360 80" fill="none" aria-hidden="true" focusable="false">
+    <g stroke="currentColor" stroke-width="1.2">
+     <path d="M6 40H32C60 40 58 17 88 17H102M32 40C60 40 58 63 88 63H102M130 17H230M130 63H230M258 17H272C302 17 300 40 328 40H354M258 63H272C302 63 300 40 328 40"/>
+     <path d="m175 12 8 5-8 5m0 36 8 5-8 5" stroke-linecap="round" stroke-linejoin="round"/>
+     <rect x="102" y="3" width="28" height="28" rx="3"/><rect x="230" y="3" width="28" height="28" rx="3"/>
+     <rect x="102" y="49" width="28" height="28" rx="3"/><rect x="230" y="49" width="28" height="28" rx="3"/>
+     <circle cx="4" cy="40" r="2.5"/><circle cx="356" cy="40" r="2.5"/>
+    </g>
+    <g fill="currentColor" text-anchor="middle">
+     <text x="116" y="23">A</text><text x="244" y="23">B</text>
+     <text x="116" y="69">B</text><text x="244" y="69">A</text>
+    </g>
+   </svg>
+   <a class="lean-run" href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/actions/runs/50576627473">
+    <svg width="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true" focusable="false">
+     <circle cx="18" cy="18" r="16"/><path d="m10.5 18 5 5 10-10" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span><b>All Lean checks passed</b><span>GitHub run ↗</span></span>
+   </a>
+  </header>
+  <div class="lean-spread">
+   <section class="lean-source" aria-labelledby="lean-paper">
+    <p class="lean-edition"><span>arXiv v5</span> Verified by the authors</p>
+    <h3 id="lean-paper"><a href="lean/paper/index.html">Paper and Supplement</a></h3>
+    <p class="lean-statement">We verified the original proofs. <strong>We guarantee their correctness and take full responsibility for them.</strong> The Lean code provides an extra safeguard and lets referees check each result.</p>
+    <div class="lean-actions">
+     <a class="lean-guide" href="lean/paper/index.html">Explore 23 results <span aria-hidden="true">→</span></a>
+     <a class="lean-code" href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/tree/6fc3c9a41f4425700dde5cf492f35522c702248d/Paper" aria-label="Lean code for the paper and Supplement on GitHub">Lean code ↗</a>
+    </div>
+   </section>
+   <section class="lean-source" aria-labelledby="lean-note">
+    <p class="lean-edition"><span>Draft 2</span> Author review in progress</p>
+    <h3 id="lean-note"><a href="lean/accuracy/index.html">AI-generated accuracy note</a></h3>
+    <p class="lean-statement"><strong>We have not yet independently verified the AI-generated derivations.</strong> We published the Lean code for all 14 results and confirmed that every formal proof passed the checks.</p>
+    <div class="lean-actions">
+     <a class="lean-guide" href="lean/accuracy/index.html">Explore 14 results <span aria-hidden="true">→</span></a>
+     <a class="lean-code" href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/tree/6fc3c9a41f4425700dde5cf492f35522c702248d/Accuracy" aria-label="Lean code for the AI-generated accuracy note on GitHub">Lean code ↗</a>
+    </div>
+   </section>
   </div>
-  <a class="lean-source" href="lean/paper/index.html">
-   <span class="lean-edition">arXiv v5 · 23 results</span>
-   <strong>Paper &amp; Supplement <span>in Lean</span></strong>
-   <span class="lean-go" aria-hidden="true">→</span>
-  </a>
-  <a class="lean-source" href="lean/accuracy/index.html">
-   <span class="lean-edition">AI research note · 14 results</span>
-   <strong>Accuracy bounds <span>in Lean</span></strong>
-   <span class="lean-go" aria-hidden="true">→</span>
-  </a>
+  <div class="lean-evidence">
+   <p>Lean4Lean rechecked <b>1,427 proof modules</b>. Lean Comparator checked the proofs against <b>12 public statements</b>.</p>
+   <a href="lean/index.html#checks">How the tests work <span aria-hidden="true">→</span></a>
+  </div>
  </div>
 </section>
 <section class="feature wrap" aria-labelledby="research-title">
@@ -63,7 +98,7 @@
    <a href="accuracy/accuracy-note.tex" download>TeX</a>
    <a href="accuracy/cite.bib" download>BibTeX</a>
   </div>
-  <p class="verification"><strong>Author review in progress.</strong> AI derived the results and wrote Draft 2 under the authors’ direction. The <a href="lean/accuracy/index.html">Lean checks</a> cover the formal statements. The authors’ independent review is separate.</p>
+  <p class="verification"><strong>About the formalization.</strong> AI wrote Draft 2 and the Lean code for both manuscripts. The <a href="lean/accuracy/index.html">Lean checks</a> verify the formal proofs. Assessing how faithfully the formal statements capture the manuscripts still requires human review.</p>
  </div>
 </section>
 <div class="companion" id="v4"><div class="wrap">

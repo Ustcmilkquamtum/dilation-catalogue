@@ -4,12 +4,13 @@
 
 ## [Quantum switch proofs in Lean 4](https://ustcmilkquamtum.github.io/dilation-catalogue/lean/)
 
-| Source | Formal proofs and tests |
-| --- | --- |
-| Paper and Supplement, arXiv:2611.10615v5 | [23 results](https://ustcmilkquamtum.github.io/dilation-catalogue/lean/paper/) |
-| AI-generated accuracy note, Draft 2 | [14 results](https://ustcmilkquamtum.github.io/dilation-catalogue/lean/accuracy/) |
+**[All Lean checks passed](https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/actions/runs/50576627473)** for the [published revision](https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/tree/6fc3c9a41f4425700dde5cf492f35522c702248d). The following note is from Caisheng Cheng and Chenxu Li.
 
-The [Lean repository](https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean) contains the formal statements, proof terms, dependency checks and replay instructions. AI produced the formalization. The authors’ review of the mathematics and the checks on the Lean code are separate.
+**Paper and Supplement, arXiv v5.** We verified the original proofs. We guarantee their correctness and take full responsibility for them. The Lean code provides an extra safeguard and lets referees check each result. [Explore 23 results](https://ustcmilkquamtum.github.io/dilation-catalogue/lean/paper/) · [Lean code](https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/tree/6fc3c9a41f4425700dde5cf492f35522c702248d/Paper)
+
+**AI-generated accuracy note, Draft 2.** We have not yet independently verified the AI-generated derivations. We published the Lean code for all 14 results and confirmed that every formal proof passed the checks. [Explore 14 results](https://ustcmilkquamtum.github.io/dilation-catalogue/lean/accuracy/) · [Lean code](https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/tree/6fc3c9a41f4425700dde5cf492f35522c702248d/Accuracy)
+
+AI produced both Lean formalizations. The [verification guide](https://ustcmilkquamtum.github.io/dilation-catalogue/lean/#checks) explains the checks on the formal proofs. Assessing how faithfully the formal statements capture the manuscripts still requires human review.
 
 ## [Accuracy dependence of quantum switch simulation and Stinespring dilation](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/)
 
