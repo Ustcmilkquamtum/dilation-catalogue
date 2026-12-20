@@ -2,6 +2,15 @@
 
 [Browse the catalogue](https://ustcmilkquamtum.github.io/dilation-catalogue/) · [Paper on arXiv](https://arxiv.org/abs/2611.10615) · [Explore 150 papers in eight fields](https://ustcmilkquamtum.github.io/dilation-catalogue/#fields)
 
+## [Quantum switch proofs in Lean 4](https://ustcmilkquamtum.github.io/dilation-catalogue/lean/)
+
+| Source | Formal proofs and tests |
+| --- | --- |
+| Paper and Supplement, arXiv:2611.10615v5 | [23 results](https://ustcmilkquamtum.github.io/dilation-catalogue/lean/paper/) |
+| AI-generated accuracy note, Draft 2 | [14 results](https://ustcmilkquamtum.github.io/dilation-catalogue/lean/accuracy/) |
+
+The [Lean repository](https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean) contains the formal statements, proof terms, dependency checks and replay instructions. AI produced the formalization. The authors’ review of the mathematics and the checks on the Lean code are separate.
+
 ## [Accuracy dependence of quantum switch simulation and Stinespring dilation](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/)
 
 **Draft 2 · 17 December 2026 · AI-generated research note**
@@ -57,5 +66,7 @@ npm run build
 ```
 
 The research pages use `templates/index.html` and `templates/accuracy.html`. Their links to PDF pages are set in `content/accuracy-pages.json`. Run `node build-entry.cjs --research-only` to refresh both pages without rebuilding the 150 catalogue entries.
+
+The three static pages in `docs/lean/` are generated in the [Lean project](https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean) from the verified revision. In a clean checkout of that project, use `python3 scripts/reader.py <full-commit-sha> --release --run <successful-run-id>` after confirming that the GitHub Actions run succeeded for that commit. The generator reads the public GitHub run metadata and checks the revision, workflow and result before displaying a success badge. Copy the contents of `.lake/reader/` together to `docs/lean/`. The catalogue build preserves these pages.
 
 The GitHub Pages publishing source is the `/docs` folder on `main`.

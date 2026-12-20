@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dilation Catalogue · Research notes and 150 applications</title>
-  <meta name="description" content="Explore 150 uses of channel dilations and the quantum switch across eight fields. Read the paper, its original proof and a new AI-generated note on accuracy.">
+  <meta name="description" content="Explore 150 uses of channel dilations and the quantum switch across eight fields. Read the paper, the AI-generated accuracy note and their formal proofs in Lean 4.">
   <link rel="stylesheet" href="assets/katex/katex.min.css">
   <link rel="stylesheet" href="assets/catalogue.css">
   <link rel="stylesheet" href="assets/research.css">
@@ -18,10 +18,29 @@
     <a href="accuracy/index.html">Accuracy bounds</a>
     <a href="optimality/index.html">Original proof</a>
     <a href="#fields">Field index</a>
+    <a href="lean/index.html">Lean proofs</a>
     <a href="https://github.com/Ustcmilkquamtum/dilation-catalogue">GitHub ↗</a>
   </nav>
 </div></header>
 <main id="main">
+<section class="lean-shelf" aria-labelledby="lean-title">
+ <div class="wrap">
+  <div class="lean-heading">
+   <h2 id="lean-title"><a href="lean/index.html">Lean verification</a></h2>
+   <a href="lean/index.html#checks">How the tests work →</a>
+  </div>
+  <a class="lean-source" href="lean/paper/index.html">
+   <span class="lean-edition">arXiv v5 · 23 results</span>
+   <strong>Paper &amp; Supplement <span>in Lean</span></strong>
+   <span class="lean-go" aria-hidden="true">→</span>
+  </a>
+  <a class="lean-source" href="lean/accuracy/index.html">
+   <span class="lean-edition">AI research note · 14 results</span>
+   <strong>Accuracy bounds <span>in Lean</span></strong>
+   <span class="lean-go" aria-hidden="true">→</span>
+  </a>
+ </div>
+</section>
 <section class="feature wrap" aria-labelledby="research-title">
  <div class="edition"><strong>New research note · AI-generated derivations</strong><span>Draft 2 &nbsp; / &nbsp; <time datetime="2026-12-17">17 December 2026</time></span></div>
  <h1 id="research-title"><a href="accuracy/index.html">Accuracy dependence of quantum switch simulation and Stinespring dilation</a></h1>
@@ -44,7 +63,7 @@
    <a href="accuracy/accuracy-note.tex" download>TeX</a>
    <a href="accuracy/cite.bib" download>BibTeX</a>
   </div>
-  <p class="verification"><strong>Verification in progress.</strong> AI developed the derivations and wrote the note under the authors’ direction. The authors have yet to complete their independent verification.</p>
+  <p class="verification"><strong>Author review in progress.</strong> AI derived the results and wrote Draft 2 under the authors’ direction. The <a href="lean/accuracy/index.html">Lean checks</a> cover the formal statements. The authors’ independent review is separate.</p>
  </div>
 </section>
 <div class="companion" id="v4"><div class="wrap">

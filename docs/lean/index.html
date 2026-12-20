@@ -1,0 +1,1226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How many calls to two unknown quantum channels does a circuit need to simulate their quantum switch? Explore the exact obstruction, the cost of approximation and the role of shared Stinespring dilations.">
+<link rel="canonical" href="https://ustcmilkquamtum.github.io/dilation-catalogue/lean/">
+<title>Quantum switch proofs in Lean · Dilation Catalogue</title>
+<style>
+:root{color-scheme:light;--paper:#fcfaf6;--ink:#262225;--muted:#5b555b;--berry:#75344e;--deep:#502237;--line:#d9d3cd;--tint:#f1e6e9;--green:#285e4e;--serif:"STIX Two Text",Georgia,serif;--sans:"Source Sans 3","Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-padding-top:1.5rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
+a{color:var(--berry);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--deep)}
+button,input{color:inherit;font:inherit}
+button,summary{cursor:pointer}
+button{background:none;border:0;padding:0}
+:focus-visible{outline:3px solid #99607a;outline-offset:4px}
+[hidden]{display:none!important}
+.skip{position:absolute;left:1rem;top:-8rem;background:var(--paper);padding:1rem;z-index:2}
+.skip:focus{top:1rem}
+h1,h2,h3,p{margin:0}
+.wrap{width:min(1160px,90%);margin-inline:auto}
+header{border-top:5px solid var(--deep);border-bottom:1px solid var(--line)}
+.mast,.brand,nav,.edition,.titleline,.filters,.tabs,.search,.group-title,footer .wrap,footer .wrap>div{display:flex;align-items:center}
+.mast,.edition,.titleline,.filters,.group-title,footer .wrap{justify-content:space-between}
+.mast{padding-block:1.22rem;gap:1.2rem;flex-wrap:wrap}
+.mast a{text-decoration:none;color:var(--ink)}
+.mast a:hover{text-decoration:underline;color:var(--berry)}
+.brand{font:1.34rem var(--serif);gap:.63rem;letter-spacing:-.025em}
+.brand span{font:1.56rem var(--serif);color:var(--berry)}
+nav{gap:clamp(.8rem,2.4vw,2.25rem);font-size:.94rem;flex-wrap:wrap}
+.intro{padding:clamp(2rem,4.4vw,3.8rem) 0 2rem}
+.edition,.caps,.group-title h3{font-size:.77rem;text-transform:uppercase;font-weight:650;letter-spacing:.11em;color:var(--berry)}
+.edition a{font-size:.74rem;letter-spacing:.05em;color:var(--muted);text-transform:none;text-decoration:none}
+.edition a:hover{text-decoration:underline}
+h1{font:normal clamp(2.95rem,5.3vw,4.65rem)/1.02 var(--serif);letter-spacing:-.052em;margin:1.1rem 0;text-wrap:balance}
+.lead{max-width:930px;font:clamp(1.18rem,1.72vw,1.45rem)/1.44 var(--serif)}
+.findings,.credits,.detail-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.findings{border-block:1px solid #ae9fa2}
+.findings a{display:flex;align-items:center;gap:1.2rem;justify-content:space-between;text-decoration:none;color:inherit;padding:1.65rem 1.65rem 1.65rem 0}
+.findings a+a{padding-left:2.15rem;padding-right:0;border-left:1px solid var(--line)}
+.findings h2,.credits h2{font:normal 1.65rem/1.14 var(--serif);letter-spacing:-.028em;margin:.35rem 0 .5rem}
+.findings h2:after{content:" ↘";color:var(--berry);font-size:1.1rem}
+.findings a:hover h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.17em;color:var(--berry)}
+.findings p,.credits p,.hint,.count,.group-title a{font-size:.96rem;color:var(--muted)}
+.formula{font:clamp(1.7rem,2.8vw,2.55rem)/1.35 var(--serif);color:var(--berry);white-space:nowrap;letter-spacing:-.04em}
+sup,sub{line-height:0;font-size:.59em}
+.credits{gap:4.3rem;padding:1.6rem 0 2.85rem}
+.credits h2{font-size:1.33rem}
+.scope{display:inline-block;margin-top:.4rem;font-size:.93rem}
+.titleline{gap:1rem;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:.72rem}
+.titleline h2{font:2.22rem/1.12 var(--serif);letter-spacing:-.038em}
+.count{font-variant-numeric:tabular-nums}
+.filters{margin:1.1rem 0 .68rem;gap:1.1rem;flex-wrap:wrap}
+.tabs{gap:.18rem;border:1px solid var(--line);border-radius:6px;padding:.19rem}
+.tabs button{font-size:.94rem;font-weight:550;padding:.36rem 1.02rem;border-radius:4px}
+.tabs button span{font-size:.8rem;padding-left:.2rem;font-weight:400}
+.tabs button[aria-pressed=true]{color:#fff;background:var(--berry)}
+.tabs button[aria-pressed=false]:hover{background:var(--tint)}
+.search{gap:.6rem;flex-basis:340px;border-bottom:1px solid #97858d;padding:.4rem 0;color:var(--muted)}
+.search input{min-width:0;flex:1;background:none;border:0;color:var(--ink)}
+.search input::placeholder{color:#635861}
+.hint{margin:.84rem 0}
+.group{margin:2rem 0 2.6rem}
+.group-title{gap:1rem;border-bottom:1px solid #b7a7aa;padding-bottom:.65rem}
+.group-title a{font-size:.89rem;color:var(--berry);white-space:nowrap}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:grid;align-items:center;grid-template-columns:8.35rem minmax(0,1fr) auto 1.3rem;gap:.85rem;padding:1.12rem .75rem;font-size:1rem}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:#f7f0ef}
+summary:after{content:"+";text-align:center;font-size:1.26rem;line-height:1;color:var(--berry)}
+details[open] summary:after{content:"−"}
+details[open],details:target{background:#f6efed}
+details[open] summary{color:var(--deep)}
+.key{color:var(--berry);font-weight:600;font-size:.91rem;font-variant-numeric:tabular-nums}
+.name{font:1.35rem/1.23 var(--serif);letter-spacing:-.02em}
+.check{display:inline-flex;align-items:center;gap:.35rem;font-size:.87rem;font-weight:550;color:var(--green)}
+.detail-body{padding:0 2.9rem 1.3rem 9.95rem;gap:2rem}
+.detail-body p+p{margin-top:.75rem}
+.detail-body a{overflow-wrap:anywhere}
+.detail-body .route{color:#544c53;font-size:.94rem}
+.detail-body .jump{font-size:.91rem;margin-top:.92rem}
+.detail-body .jump a{display:inline-block;margin-right:.75rem;margin-block:.12rem}
+.detail-body .footnote{font-size:.85rem;color:#655863}
+.detail-body ul{padding:0;margin:.62rem 0 .85rem;list-style:none}
+.detail-body li{line-height:1.35;margin:.5rem 0}
+.detail-body li .footnote{display:block;margin:.12rem 0 .7rem;font-variant-numeric:tabular-nums}
+code{font:normal .85rem/1.42 ui-monospace,"SFMono-Regular",Consolas,monospace;overflow-wrap:anywhere}
+.empty{padding:2rem 0 4rem}
+.empty button{text-decoration:underline;color:var(--berry)}
+footer{border-top:1px solid #b7a7aa;padding:1.6rem 0 2.2rem}
+footer .wrap,footer .wrap>div{flex-wrap:wrap;gap:.65rem 1.35rem;font-size:.9rem}
+.quick-links,.build-record{display:flex;flex-wrap:wrap;gap:.6rem 1.35rem;font-size:.93rem}
+.quick-links{margin-top:1.45rem}
+.quick-links a{text-decoration:none;font-weight:600}
+.quick-links a:hover{text-decoration:underline}
+.credits p+p{margin-top:.68rem}
+.checks{padding-bottom:2.9rem}
+.titleline>a{font-size:.92rem}
+.test-list{counter-reset:test;list-style:none;padding:0;margin:1.35rem 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.35rem}
+.test-list li{position:relative;counter-increment:test;font-size:.91rem}
+.test-list li+li{padding-left:1.3rem;border-left:1px solid var(--line)}
+.test-list h3{font:1.31rem/1.17 var(--serif);letter-spacing:-.026em}
+.test-list h3:before{content:"0" counter(test);font:600 .78rem/1 var(--sans);color:var(--berry);display:block;letter-spacing:.1em;padding:0 0 .5rem}
+.test-list p{margin:.8rem 0;color:var(--muted)}
+.build-record{background:#efece5;color:#494449;justify-content:space-between;padding:.85rem 1rem;gap:.65rem;align-items:center;line-height:1.45}
+.build-record a{max-width:100%;min-width:0;overflow-wrap:anywhere}
+.passed{font-weight:650;color:var(--green)}
+.audit-files{margin-top:1.35rem;border-top:1px solid var(--line);padding-top:.72rem}
+.audit-files .jump,.audit-files .footnote{margin-top:.4rem}
+.audit-files .jump a{max-width:100%;font-variant-numeric:tabular-nums}
+.examples{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2.5rem;border-block:1px solid var(--line);padding-block:1.18rem}
+.examples h3{font:1.22rem/1.32 var(--serif);letter-spacing:-.015em;color:var(--ink)}
+.examples article{color:var(--muted);font-size:.93rem}
+.examples p{margin:.46rem 0}
+.examples article>a{display:inline-block;margin-right:1rem;font-size:.91rem}
+.findings sup{letter-spacing:0}
+@media(max-width:1050px){
+  .test-list{grid-template-columns:1fr 1fr}
+  .test-list li:nth-child(3){padding-left:0;border-left:0}
+  .findings a{gap:1.05rem}
+  .formula{font-size:1.68rem}
+}
+@media(max-width:860px){
+  .mast{gap:.75rem}
+  .findings,.credits,.detail-body{grid-template-columns:1fr}
+  .examples{grid-auto-flow:row;gap:1.2rem}
+  .findings a,.findings a+a{padding:1.18rem 0;border-left:0}
+  .findings a+a{border-top:1px solid var(--line)}
+  .credits{gap:1rem;padding-bottom:2rem}
+  .detail-body{gap:1.2rem;padding-left:1rem}
+  summary{grid-template-columns:5.4rem minmax(0,1fr) auto 1.2rem;gap:.7rem}
+  .search{flex:1;min-width:235px}
+}
+@media(max-width:580px){
+  .wrap{width:calc(100% - 2.15rem)}
+  .edition,.titleline{gap:.5rem;flex-wrap:wrap}
+  .quick-links{gap:.5rem 1rem;font-size:.88rem;margin-top:1rem}
+  h1{font-size:clamp(2.26rem,10vw,2.95rem)}
+  .formula{letter-spacing:-.025em}
+  .test-list{grid-template-columns:1fr}
+  .test-list li+li{border:0;padding-left:0}
+  .test-list h3:before{display:inline;padding-right:.55rem}
+  .test-list p{margin:.45rem 0}
+  .build-record{font-size:.86rem}
+  .titleline h2{font-size:1.88rem}
+  .checks{padding-bottom:2rem}
+  .mast{padding-block:.92rem}
+  nav{font-size:.83rem;gap:.36rem .98rem}
+  .intro{padding:1.85rem 0 1.45rem}
+  .edition,.caps,.group-title h3{font-size:.7rem;letter-spacing:.08em}
+  .edition a{font-size:.68rem}
+  .lead{font-size:1.11rem}
+  .findings a,.findings a+a{gap:.65rem}
+  .findings h2{font-size:1.35rem}
+  .findings p{font-size:.9rem}
+  .formula{font-size:1.53rem}
+  .search{flex-basis:100%}
+  .tabs{width:100%}
+  .tabs button{flex-grow:1;padding-inline:.62rem}
+  .hint,.count{font-size:.87rem}
+  .group-title{gap:.6rem}
+  .group-title a{font-size:.81rem}
+  summary{padding:.92rem .52rem;grid-template-columns:1fr auto 1rem;gap:.3rem .64rem}
+  .key,.check{font-size:.82rem}
+  .name{grid-column:1 / 4;grid-row:2;font-size:1.24rem}
+  summary:after{grid-row:1;grid-column:3}
+  .detail-body{padding:0 .58rem 1rem;gap:1rem}
+  footer .wrap>div{display:grid}
+}
+@media(max-width:410px){
+  .findings a,.findings a+a{align-items:flex-start;flex-direction:column}
+  .formula{font-size:1.45rem}
+}
+@media print{
+  body{background:white;font-size:10pt}
+  .filters,.hint,.count,header,footer,summary:after{display:none!important}
+  .wrap{width:100%}
+  details{break-inside:avoid}
+  .detail-body{padding-left:0}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#results">Skip to the proof index</a>
+<header><div class="wrap mast">
+  <a class="brand" href="https://ustcmilkquamtum.github.io/dilation-catalogue/"><span aria-hidden="true">𝒱</span>Dilation Catalogue</a>
+  <nav aria-label="Research">
+    <a href="https://arxiv.org/abs/2611.10615v5">Paper ↗</a>
+    <a href="https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/">Accuracy bounds</a>
+    <a href="https://ustcmilkquamtum.github.io/dilation-catalogue/optimality/">Original proof</a>
+    <a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean">Lean repository ↗</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div class="edition"><span>Formal verification</span><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/tree/6fc3c9a41f4425700dde5cf492f35522c702248d">Revision 6fc3c9a4 ↗</a></div>
+    <h1>Quantum switch proofs in Lean</h1>
+    <p class="lead">How many calls to two unknown quantum channels does a circuit need to simulate their quantum switch? Explore the exact obstruction, the cost of approximation and the role of shared Stinespring dilations.</p>
+    <div class="quick-links"><a href="#results">Browse 37 results ↓</a><a href="#checks">Verification tests ↓</a></div>
+  </div>
+  <div class="findings">
+    <a href="paper/index.html"><div><span class="caps">Paper &amp; Supplement · 23 results</span><h2>Fixed high accuracy</h2>
+      <p>For fixed error strictly between 0 and 1/2, the optimal query count grows quadratically in the dimension.</p></div>
+      <div class="formula" aria-label="Theta of d squared">Θ(<i>d</i><sup>2</sup>)</div></a>
+    <a href="accuracy/index.html"><div><span class="caps">AI research note · 14 results</span><h2>Fixed dimension</h2>
+      <p>At each fixed dimension of at least two, the switch cost grows as the inverse cube root of the error.</p></div>
+      <div class="formula" aria-label="Theta with constant depending on d, of epsilon to the negative one third">Θ<sub><i>d</i></sub>(<i>ε</i><sup>−1/3</sup>)</div></a>
+  </div>
+  <section class="credits" aria-label="Sources and scope">
+    <div><h2>Who proved what?</h2>
+      <p><a href="https://arxiv.org/abs/2611.10615v5">Caisheng Cheng and Chenxu Li</a> worked out and verified the proofs of the paper. They posed the accuracy problem and directed the research. AI developed the derivations and wrote <a href="https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/">Draft 2</a>. Its authors’ independent review was still in progress at publication.</p></div>
+    <div><h2>What does a Lean check establish?</h2>
+      <p>It establishes that each formal conclusion follows from its formal hypotheses. AI wrote the Lean code and compared the proof routes with both manuscripts. A check cannot certify the translation of mathematical prose or replace review by the authors.</p></div>
+  </section>
+  <section class="checks" id="checks" aria-labelledby="checks-title">
+    <div class="titleline"><h2 id="checks-title">Verification tests</h2><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/VERIFICATION.md">Reproduce the checks ↗</a></div>
+    <ol class="test-list">
+      <li><h3>Source correspondence</h3>
+        <p>The index covers 37 results. Each entry pairs the original page with a Lean theorem. AI compared the hypotheses, quantifiers and proof route. This part requires mathematical judgment.</p>
+        <a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Blueprint/README.md">Proof guides</a> · <a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/CORRECTIONS.md">Differences</a></li>
+      <li><h3>Kernel and axioms</h3>
+        <p>Lean 4.34.0 checked 91 named proof declarations. The paper lists 43 and the note lists 49. The Haar bound shared by <a href="#p-s3-6">P.S3.6</a> and <a href="#a-s5-haar">A.S5.Haar</a> counts once. The audit rejects gaps and any axiom beyond <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
+        <a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/targets.md">Dependency records</a> · <a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/FullAudit.lean">Kernel audit</a></li>
+      <li><h3>Statement comparison</h3>
+        <p>Comparator checked 12 public statements against a separate set of declarations and replayed the submitted proofs with Lean’s kernel. The two sides share a pinned model.</p>
+        <a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/ComparatorChallenges/model.json">Model fingerprints</a> · <a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Specifications/Letter.lean">Paper statements</a> · <a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Specifications/Note.lean">Note statements</a></li>
+      <li><h3>Independent replay</h3>
+        <p>Lean4Lean rechecked the mathematical declarations of all 1,427 local proof modules across both sources. It starts with the imported external libraries. Both checkers also verified that 148 repeated declarations had identical proof terms.</p>
+        <a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/replay.tsv">Per-module results</a>
+      </li>
+    </ol>
+    <div class="examples">
+      <article>
+        <h3><a href="#p-s3-4">P.S3.4</a> · Order of the limits</h3>
+        <p>The rank fraction and the noise level stay fixed while the dimension grows. Lean bounds the interference for each pair of parameters before taking the remaining limits. The proof also covers classically adaptive schedules.</p>
+        <a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/PaperSharp.lean">Check the limiting inequalities ↗</a>
+        <a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Blueprint/ReviewPaperLower.md">Follow the proof ↗</a>
+      </article>
+      <article>
+        <h3><a href="#a-s2-1">A.S2.1</a> · Two proofs of the same lower bound</h3>
+        <p>One proof uses Gaussian coordinates. The other constructs a smooth density on the physical success matrix. Lean checks that both have identical hypotheses and conclusions, and that the density proof reaches its key estimates without using the earlier lower bounds.</p>
+        <a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/ScorePhysical.lean">Check the theorem types ↗</a>
+        <a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Blueprint/ScoreDensity.md">Follow the density proof ↗</a>
+      </article>
+    </div>
+    <p class="hint">Across both sources, 56 files record <a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/audits.tsv">1,483 named checks on 1,379 distinct theorems</a>. The same theorem can appear in several files. The 18 <a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/scripts/test_records.py">reporting tests</a> reject altered copies of the records, including an extra axiom, a missing theorem, an incomplete replay and a missing Comparator acceptance message.</p>
+    <div class="build-record"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/checks.json">Project totals · 15,529 theorem declarations · 91,598 declarations in the dependency closure</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/actions/runs/50576627473"><span class="passed">✓ Passed</span> · GitHub Actions ↗</a></div>
+  </section>
+  <section id="results" aria-labelledby="index-title">
+    <div class="titleline"><h2 id="index-title">Proof index</h2><span class="count" role="status">37 of 37 results</span></div>
+    <div class="filters" hidden>
+      <div class="tabs" role="group" aria-label="Filter by source"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="P" aria-pressed="false">Paper · 23</button><button type="button" data-filter="A" aria-pressed="false">Note · 14</button></div>
+      <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+        <input type="search" aria-label="Search by number, topic or Lean name" placeholder="Search by number or topic" spellcheck="false"></label>
+    </div>
+    <p class="hint">P refers to the Letter and Supplement. A refers to Draft 2. Open a result for its statement, proof and dependencies.</p>
+    <p class="empty" hidden>No results match these filters. <button type="button" id="reset">Show all results</button></p>
+<section class="group" aria-labelledby="heading-P">
+<div class="group-title"><h3 id="heading-P">P · Letter and Supplement</h3><a href="https://arxiv.org/abs/2611.10615v5">arXiv v5 ↗</a></div>
+<details class="result" id="p-t1" data-key="P.T1">
+  <summary><span class="key">P · T1</span><span class="name">Exact simulation is impossible</span><span class="check"><span aria-hidden="true">✓</span> Lean checked</span></summary>
+  <div class="detail-body">
+    <div>
+      <p>For every d ≥ 2 and every finite pair M, N, no deterministic circuit gives the complete switch for all channels.</p>
+      <p class="route">The qubit obstruction survives dimension reduction. Omission of either input is ruled out separately.</p>
+      <p class="jump"><a href="https://arxiv.org/pdf/2611.10615v5#page=3">PDF p. 3 ↗</a><a href="https://arxiv.org/src/2611.10615v5">Source archive</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Blueprint/ReviewExact.md">Proof guide</a></p>
+      <p class="footnote">exact.tex, line 4</p>
+      <p class="jump">See also &nbsp;<a href="#p-s2-7">P.S2.7</a></p>
+      <div class="audit-files">
+        <span class="caps">Named checks per file</span>
+        <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Binary.lean">Binary · 15</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Named.lean">Named · 56</a></p>
+        <p class="footnote">Each file can check several related results.</p>
+      </div>
+    </div>
+    <div>
+      <span class="caps">Lean declarations</span>
+      <ul><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Specifications/ProvedLetter.lean#L8"><code>Specifications.exactSwitch</code></a><span class="footnote">40 local modules · 554 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Paper/Exact/Binary.lean#L45"><code>Paper.Exact.no_exact_switch</code></a><span class="footnote">38 local modules · 552 declarations</span></li></ul>
+      <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Specifications/Letter.lean#L15">Compared statement</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/targets.md#p-t1">Dependencies and axioms</a></p>
+      <p class="footnote">Each count includes the named theorem and its local dependencies. These proofs use <code>Classical.choice</code>, <code>Quot.sound</code> and <code>propext</code>.</p>
+      <p class="jump"><a href="#p-t1">Link to this result</a></p>
+    </div>
+  </div>
+</details>
+<details class="result" id="p-c1" data-key="P.C1">
+  <summary><span class="key">P · C1</span><span class="name">No exact common dilation</span><span class="check"><span aria-hidden="true">✓</span> Lean checked</span></summary>
+  <div class="detail-body">
+    <div>
+      <p>A circuit cannot supply a deterministic isometric dilation, even for one use. Two successive uses of a common random dilation are also impossible for every finite budget.</p>
+      <p class="route">The public statement covers two uses of one random draw. The separate one-use theorem runs a proposed deterministic isometry routine twice with disjoint slot names. Each route would give an exact switch.</p>
+      <p class="jump"><a href="https://arxiv.org/pdf/2611.10615v5#page=4">PDF p. 4 ↗</a><a href="https://arxiv.org/src/2611.10615v5">Source archive</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Blueprint/Applications.md">Proof guide</a></p>
+      <p class="footnote">exact.tex, line 17</p>
+      <p class="jump">See also &nbsp;<a href="#p-t1">P.T1</a><a href="#p-s3-1">P.S3.1</a></p>
+      <div class="audit-files">
+        <span class="caps">Named checks per file</span>
+        <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/SingleProvider.lean">SingleProvider · 4</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Dilation.lean">Dilation · 17</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/JointReference.lean">JointReference · 17</a></p>
+        <p class="footnote">Each file can check several related results.</p>
+      </div>
+    </div>
+    <div>
+      <span class="caps">Lean declarations</span>
+      <ul><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Specifications/ProvedLetter.lean#L11"><code>Specifications.exactDilation</code></a><span class="footnote">52 local modules · 727 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Paper/Exact/SingleProvider.lean#L44"><code>Paper.Exact.no_single_isometry</code></a><span class="footnote">46 local modules · 658 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Paper/Exact/Dilation.lean#L27"><code>Paper.Exact.no_exact_dilation</code></a><span class="footnote">50 local modules · 724 declarations</span></li></ul>
+      <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Specifications/Letter.lean#L20">Compared statement</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/targets.md#p-c1">Dependencies and axioms</a></p>
+      <p class="footnote">Each count includes the named theorem and its local dependencies. These proofs use <code>Classical.choice</code>, <code>Quot.sound</code> and <code>propext</code>.</p>
+      <p class="jump"><a href="#p-c1">Link to this result</a></p>
+    </div>
+  </div>
+</details>
+<details class="result" id="p-t2" data-key="P.T2">
+  <summary><span class="key">P · T2</span><span class="name">Optimal cost at fixed accuracy</span><span class="check"><span aria-hidden="true">✓</span> Lean checked</span></summary>
+  <div class="detail-body">
+    <div>
+      <p>For every ε &gt; 0 a finite construction costs O(d²/ε). For each fixed 0 &lt; ε &lt; 1/2 the optimum is Θ(d²).</p>
+      <p class="route">The construction has a dimension-independent constant. Fixed-accuracy constants are chosen before the dimension. A zero-query bound covers ε ≥ 1.</p>
+      <p class="jump"><a href="https://arxiv.org/pdf/2611.10615v5#page=4">PDF p. 4 ↗</a><a href="https://arxiv.org/src/2611.10615v5">Source archive</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Blueprint/ReviewPaperLower.md">Proof guide</a></p>
+      <p class="footnote">approx.tex, line 11</p>
+      <p class="jump">See also &nbsp;<a href="#p-s3-2">P.S3.2</a><a href="#p-s3-3">P.S3.3</a><a href="#p-s3-4">P.S3.4</a><a href="#p-s3-10">P.S3.10</a></p>
+      <div class="audit-files">
+        <span class="caps">Named checks per file</span>
+        <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Approximate.lean">Approximate · 9</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Upper.lean">Upper · 17</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Quadratic.lean">Quadratic · 30</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/PaperSharp.lean">PaperSharp · 41</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Threshold.lean">Threshold · 13</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/InducedDiamond.lean">InducedDiamond · 16</a></p>
+        <p class="footnote">Each file can check several related results.</p>
+      </div>
+    </div>
+    <div>
+      <span class="caps">Lean declarations</span>
+      <ul><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Specifications/ProvedLetter.lean#L14"><code>Specifications.approximateSwitch</code></a><span class="footnote">388 local modules · 4,143 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Paper/Approximate.lean#L62"><code>Paper.theorem_two</code></a><span class="footnote">386 local modules · 4,140 declarations</span></li></ul>
+      <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Specifications/Letter.lean#L25">Compared statement</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/targets.md#p-t2">Dependencies and axioms</a></p>
+      <p class="footnote">Each count includes the named theorem and its local dependencies. These proofs use <code>Classical.choice</code>, <code>Quot.sound</code> and <code>propext</code>.</p>
+      <p class="jump"><a href="#p-t2">Link to this result</a></p>
+    </div>
+  </div>
+</details>
+<details class="result" id="p-c2" data-key="P.C2">
+  <summary><span class="key">P · C2</span><span class="name">Optimal cost of the common Haar dilation</span><span class="check"><span aria-hidden="true">✓</span> Lean checked</span></summary>
+  <div class="detail-body">
+    <div>
+      <p>At fixed 0 &lt; ε &lt; 1/2 any common law costs Ω(d²). For one shared Haar draw the optimal cost is Θ(d²).</p>
+      <p class="route">The lower bound transfers through the two-time test. A joint retrieval program gives the Haar upper bound.</p>
+      <p class="jump"><a href="https://arxiv.org/pdf/2611.10615v5#page=4">PDF p. 4 ↗</a><a href="https://arxiv.org/src/2611.10615v5">Source archive</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Blueprint/Applications.md">Proof guide</a></p>
+      <p class="footnote">approx.tex, line 29</p>
+      <p class="jump">See also &nbsp;<a href="#p-s4-1">P.S4.1</a></p>
+      <div class="audit-files">
+        <span class="caps">Named checks per file</span>
+        <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Approximate.lean">Approximate · 9</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Dilation.lean">Dilation · 17</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/JointReference.lean">JointReference · 17</a></p>
+        <p class="footnote">Each file can check several related results.</p>
+      </div>
+    </div>
+    <div>
+      <span class="caps">Lean declarations</span>
+      <ul><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Specifications/ProvedLetter.lean#L16"><code>Specifications.approximateDilation</code></a><span class="footnote">417 local modules · 4,560 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Paper/CommonDilation.lean#L45"><code>Paper.common_dilation</code></a><span class="footnote">415 local modules · 4,557 declarations</span></li></ul>
+      <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Specifications/Letter.lean#L34">Compared statement</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/targets.md#p-c2">Dependencies and axioms</a></p>
+      <p class="footnote">Each count includes the named theorem and its local dependencies. These proofs use <code>Classical.choice</code>, <code>Quot.sound</code> and <code>propext</code>.</p>
+      <p class="jump"><a href="#p-c2">Link to this result</a></p>
+    </div>
+  </div>
+</details>
+<details class="result" id="p-s2-1" data-key="P.S2.1">
+  <summary><span class="key">P · S2.1</span><span class="name">Extraction of named slots</span><span class="check"><span aria-hidden="true">✓</span> Lean checked</span></summary>
+  <div class="detail-body">
+    <div>
+      <p>Retain an arbitrary nonempty inventory, fill every deleted slot with identity and add fixed input and output channels.</p>
+      <p class="route">The construction preserves arbitrary independent fillings and their complete action. Each retained name occurs once.</p>
+      <p class="jump"><a href="https://arxiv.org/pdf/2611.10615v5#page=14">PDF p. 14 ↗</a><a href="https://arxiv.org/src/2611.10615v5">Source archive</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Blueprint/ReviewExact.md">Proof guide</a></p>
+      <p class="footnote">supp.tex, line 297</p>
+      
+      <div class="audit-files">
+        <span class="caps">Named checks per file</span>
+        <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Binary.lean">Binary · 15</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Named.lean">Named · 56</a></p>
+        <p class="footnote">Each file can check several related results.</p>
+      </div>
+    </div>
+    <div>
+      <span class="caps">Lean declarations</span>
+      <ul><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/QuantumSwitch/Circuits/Retention.lean#L92"><code>Circuit.extraction</code></a><span class="footnote">2 local modules · 55 declarations</span></li></ul>
+      <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/targets.md#p-s2-1">Dependencies and axioms</a></p>
+      <p class="footnote">Each count includes the named theorem and its local dependencies. These proofs use <code>Classical.choice</code>, <code>Quot.sound</code> and <code>propext</code>.</p>
+      <p class="jump"><a href="#p-s2-1">Link to this result</a></p>
+    </div>
+  </div>
+</details>
+<details class="result" id="p-s2-2" data-key="P.S2.2">
+  <summary><span class="key">P · S2.2</span><span class="name">Uniform mixture of retained pairs</span><span class="check"><span aria-hidden="true">✓</span> Lean checked</span></summary>
+  <div class="detail-body">
+    <div>
+      <p>An exact qubit circuit with positive counts gives a one-use circuit for the two diluted inputs, with weights 1/M and 1/N.</p>
+      <p class="route">Extract each pair and mix with positive weights. The mixed coefficient identifies the complete map.</p>
+      <p class="jump"><a href="https://arxiv.org/pdf/2611.10615v5#page=18">PDF p. 18 ↗</a><a href="https://arxiv.org/src/2611.10615v5">Source archive</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Blueprint/ReviewExact.md">Proof guide</a></p>
+      <p class="footnote">supp.tex, line 449</p>
+      <p class="jump">See also &nbsp;<a href="#p-s2-1">P.S2.1</a></p>
+      <div class="audit-files">
+        <span class="caps">Named checks per file</span>
+        <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Binary.lean">Binary · 15</a></p>
+        <p class="footnote">Each file can check several related results.</p>
+      </div>
+    </div>
+    <div>
+      <span class="caps">Lean declarations</span>
+      <ul><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Paper/Exact/Average.lean#L75"><code>Paper.Exact.selected_pair_average</code></a><span class="footnote">12 local modules · 158 declarations</span></li></ul>
+      <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/targets.md#p-s2-2">Dependencies and axioms</a></p>
+      <p class="footnote">Each count includes the named theorem and its local dependencies. These proofs use <code>Classical.choice</code>, <code>Quot.sound</code> and <code>propext</code>.</p>
+      <p class="jump"><a href="#p-s2-2">Link to this result</a></p>
+    </div>
+  </div>
+</details>
+<details class="result" id="p-s2-3" data-key="P.S2.3">
+  <summary><span class="key">P · S2.3</span><span class="name">Fixed tensor decomposition</span><span class="check"><span aria-hidden="true">✓</span> Lean checked</span></summary>
+  <div class="detail-body">
+    <div>
+      <p>Membership in the span of the four specified matrices for every unitary pair forces a unique fixed switch coefficient and three fixed tensors.</p>
+      <p class="route">Extend the matrix identities and recover the tensors by contractions on basis matrices. Degenerate pairs are included.</p>
+      <p class="jump"><a href="https://arxiv.org/pdf/2611.10615v5#page=20">PDF p. 20 ↗</a><a href="https://arxiv.org/src/2611.10615v5">Source archive</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Blueprint/ReviewExact.md">Proof guide</a></p>
+      <p class="footnote">supp.tex, line 557</p>
+      
+      <div class="audit-files">
+        <span class="caps">Named checks per file</span>
+        <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Binary.lean">Binary · 15</a></p>
+        <p class="footnote">Each file can check several related results.</p>
+      </div>
+    </div>
+    <div>
+      <span class="caps">Lean declarations</span>
+      <ul><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Paper/Exact/OpenTensor.lean#L140"><code>Paper.Exact.physical_vector</code></a><span class="footnote">6 local modules · 174 declarations</span></li></ul>
+      <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/targets.md#p-s2-3">Dependencies and axioms</a></p>
+      <p class="footnote">Each count includes the named theorem and its local dependencies. These proofs use <code>Classical.choice</code>, <code>Quot.sound</code> and <code>propext</code>.</p>
+      <p class="jump"><a href="#p-s2-3">Link to this result</a></p>
+    </div>
+  </div>
+</details>
+<details class="result" id="p-s2-4" data-key="P.S2.4">
+  <summary><span class="key">P · S2.4</span><span class="name">One-use obstruction for diluted inputs</span><span class="check"><span aria-hidden="true">✓</span> Lean checked</span></summary>
+  <div class="detail-body">
+    <div>
+      <p>No one-use circuit works for any pair of positive dilution factors up to one. Agreement on all unitaries already suffices for a contradiction.</p>
+      <p class="route">The per-branch decomposition and the two causal orders give incompatible trace constraints.</p>
+      <p class="jump"><a href="https://arxiv.org/pdf/2611.10615v5#page=23">PDF p. 23 ↗</a><a href="https://arxiv.org/src/2611.10615v5">Source archive</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Blueprint/ReviewExact.md">Proof guide</a></p>
+      <p class="footnote">supp.tex, line 668</p>
+      <p class="jump">See also &nbsp;<a href="#p-s2-3">P.S2.3</a></p>
+      <div class="audit-files">
+        <span class="caps">Named checks per file</span>
+        <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Binary.lean">Binary · 15</a></p>
+        <p class="footnote">Each file can check several related results.</p>
+      </div>
+    </div>
+    <div>
+      <span class="caps">Lean declarations</span>
+      <ul><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Paper/Exact/Impossible.lean#L71"><code>Paper.Exact.no_one_use_unitary</code></a><span class="footnote">17 local modules · 345 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Paper/Exact/QubitExact.lean#L31"><code>Paper.Exact.no_one_use</code></a><span class="footnote">18 local modules · 348 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Paper/Exact/QubitExact.lean#L43"><code>Paper.Exact.no_one_each</code></a><span class="footnote">20 local modules · 361 declarations</span></li></ul>
+      <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/targets.md#p-s2-4">Dependencies and axioms</a></p>
+      <p class="footnote">Each count includes the named theorem and its local dependencies. These proofs use <code>Classical.choice</code>, <code>Quot.sound</code> and <code>propext</code>.</p>
+      <p class="jump"><a href="#p-s2-4">Link to this result</a></p>
+    </div>
+  </div>
+</details>
+<details class="result" id="p-s2-5" data-key="P.S2.5">
+  <summary><span class="key">P · S2.5</span><span class="name">Dimension reduction</span><span class="check"><span aria-hidden="true">✓</span> Lean checked</span></summary>
+  <div class="detail-body">
+    <div>
+      <p>An exact higher-dimensional circuit yields a qubit circuit with unchanged call counts.</p>
+      <p class="route">An isometric encoding and a trace-preserving extension transfer the entire channel, including coherences.</p>
+      <p class="jump"><a href="https://arxiv.org/pdf/2611.10615v5#page=28">PDF p. 28 ↗</a><a href="https://arxiv.org/src/2611.10615v5">Source archive</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Blueprint/ReviewExact.md">Proof guide</a></p>
+      <p class="footnote">supp.tex, line 937</p>
+      
+      <div class="audit-files">
+        <span class="caps">Named checks per file</span>
+        <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Binary.lean">Binary · 15</a></p>
+        <p class="footnote">Each file can check several related results.</p>
+      </div>
+    </div>
+    <div>
+      <span class="caps">Lean declarations</span>
+      <ul><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Paper/Exact/Dimension.lean#L70"><code>Paper.Exact.dimension_transfer</code></a><span class="footnote">15 local modules · 209 declarations</span></li></ul>
+      <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/targets.md#p-s2-5">Dependencies and axioms</a></p>
+      <p class="footnote">Each count includes the named theorem and its local dependencies. These proofs use <code>Classical.choice</code>, <code>Quot.sound</code> and <code>propext</code>.</p>
+      <p class="jump"><a href="#p-s2-5">Link to this result</a></p>
+    </div>
+  </div>
+</details>
+<details class="result" id="p-s2-6" data-key="P.S2.6">
+  <summary><span class="key">P · S2.6</span><span class="name">Both inputs are necessary</span><span class="check"><span aria-hidden="true">✓</span> Lean checked</span></summary>
+  <div class="detail-body">
+    <div>
+      <p>An exact simulator must query each channel at least once for d ≥ 2.</p>
+      <p class="route">If a label is absent, indistinguishable fillings for that circuit give perfectly distinguishable ideal outputs.</p>
+      <p class="jump"><a href="https://arxiv.org/pdf/2611.10615v5#page=29">PDF p. 29 ↗</a><a href="https://arxiv.org/src/2611.10615v5">Source archive</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Blueprint/ReviewExact.md">Proof guide</a></p>
+      <p class="footnote">supp.tex, line 1023</p>
+      
+      <div class="audit-files">
+        <span class="caps">Named checks per file</span>
+        <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Binary.lean">Binary · 15</a></p>
+        <p class="footnote">Each file can check several related results.</p>
+      </div>
+    </div>
+    <div>
+      <span class="caps">Lean declarations</span>
+      <ul><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Paper/Exact/Omitted.lean#L79"><code>Paper.Exact.exact_both_queries</code></a><span class="footnote">10 local modules · 92 declarations</span></li></ul>
+      <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/targets.md#p-s2-6">Dependencies and axioms</a></p>
+      <p class="footnote">Each count includes the named theorem and its local dependencies. These proofs use <code>Classical.choice</code>, <code>Quot.sound</code> and <code>propext</code>.</p>
+      <p class="jump"><a href="#p-s2-6">Link to this result</a></p>
+    </div>
+  </div>
+</details>
+<details class="result" id="p-s2-7" data-key="P.S2.7">
+  <summary><span class="key">P · S2.7</span><span class="name">All finite binary inventories</span><span class="check"><span aria-hidden="true">✓</span> Lean checked</span></summary>
+  <div class="detail-body">
+    <div>
+      <p>Exact equality of complete channels fails for every finite M, N, including zero counts.</p>
+      <p class="route">The main proof uses the physical normalized mixture. A second proof works with the unnormalized coefficient.</p>
+      <p class="jump"><a href="https://arxiv.org/pdf/2611.10615v5#page=29">PDF p. 29 ↗</a><a href="https://arxiv.org/src/2611.10615v5">Source archive</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Blueprint/Exact.md">Proof guide</a></p>
+      <p class="footnote">supp.tex, line 1040</p>
+      <p class="jump">See also &nbsp;<a href="#p-s2-2">P.S2.2</a><a href="#p-s2-4">P.S2.4</a><a href="#p-s2-5">P.S2.5</a><a href="#p-s2-6">P.S2.6</a></p>
+      <div class="audit-files">
+        <span class="caps">Named checks per file</span>
+        <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Binary.lean">Binary · 15</a></p>
+        <p class="footnote">Each file can check several related results.</p>
+      </div>
+    </div>
+    <div>
+      <span class="caps">Lean declarations</span>
+      <ul><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Paper/Exact/Binary.lean#L45"><code>Paper.Exact.no_exact_switch</code></a><span class="footnote">38 local modules · 552 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Paper/Exact/QubitExact.lean#L115"><code>Paper.Exact.no_qubit_exact</code></a><span class="footnote">21 local modules · 401 declarations</span></li></ul>
+      <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/targets.md#p-s2-7">Dependencies and axioms</a></p>
+      <p class="footnote">Each count includes the named theorem and its local dependencies. These proofs use <code>Classical.choice</code>, <code>Quot.sound</code> and <code>propext</code>.</p>
+      <p class="jump"><a href="#p-s2-7">Link to this result</a></p>
+    </div>
+  </div>
+</details>
+<details class="result" id="p-s2-8" data-key="P.S2.8">
+  <summary><span class="key">P · S2.8</span><span class="name">More than two channels</span><span class="check"><span aria-hidden="true">✓</span> Lean checked</span></summary>
+  <div class="detail-body">
+    <div>
+      <p>For r ≥ 2 arbitrary channels, no fixed finite vector of query counts gives an exact complete r-switch.</p>
+      <p class="route">Fill the other labels with identities and recover the two relevant order states. Zero entries in the inventory remain allowed.</p>
+      <p class="jump"><a href="https://arxiv.org/pdf/2611.10615v5#page=29">PDF p. 29 ↗</a><a href="https://arxiv.org/src/2611.10615v5">Source archive</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Blueprint/ReviewExact.md">Proof guide</a></p>
+      <p class="footnote">supp.tex, line 1056</p>
+      <p class="jump">See also &nbsp;<a href="#p-s2-1">P.S2.1</a><a href="#p-s2-7">P.S2.7</a></p>
+      <div class="audit-files">
+        <span class="caps">Named checks per file</span>
+        <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Many.lean">Many · 6</a></p>
+        <p class="footnote">Each file can check several related results.</p>
+      </div>
+    </div>
+    <div>
+      <span class="caps">Lean declarations</span>
+      <ul><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Paper/Exact/Many.lean#L67"><code>Paper.Orders.no_exact_r</code></a><span class="footnote">45 local modules · 654 declarations</span></li></ul>
+      <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/targets.md#p-s2-8">Dependencies and axioms</a></p>
+      <p class="footnote">Each count includes the named theorem and its local dependencies. These proofs use <code>Classical.choice</code>, <code>Quot.sound</code> and <code>propext</code>.</p>
+      <p class="jump"><a href="#p-s2-8">Link to this result</a></p>
+    </div>
+  </div>
+</details>
+<details class="result" id="p-s3-1" data-key="P.S3.1">
+  <summary><span class="key">P · S3.1</span><span class="name">The shared-isometry construction</span><span class="check"><span aria-hidden="true">✓</span> Lean checked</span></summary>
+  <div class="detail-body">
+    <div>
+      <p>Two uses of the same isometry with accessible environments and a single intervening call to the other channel implement the switch.</p>
+      <p class="route">A controlled permutation aligns the two copies of the environment. The factorization includes an untouched reference.</p>
+      <p class="jump"><a href="https://arxiv.org/pdf/2611.10615v5#page=31">PDF p. 31 ↗</a><a href="https://arxiv.org/src/2611.10615v5">Source archive</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Blueprint/Upper.md">Proof guide</a></p>
+      <p class="footnote">s4-approximate-simulation.tex, line 91</p>
+      
+      <div class="audit-files">
+        <span class="caps">Named checks per file</span>
+        <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Dilation.lean">Dilation · 17</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/OrdinaryABA.lean">OrdinaryABA · 7</a></p>
+        <p class="footnote">Each file can check several related results.</p>
+      </div>
+    </div>
+    <div>
+      <span class="caps">Lean declarations</span>
+      <ul><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/QuantumSwitch/Stinespring/ABA.lean#L100"><code>ABA.circuit_exact_with_reference</code></a><span class="footnote">7 local modules · 116 declarations</span></li></ul>
+      <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/targets.md#p-s3-1">Dependencies and axioms</a></p>
+      <p class="footnote">Each count includes the named theorem and its local dependencies. These proofs use <code>Classical.choice</code>, <code>Quot.sound</code> and <code>propext</code>.</p>
+      <p class="jump"><a href="#p-s3-1">Link to this result</a></p>
+    </div>
+  </div>
+</details>
+<details class="result" id="p-s3-2" data-key="P.S3.2">
+  <summary><span class="key">P · S3.2</span><span class="name">Parallel construction with explicit count</span><span class="check"><span aria-hidden="true">✓</span> Lean checked</span></summary>
+  <div class="detail-body">
+    <div>
+      <p>For d = 2ⁿ and 0 &lt; ε ≤ 1, at most 2⌈4π²d²/ε⌉ calls to A in parallel and one later call to B suffice.</p>
+      <p class="route">The prepared program and its physical retrieval circuit have a joint error bound under every intervention.</p>
+      <p class="jump"><a href="https://arxiv.org/pdf/2611.10615v5#page=32">PDF p. 32 ↗</a><a href="https://arxiv.org/src/2611.10615v5">Source archive</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Blueprint/Upper.md">Proof guide</a></p>
+      <p class="footnote">s4-approximate-simulation.tex, line 164</p>
+      <p class="jump">See also &nbsp;<a href="#p-s3-1">P.S3.1</a></p>
+      <div class="audit-files">
+        <span class="caps">Named checks per file</span>
+        <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Upper.lean">Upper · 17</a></p>
+        <p class="footnote">Each file can check several related results.</p>
+      </div>
+    </div>
+    <div>
+      <span class="caps">Lean declarations</span>
+      <ul><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Paper/Upper/Program.lean#L64"><code>Paper.Upper.qubits</code></a><span class="footnote">65 local modules · 785 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Paper/Upper/Program.lean#L38"><code>Paper.Upper.parallel_switch</code></a><span class="footnote">65 local modules · 784 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Paper/Upper/Program.lean#L45"><code>Paper.Upper.one_query</code></a><span class="footnote">74 local modules · 945 declarations</span></li></ul>
+      <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/targets.md#p-s3-2">Dependencies and axioms</a></p>
+      <p class="footnote">Each count includes the named theorem and its local dependencies. These proofs use <code>Classical.choice</code>, <code>Quot.sound</code> and <code>propext</code>.</p>
+      <p class="jump"><a href="#p-s3-2">Link to this result</a></p>
+    </div>
+  </div>
+</details>
+<details class="result" id="p-s3-3" data-key="P.S3.3">
+  <summary><span class="key">P · S3.3</span><span class="name">Finite simulation at every tolerance</span><span class="check"><span aria-hidden="true">✓</span> Lean checked</span></summary>
+  <div class="detail-body">
+    <div>
+      <p>Every positive tolerance is achievable with a finite number of ordinary queries.</p>
+      <p class="route">The construction applies to every finite nonempty register. In particular it includes all qubit targets.</p>
+      <p class="jump"><a href="https://arxiv.org/pdf/2611.10615v5#page=35">PDF p. 35 ↗</a><a href="https://arxiv.org/src/2611.10615v5">Source archive</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Blueprint/Upper.md">Proof guide</a></p>
+      <p class="footnote">s4-approximate-simulation.tex, line 453</p>
+      <p class="jump">See also &nbsp;<a href="#p-s3-2">P.S3.2</a></p>
+      <div class="audit-files">
+        <span class="caps">Named checks per file</span>
+        <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Upper.lean">Upper · 17</a></p>
+        <p class="footnote">Each file can check several related results.</p>
+      </div>
+    </div>
+    <div>
+      <span class="caps">Lean declarations</span>
+      <ul><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Paper/Upper/Program.lean#L58"><code>Paper.Upper.finite_switch</code></a><span class="footnote">75 local modules · 958 declarations</span></li></ul>
+      <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/targets.md#p-s3-3">Dependencies and axioms</a></p>
+      <p class="footnote">Each count includes the named theorem and its local dependencies. These proofs use <code>Classical.choice</code>, <code>Quot.sound</code> and <code>propext</code>.</p>
+      <p class="jump"><a href="#p-s3-3">Link to this result</a></p>
+    </div>
+  </div>
+</details>
+<details class="result" id="p-s3-4" data-key="P.S3.4">
+  <summary><span class="key">P · S3.4</span><span class="name">Quadratic lower bound</span><span class="check"><span aria-hidden="true">✓</span> Lean checked</span></summary>
+  <div class="detail-body">
+    <div>
+      <p>For each 0 &lt; ε &lt; 1/2, all sufficiently large d obey Q ≥ c(ε)d² with c(ε) &gt; 0.</p>
+      <p class="route">For a hypothetical subquadratic sequence, control the two interference terms at fixed parameters and take the limits in order. The simultaneous-parameter proof is also retained.</p>
+      <p class="jump"><a href="https://arxiv.org/pdf/2611.10615v5#page=35">PDF p. 35 ↗</a><a href="https://arxiv.org/src/2611.10615v5">Source archive</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Blueprint/ReviewPaperLower.md">Proof guide</a></p>
+      <p class="footnote">s4-approximate-simulation.tex, line 483</p>
+      <p class="jump">See also &nbsp;<a href="#p-s3-5">P.S3.5</a><a href="#p-s3-6">P.S3.6</a><a href="#p-s3-7">P.S3.7</a><a href="#p-s3-8">P.S3.8</a><a href="#p-s3-9">P.S3.9</a></p>
+      <div class="audit-files">
+        <span class="caps">Named checks per file</span>
+        <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/PaperSharp.lean">PaperSharp · 41</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Quadratic.lean">Quadratic · 30</a></p>
+        <p class="footnote">Each file can check several related results.</p>
+      </div>
+    </div>
+    <div>
+      <span class="caps">Lean declarations</span>
+      <ul><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Paper/Lower/Sharp/Result.lean#L91"><code>Paper.Lower.Sharp.quadratic_cost</code></a><span class="footnote">342 local modules · 3,431 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Paper/Lower/Sharp/Result.lean#L20"><code>Paper.Lower.Sharp.physical_limits</code></a><span class="footnote">341 local modules · 3,419 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Paper/Lower/Sharp/Asymptotic.lean#L99"><code>Paper.Lower.Sharp.physical_interference</code></a><span class="footnote">318 local modules · 3,198 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Paper/Lower/Quadratic.lean#L41"><code>Paper.Lower.quadratic_cost</code></a><span class="footnote">332 local modules · 3,376 declarations</span></li></ul>
+      <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/targets.md#p-s3-4">Dependencies and axioms</a></p>
+      <p class="footnote">Each count includes the named theorem and its local dependencies. These proofs use <code>Classical.choice</code>, <code>Quot.sound</code> and <code>propext</code>.</p>
+      <p class="jump"><a href="#p-s3-4">Link to this result</a></p>
+    </div>
+  </div>
+</details>
+<details class="result" id="p-s3-5" data-key="P.S3.5">
+  <summary><span class="key">P · S3.5</span><span class="name">Expected Gram norms in both orders</span><span class="check"><span aria-hidden="true">✓</span> Lean checked</span></summary>
+  <div class="detail-body">
+    <div>
+      <p>Each independent Haar order has expected Gram norm excess between zero and C(r/d + 1/r).</p>
+      <p class="route">The logarithmic moment proof recovers the single-net estimate. A separate proof uses a higher even moment. Both apply for 1 ≤ r ≤ d.</p>
+      <p class="jump"><a href="https://arxiv.org/pdf/2611.10615v5#page=36">PDF p. 36 ↗</a><a href="https://arxiv.org/src/2611.10615v5">Source archive</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Blueprint/ReviewGram.md">Proof guide</a></p>
+      <p class="footnote">s4-approximate-simulation.tex, line 576</p>
+      
+      <div class="audit-files">
+        <span class="caps">Named checks per file</span>
+        <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/LogGram.lean">LogGram · 22</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Gram.lean">Gram · 30</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Polar.lean">Polar · 29</a></p>
+        <p class="footnote">Each file can check several related results.</p>
+      </div>
+    </div>
+    <div>
+      <span class="caps">Lean declarations</span>
+      <ul><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/QuantumSwitch/Gaussian/LogGram.lean#L64"><code>Gaussian.log_gram_bound</code></a><span class="footnote">55 local modules · 412 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/QuantumSwitch/Haar/Gram.lean#L69"><code>Haar.gram_bound</code></a><span class="footnote">49 local modules · 397 declarations</span></li></ul>
+      <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/targets.md#p-s3-5">Dependencies and axioms</a></p>
+      <p class="footnote">Each count includes the named theorem and its local dependencies. These proofs use <code>Classical.choice</code>, <code>Quot.sound</code> and <code>propext</code>.</p>
+      <p class="jump"><a href="#p-s3-5">Link to this result</a></p>
+    </div>
+  </div>
+</details>
+<details class="result" id="p-s3-6" data-key="P.S3.6">
+  <summary><span class="key">P · S3.6</span><span class="name">Haar projection error for a replacement pattern</span><span class="check"><span aria-hidden="true">✓</span> Lean checked</span></summary>
+  <div class="detail-body">
+    <div>
+      <p>For both orders the root-mean-square error is bounded by C times r/d + (mA + mB)/(dr) + mA mB/(dr)².</p>
+      <p class="route">The polynomial bound is instantiated on the actual circuit histories. The content correction keeps cross terms between shapes, with a constant independent of memory.</p>
+      <p class="jump"><a href="https://arxiv.org/pdf/2611.10615v5#page=40">PDF p. 40 ↗</a><a href="https://arxiv.org/src/2611.10615v5">Source archive</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Blueprint/ReviewPaperLower.md">Proof guide</a></p>
+      <p class="footnote">s4-approximate-simulation.tex, line 1002</p>
+      
+      <div class="audit-files">
+        <span class="caps">Named checks per file</span>
+        <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/HaarPatterns.lean">HaarPatterns · 20</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Haar.lean">Haar · 24</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/ShapeProjection.lean">ShapeProjection · 13</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/DualHaar.lean">DualHaar · 79</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/DualContent.lean">DualContent · 55</a></p>
+        <p class="footnote">Each file can check several related results.</p>
+      </div>
+    </div>
+    <div>
+      <span class="caps">Lean declarations</span>
+      <ul><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Paper/Lower/HaarEstimate.lean#L62"><code>Paper.Lower.haar_estimate</code></a><span class="footnote">129 local modules · 1,347 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/QuantumSwitch/Haar/Dual/Estimate.lean#L95"><code>Haar.Dual.vector_residual_bound</code></a><span class="footnote">101 local modules · 1,069 declarations</span></li></ul>
+      <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/targets.md#p-s3-6">Dependencies and axioms</a></p>
+      <p class="footnote">Each count includes the named theorem and its local dependencies. These proofs use <code>Classical.choice</code>, <code>Quot.sound</code> and <code>propext</code>.</p>
+      <p class="jump"><a href="#p-s3-6">Link to this result</a></p>
+    </div>
+  </div>
+</details>
+<details class="result" id="p-s3-7" data-key="P.S3.7">
+  <summary><span class="key">P · S3.7</span><span class="name">Bell insertion and Young sectors</span><span class="check"><span aria-hidden="true">✓</span> Lean checked</span></summary>
+  <div class="detail-body">
+    <div>
+      <p>The insertion Gram operator reduces the occupied Young sectors and satisfies the row and column bounds. The output sectors have the stated one-sided bound.</p>
+      <p class="route">The calculation includes singular sectors, the empty diagram for one slot, the window norm and the unrestricted operator bound.</p>
+      <p class="jump"><a href="https://arxiv.org/pdf/2611.10615v5#page=44">PDF p. 44 ↗</a><a href="https://arxiv.org/src/2611.10615v5">Source archive</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Blueprint/ReviewPaperLower.md">Proof guide</a></p>
+      <p class="footnote">s4-approximate-simulation.tex, line 1390</p>
+      
+      <div class="audit-files">
+        <span class="caps">Named checks per file</span>
+        <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Bell.lean">Bell · 14</a></p>
+        <p class="footnote">Each file can check several related results.</p>
+      </div>
+    </div>
+    <div>
+      <span class="caps">Lean declarations</span>
+      <ul><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Paper/Lower/Bell.lean#L52"><code>Paper.Lower.bell_insertion</code></a><span class="footnote">34 local modules · 441 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Paper/Lower/Bell.lean#L22"><code>Paper.Lower.output_sector</code></a><span class="footnote">26 local modules · 299 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/QuantumSwitch/Young/Bell/Domain.lean#L24"><code>Young.Bell.gram_bounds</code></a><span class="footnote">29 local modules · 386 declarations</span></li></ul>
+      <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/targets.md#p-s3-7">Dependencies and axioms</a></p>
+      <p class="footnote">Each count includes the named theorem and its local dependencies. These proofs use <code>Classical.choice</code>, <code>Quot.sound</code> and <code>propext</code>.</p>
+      <p class="jump"><a href="#p-s3-7">Link to this result</a></p>
+    </div>
+  </div>
+</details>
+<details class="result" id="p-s3-8" data-key="P.S3.8">
+  <summary><span class="key">P · S3.8</span><span class="name">Uniform environment tails</span><span class="check"><span aria-hidden="true">✓</span> Lean checked</span></summary>
+  <div class="detail-body">
+    <div>
+      <p>Outside a set of Haar probability at most Ce⁻ᶜᵈ, the two Young tails are uniformly small for all circuits. Both decay as 2⁻ᵏ above the stated threshold.</p>
+      <p class="route">The exceptional set is fixed before the circuit. The column calculation includes the degree-d moment and the separate deterministic estimates.</p>
+      <p class="jump"><a href="https://arxiv.org/pdf/2611.10615v5#page=46">PDF p. 46 ↗</a><a href="https://arxiv.org/src/2611.10615v5">Source archive</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Blueprint/ReviewGram.md">Proof guide</a></p>
+      <p class="footnote">s4-approximate-simulation.tex, line 1521</p>
+      <p class="jump">See also &nbsp;<a href="#p-s3-7">P.S3.7</a></p>
+      <div class="audit-files">
+        <span class="caps">Named checks per file</span>
+        <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Environment.lean">Environment · 31</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/LogColumn.lean">LogColumn · 18</a></p>
+        <p class="footnote">Each file can check several related results.</p>
+      </div>
+    </div>
+    <div>
+      <span class="caps">Lean declarations</span>
+      <ul><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Paper/Lower/Environment/Uniform.lean#L28"><code>Paper.Lower.Environment.uniform_tails</code></a><span class="footnote">124 local modules · 1,129 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Paper/Lower/Environment/Degree.lean#L40"><code>Paper.Lower.Environment.haar_bad_d</code></a><span class="footnote">58 local modules · 334 declarations</span></li></ul>
+      <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/targets.md#p-s3-8">Dependencies and axioms</a></p>
+      <p class="footnote">Each count includes the named theorem and its local dependencies. These proofs use <code>Classical.choice</code>, <code>Quot.sound</code> and <code>propext</code>.</p>
+      <p class="jump"><a href="#p-s3-8">Link to this result</a></p>
+    </div>
+  </div>
+</details>
+<details class="result" id="p-s3-9" data-key="P.S3.9">
+  <summary><span class="key">P · S3.9</span><span class="name">Reverse chronological Bell tests</span><span class="check"><span aria-hidden="true">✓</span> Lean checked</span></summary>
+  <div class="detail-body">
+    <div>
+      <p>For disjoint lists of replaced slots, the reverse-ordered sum is at most C(|A| + |B|)/d².</p>
+      <p class="route">The chronological argument allows arbitrary fillings of the remaining slots, with the input reference untouched.</p>
+      <p class="jump"><a href="https://arxiv.org/pdf/2611.10615v5#page=48">PDF p. 48 ↗</a><a href="https://arxiv.org/src/2611.10615v5">Source archive</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Blueprint/ReviewPaperLower.md">Proof guide</a></p>
+      <p class="footnote">s4-approximate-simulation.tex, line 1756</p>
+      <p class="jump">See also &nbsp;<a href="#p-s3-7">P.S3.7</a></p>
+      <div class="audit-files">
+        <span class="caps">Named checks per file</span>
+        <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Reverse.lean">Reverse · 8</a></p>
+        <p class="footnote">Each file can check several related results.</p>
+      </div>
+    </div>
+    <div>
+      <span class="caps">Lean declarations</span>
+      <ul><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Paper/Lower/Reverse/Theorem.lean#L83"><code>Paper.Lower.Reverse.reverse</code></a><span class="footnote">56 local modules · 697 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Paper/Lower/Reverse/Theorem.lean#L103"><code>Paper.Lower.Reverse.reverse_prepared</code></a><span class="footnote">57 local modules · 704 declarations</span></li></ul>
+      <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/targets.md#p-s3-9">Dependencies and axioms</a></p>
+      <p class="footnote">Each count includes the named theorem and its local dependencies. These proofs use <code>Classical.choice</code>, <code>Quot.sound</code> and <code>propext</code>.</p>
+      <p class="jump"><a href="#p-s3-9">Link to this result</a></p>
+    </div>
+  </div>
+</details>
+<details class="result" id="p-s3-10" data-key="P.S3.10">
+  <summary><span class="key">P · S3.10</span><span class="name">Dimension and qubit scaling</span><span class="check"><span aria-hidden="true">✓</span> Lean checked</span></summary>
+  <div class="detail-body">
+    <div>
+      <p>At fixed 0 &lt; ε &lt; 1/2 the optimal cost is Θ(d²), hence Θ(4ⁿ) for n qubits.</p>
+      <p class="route">Integer ceilings and floors give finite bounds on the extended-natural minimum before passing to the powers of two.</p>
+      <p class="jump"><a href="https://arxiv.org/pdf/2611.10615v5#page=51">PDF p. 51 ↗</a><a href="https://arxiv.org/src/2611.10615v5">Source archive</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Blueprint/ReviewPaperLower.md">Proof guide</a></p>
+      <p class="footnote">s4-approximate-simulation.tex, line 1980</p>
+      <p class="jump">See also &nbsp;<a href="#p-s3-2">P.S3.2</a><a href="#p-s3-4">P.S3.4</a></p>
+      <div class="audit-files">
+        <span class="caps">Named checks per file</span>
+        <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Approximate.lean">Approximate · 9</a></p>
+        <p class="footnote">Each file can check several related results.</p>
+      </div>
+    </div>
+    <div>
+      <span class="caps">Lean declarations</span>
+      <ul><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Paper/Approximate.lean#L13"><code>Paper.exponential</code></a><span class="footnote">385 local modules · 4,125 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Paper/Approximate.lean#L39"><code>Paper.theta</code></a><span class="footnote">386 local modules · 4,134 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Paper/Approximate.lean#L49"><code>Paper.qubit_theta</code></a><span class="footnote">386 local modules · 4,135 declarations</span></li></ul>
+      <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/targets.md#p-s3-10">Dependencies and axioms</a></p>
+      <p class="footnote">Each count includes the named theorem and its local dependencies. These proofs use <code>Classical.choice</code>, <code>Quot.sound</code> and <code>propext</code>.</p>
+      <p class="jump"><a href="#p-s3-10">Link to this result</a></p>
+    </div>
+  </div>
+</details>
+<details class="result" id="p-s4-1" data-key="P.S4.1">
+  <summary><span class="key">P · S4.1</span><span class="name">Exact and approximate two-time access</span><span class="check"><span aria-hidden="true">✓</span> Lean checked</span></summary>
+  <div class="detail-body">
+    <div>
+      <p>No law gives exact finite access. At fixed high accuracy every law costs Ω(d²) and the common Haar law attains Θ(d²).</p>
+      <p class="route">The joint error is measured after averaging the two uses of one draw. The tester can process the first environment and retain arbitrary memory.</p>
+      <p class="jump"><a href="https://arxiv.org/pdf/2611.10615v5#page=51">PDF p. 51 ↗</a><a href="https://arxiv.org/src/2611.10615v5">Source archive</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Blueprint/Applications.md">Proof guide</a></p>
+      <p class="footnote">s4-applications.tex, line 43</p>
+      <p class="jump">See also &nbsp;<a href="#p-s2-7">P.S2.7</a><a href="#p-s3-1">P.S3.1</a><a href="#p-s3-2">P.S3.2</a><a href="#p-s3-4">P.S3.4</a></p>
+      <div class="audit-files">
+        <span class="caps">Named checks per file</span>
+        <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Approximate.lean">Approximate · 9</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Dilation.lean">Dilation · 17</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/JointReference.lean">JointReference · 17</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Applications.lean">Applications · 69</a></p>
+        <p class="footnote">Each file can check several related results.</p>
+      </div>
+    </div>
+    <div>
+      <span class="caps">Lean declarations</span>
+      <ul><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Paper/CommonDilation.lean#L45"><code>Paper.common_dilation</code></a><span class="footnote">415 local modules · 4,557 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Paper/Exact/Dilation.lean#L34"><code>Paper.Exact.costFor_zero</code></a><span class="footnote">51 local modules · 730 declarations</span></li></ul>
+      <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/targets.md#p-s4-1">Dependencies and axioms</a></p>
+      <p class="footnote">Each count includes the named theorem and its local dependencies. These proofs use <code>Classical.choice</code>, <code>Quot.sound</code> and <code>propext</code>.</p>
+      <p class="jump"><a href="#p-s4-1">Link to this result</a></p>
+    </div>
+  </div>
+</details>
+</section>
+<section class="group" aria-labelledby="heading-A">
+<div class="group-title"><h3 id="heading-A">A · Accuracy note</h3><a href="https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/">Draft 2 ↗</a></div>
+<details class="result" id="a-s2-1" data-key="A.S2.1">
+  <summary><span class="key">A · S2.1</span><span class="name">Traceless erasure response</span><span class="check"><span aria-hidden="true">✓</span> Lean checked</span></summary>
+  <div class="detail-body">
+    <div>
+      <p>Under the three score hypotheses and initial success mass at least 1/3, n ≥ c k²/√ε for small positive ε. Both constants depend only on the error coefficient.</p>
+      <p class="route">The two proofs use the same physical tests. One uses a Gaussian Gram kernel. The other works with a smooth density on the success matrix K and proves the low-spectrum bound pointwise. Lean compares their final theorem types.</p>
+      <p class="jump"><a href="https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/accuracy-note.pdf#page=7">PDF p. 7 ↗</a><a href="https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/680d2b8a954161b2c81d67cceb33be5911af31be/docs/accuracy/accuracy-note.tex#L345">Original TeX</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Blueprint/ScoreDensity.md">Proof guide</a></p>
+      <p class="footnote">accuracy-note.tex, line 345</p>
+      
+      <div class="audit-files">
+        <span class="caps">Named checks per file</span>
+        <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Erasure.lean">Erasure · 25</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Score.lean">Score · 18</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/ScoreDirections.lean">ScoreDirections · 42</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/ScoreParts.lean">ScoreParts · 41</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/ScoreDensity.lean">ScoreDensity · 73</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/ScorePhysical.lean">ScorePhysical · 3</a></p>
+        <p class="footnote">Each file can check several related results.</p>
+      </div>
+    </div>
+    <div>
+      <span class="caps">Lean declarations</span>
+      <ul><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Accuracy/Erasure/Theorem.lean#L59"><code>Accuracy.Erasure.score</code></a><span class="footnote">89 local modules · 1,064 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Accuracy/Score/Lower.lean#L83"><code>Accuracy.Score.lower</code></a><span class="footnote">68 local modules · 807 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Accuracy/Score/Wirtinger/Theorem.lean#L57"><code>Accuracy.Score.Wirtinger.obstruction</code></a><span class="footnote">69 local modules · 736 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Accuracy/Score/Wirtinger/PhysicalLaw.lean#L73"><code>Accuracy.Score.Wirtinger.score_parts</code></a><span class="footnote">50 local modules · 488 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Accuracy/Score/Polar/Physical.lean#L66"><code>Accuracy.Erasure.score_by_density</code></a><span class="footnote">130 local modules · 1,481 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Accuracy/Score/Polar/Lower.lean#L38"><code>Accuracy.Score.Polar.lower</code></a><span class="footnote">108 local modules · 1,226 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Accuracy/Score/Polar/Compare.lean#L52"><code>Accuracy.Score.Polar.obstruction</code></a><span class="footnote">95 local modules · 990 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Accuracy/Score/Polar/Theorem.lean#L28"><code>Accuracy.Score.Polar.score_parts</code></a><span class="footnote">52 local modules · 479 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Accuracy/Score/Polar/Pointwise.lean#L127"><code>Accuracy.Score.Polar.scorelow</code></a><span class="footnote">68 local modules · 674 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Accuracy/Score/Polar/Haar.lean#L95"><code>Accuracy.Score.Polar.flat_polar</code></a><span class="footnote">15 local modules · 167 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Accuracy/Score/Polar/Net.lean#L84"><code>Accuracy.Score.Polar.note_tail</code></a><span class="footnote">18 local modules · 122 declarations</span></li></ul>
+      <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/targets.md#a-s2-1">Dependencies and axioms</a></p>
+      <p class="footnote">Each count includes the named theorem and its local dependencies. These proofs use <code>Classical.choice</code>, <code>Quot.sound</code> and <code>propext</code>.</p>
+      <p class="jump"><a href="#a-s2-1">Link to this result</a></p>
+    </div>
+  </div>
+</details>
+<details class="result" id="a-s2-2" data-key="A.S2.2">
+  <summary><span class="key">A · S2.2</span><span class="name">One call to the other channel</span><span class="check"><span aria-hidden="true">✓</span> Lean checked</span></summary>
+  <div class="detail-body">
+    <div>
+      <p>The one-query switch and common Haar dilation each have optimal cost Θ(d²/√ε), uniformly for d ≥ 2 and 0 &lt; ε ≤ 1/4.</p>
+      <p class="route">The lower bound charges only the repeated label and allows adaptive timing. The optimum counts the extra call. A direct provider proof checks the first-return argument separately.</p>
+      <p class="jump"><a href="https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/accuracy-note.pdf#page=10">PDF p. 10 ↗</a><a href="https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/680d2b8a954161b2c81d67cceb33be5911af31be/docs/accuracy/accuracy-note.tex#L700">Original TeX</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Blueprint/ReviewAccuracy.md">Proof guide</a></p>
+      <p class="footnote">accuracy-note.tex, line 700</p>
+      <p class="jump">See also &nbsp;<a href="#a-s2-1">A.S2.1</a><a href="#a-s5-1">A.S5.1</a><a href="#p-s3-1">P.S3.1</a><a href="#p-s3-4">P.S3.4</a></p>
+      <div class="audit-files">
+        <span class="caps">Named checks per file</span>
+        <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/OneQuery.lean">OneQuery · 26</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/DirectDilation.lean">DirectDilation · 40</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/PortUpper.lean">PortUpper · 16</a></p>
+        <p class="footnote">Each file can check several related results.</p>
+      </div>
+    </div>
+    <div>
+      <span class="caps">Lean declarations</span>
+      <ul><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Specifications/ProvedNote.lean#L12"><code>Specifications.oneQuery</code></a><span class="footnote">527 local modules · 6,031 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Accuracy/OneQuery.lean#L67"><code>Accuracy.OneQuery.uniform</code></a><span class="footnote">525 local modules · 6,027 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Accuracy/OneQuery.lean#L30"><code>Accuracy.OneQuery.circuit</code></a><span class="footnote">445 local modules · 4,994 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Accuracy/Erasure/Direct/Theorem.lean#L64"><code>Accuracy.Erasure.Direct.dilation</code></a><span class="footnote">118 local modules · 1,327 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Accuracy/Upper/Ports.lean#L29"><code>Accuracy.Upper.port_bound</code></a><span class="footnote">126 local modules · 1,569 declarations</span></li></ul>
+      <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Specifications/Note.lean#L21">Compared statement</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/targets.md#a-s2-2">Dependencies and axioms</a></p>
+      <p class="footnote">Each count includes the named theorem and its local dependencies. These proofs use <code>Classical.choice</code>, <code>Quot.sound</code> and <code>propext</code>.</p>
+      <p class="jump"><a href="#a-s2-2">Link to this result</a></p>
+    </div>
+  </div>
+</details>
+<details class="result" id="a-s3-1" data-key="A.S3.1">
+  <summary><span class="key">A · S3.1</span><span class="name">Two consecutive query blocks</span><span class="check"><span aria-hidden="true">✓</span> Lean checked</span></summary>
+  <div class="detail-body">
+    <div>
+      <p>The optimal total cost is Θ(d²/√ε), whether an initial instrument selects the order or either order is prescribed.</p>
+      <p class="route">The proof follows every classical history. A decay test handles the qubit case. A circuit for each prescribed order attains the upper bound.</p>
+      <p class="jump"><a href="https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/accuracy-note.pdf#page=12">PDF p. 12 ↗</a><a href="https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/680d2b8a954161b2c81d67cceb33be5911af31be/docs/accuracy/accuracy-note.tex#L849">Original TeX</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Blueprint/ReviewAccuracy.md">Proof guide</a></p>
+      <p class="footnote">accuracy-note.tex, line 849</p>
+      <p class="jump">See also &nbsp;<a href="#a-s2-1">A.S2.1</a><a href="#p-s3-4">P.S3.4</a></p>
+      <div class="audit-files">
+        <span class="caps">Named checks per file</span>
+        <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Blocks.lean">Blocks · 34</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/NullBranches.lean">NullBranches · 16</a></p>
+        <p class="footnote">Each file can check several related results.</p>
+      </div>
+    </div>
+    <div>
+      <span class="caps">Lean declarations</span>
+      <ul><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Specifications/ProvedNote.lean#L14"><code>Specifications.twoBlocks</code></a><span class="footnote">492 local modules · 5,365 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Accuracy/Blocks/Theorem.lean#L49"><code>Accuracy.Blocks.uniform</code></a><span class="footnote">492 local modules · 5,378 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Accuracy/Blocks/Support.lean#L50"><code>Accuracy.Blocks.cost_supported</code></a><span class="footnote">16 local modules · 122 declarations</span></li></ul>
+      <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Specifications/Note.lean#L34">Compared statement</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/targets.md#a-s3-1">Dependencies and axioms</a></p>
+      <p class="footnote">Each count includes the named theorem and its local dependencies. These proofs use <code>Classical.choice</code>, <code>Quot.sound</code> and <code>propext</code>.</p>
+      <p class="jump"><a href="#a-s3-1">Link to this result</a></p>
+    </div>
+  </div>
+</details>
+<details class="result" id="a-s3-2" data-key="A.S3.2">
+  <summary><span class="key">A · S3.2</span><span class="name">Allocation without order restrictions</span><span class="check"><span aria-hidden="true">✓</span> Lean checked</span></summary>
+  <div class="detail-body">
+    <div>
+      <p>Every simulator satisfies MN√ε ≥ c d². Bounding either query count forces total cost at least of order d²/√ε.</p>
+      <p class="route">Two calculations supply the physical moment bounds. The marked prefix tests, response estimate, Gaussian integration and exchange of labels close the product inequality.</p>
+      <p class="jump"><a href="https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/accuracy-note.pdf#page=14">PDF p. 14 ↗</a><a href="https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/680d2b8a954161b2c81d67cceb33be5911af31be/docs/accuracy/accuracy-note.tex#L1015">Original TeX</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Blueprint/ReviewAccuracy.md">Proof guide</a></p>
+      <p class="footnote">accuracy-note.tex, line 1015</p>
+      <p class="jump">See also &nbsp;<a href="#p-s3-4">P.S3.4</a><a href="#a-s5-1">A.S5.1</a></p>
+      <div class="audit-files">
+        <span class="caps">Named checks per file</span>
+        <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Allocation.lean">Allocation · 61</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/AllocationTests.lean">AllocationTests · 56</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Factorial.lean">Factorial · 28</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/HaarPhase.lean">HaarPhase · 23</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/HaarX.lean">HaarX · 30</a></p>
+        <p class="footnote">Each file can check several related results.</p>
+      </div>
+    </div>
+    <div>
+      <span class="caps">Lean declarations</span>
+      <ul><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Specifications/ProvedNote.lean#L21"><code>Specifications.allocation</code></a><span class="footnote">521 local modules · 5,368 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Accuracy/Allocation/Theorem.lean#L40"><code>Accuracy.Allocation.allocation</code></a><span class="footnote">518 local modules · 5,362 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Accuracy/Allocation/Theorem.lean#L46"><code>Accuracy.Allocation.bounded</code></a><span class="footnote">519 local modules · 5,365 declarations</span></li></ul>
+      <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Specifications/Note.lean#L45">Compared statement</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/targets.md#a-s3-2">Dependencies and axioms</a></p>
+      <p class="footnote">Each count includes the named theorem and its local dependencies. These proofs use <code>Classical.choice</code>, <code>Quot.sound</code> and <code>propext</code>.</p>
+      <p class="jump"><a href="#a-s3-2">Link to this result</a></p>
+    </div>
+  </div>
+</details>
+<details class="result" id="a-s4-1" data-key="A.S4.1">
+  <summary><span class="key">A · S4.1</span><span class="name">Fixed-order two-sided correction</span><span class="check"><span aria-hidden="true">✓</span> Lean checked</span></summary>
+  <div class="detail-body">
+    <div>
+      <p>A fixed schedule uses at most Cd²L queries and has error at most C/L³, giving Q = O(d²/ε¹ᐟ³).</p>
+      <p class="route">A batch of B calls precedes the A calls, followed by the remaining B calls. The same circuit handles every channel pair and reference.</p>
+      <p class="jump"><a href="https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/accuracy-note.pdf#page=18">PDF p. 18 ↗</a><a href="https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/680d2b8a954161b2c81d67cceb33be5911af31be/docs/accuracy/accuracy-note.tex#L1252">Original TeX</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Blueprint/ReviewTwoSided.md">Proof guide</a></p>
+      <p class="footnote">accuracy-note.tex, line 1252</p>
+      <p class="jump">See also &nbsp;<a href="#a-s4-2">A.S4.2</a><a href="#a-s4-3">A.S4.3</a><a href="#a-s4-4">A.S4.4</a><a href="#p-s3-1">P.S3.1</a></p>
+      <div class="audit-files">
+        <span class="caps">Named checks per file</span>
+        <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/TwoSided.lean">TwoSided · 17</a></p>
+        <p class="footnote">Each file can check several related results.</p>
+      </div>
+    </div>
+    <div>
+      <span class="caps">Lean declarations</span>
+      <ul><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Specifications/ProvedNote.lean#L23"><code>Specifications.twoSided</code></a><span class="footnote">240 local modules · 2,955 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Accuracy/TwoSidedCorrection/Theorem.lean#L41"><code>Accuracy.TwoSided.two_sided</code></a><span class="footnote">238 local modules · 2,937 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Accuracy/TwoSidedCorrection/Theorem.lean#L74"><code>Accuracy.TwoSided.Q_bound</code></a><span class="footnote">239 local modules · 2,954 declarations</span></li></ul>
+      <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Specifications/Note.lean#L54">Compared statement</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/targets.md#a-s4-1">Dependencies and axioms</a></p>
+      <p class="footnote">Each count includes the named theorem and its local dependencies. These proofs use <code>Classical.choice</code>, <code>Quot.sound</code> and <code>propext</code>.</p>
+      <p class="jump"><a href="#a-s4-1">Link to this result</a></p>
+    </div>
+  </div>
+</details>
+<details class="result" id="a-s4-2" data-key="A.S4.2">
+  <summary><span class="key">A · S4.2</span><span class="name">Corrected port resource</span><span class="check"><span aria-hidden="true">✓</span> Lean checked</span></summary>
+  <div class="detail-body">
+    <div>
+      <p>A normalized pair of port resources admits the required isometric readout with cubic error, moments through degree four and both commutations.</p>
+      <p class="route">The construction supplies a Hermitian correction with norm at most four and the required sender symmetry, with O(d²L) ports.</p>
+      <p class="jump"><a href="https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/accuracy-note.pdf#page=19">PDF p. 19 ↗</a><a href="https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/680d2b8a954161b2c81d67cceb33be5911af31be/docs/accuracy/accuracy-note.tex#L1340">Original TeX</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Blueprint/ReviewTwoSided.md">Proof guide</a></p>
+      <p class="footnote">accuracy-note.tex, line 1340</p>
+      
+      <div class="audit-files">
+        <span class="caps">Named checks per file</span>
+        <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/TwoSidedLemmas.lean">TwoSidedLemmas · 13</a></p>
+        <p class="footnote">Each file can check several related results.</p>
+      </div>
+    </div>
+    <div>
+      <span class="caps">Lean declarations</span>
+      <ul><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Accuracy/TwoSidedCorrection/PortWitness.lean#L88"><code>Accuracy.TwoSided.port_witness</code></a><span class="footnote">90 local modules · 1,183 declarations</span></li></ul>
+      <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/targets.md#a-s4-2">Dependencies and axioms</a></p>
+      <p class="footnote">Each count includes the named theorem and its local dependencies. These proofs use <code>Classical.choice</code>, <code>Quot.sound</code> and <code>propext</code>.</p>
+      <p class="jump"><a href="#a-s4-2">Link to this result</a></p>
+    </div>
+  </div>
+</details>
+<details class="result" id="a-s4-3" data-key="A.S4.3">
+  <summary><span class="key">A · S4.3</span><span class="name">Products with auxiliary contractions</span><span class="check"><span aria-hidden="true">✓</span> Lean checked</span></summary>
+  <div class="detail-body">
+    <div>
+      <p>The two-insertion bound has order t². Compressed products have bound 2h for two insertions and C4ʲt³ for j ≥ 3.</p>
+      <p class="route">The contraction chain allows the auxiliary dimension to change between factors. Sender and receiver registers are left untouched.</p>
+      <p class="jump"><a href="https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/accuracy-note.pdf#page=22">PDF p. 22 ↗</a><a href="https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/680d2b8a954161b2c81d67cceb33be5911af31be/docs/accuracy/accuracy-note.tex#L1592">Original TeX</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Blueprint/ReviewTwoSided.md">Proof guide</a></p>
+      <p class="footnote">accuracy-note.tex, line 1592</p>
+      <p class="jump">See also &nbsp;<a href="#a-s4-2">A.S4.2</a></p>
+      <div class="audit-files">
+        <span class="caps">Named checks per file</span>
+        <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/TwoSidedLemmas.lean">TwoSidedLemmas · 13</a></p>
+        <p class="footnote">Each file can check several related results.</p>
+      </div>
+    </div>
+    <div>
+      <span class="caps">Lean declarations</span>
+      <ul><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Accuracy/TwoSidedCorrection/ProductChains.lean#L51"><code>Accuracy.TwoSided.Auxiliary.ResourceMoments.product_chain</code></a><span class="footnote">23 local modules · 276 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Accuracy/TwoSidedCorrection/ProductChains.lean#L44"><code>Accuracy.TwoSided.Auxiliary.ResourceMoments.two_insertions</code></a><span class="footnote">20 local modules · 237 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Accuracy/TwoSidedCorrection/ProductBounds.lean#L59"><code>Accuracy.TwoSided.Auxiliary.ResourceMoments.compressed_two</code></a><span class="footnote">11 local modules · 62 declarations</span></li></ul>
+      <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/targets.md#a-s4-3">Dependencies and axioms</a></p>
+      <p class="footnote">Each count includes the named theorem and its local dependencies. These proofs use <code>Classical.choice</code>, <code>Quot.sound</code> and <code>propext</code>.</p>
+      <p class="jump"><a href="#a-s4-3">Link to this result</a></p>
+    </div>
+  </div>
+</details>
+<details class="result" id="a-s4-4" data-key="A.S4.4">
+  <summary><span class="key">A · S4.4</span><span class="name">Cubic amplitude error</span><span class="check"><span aria-hidden="true">✓</span> Lean checked</span></summary>
+  <div class="detail-body">
+    <div>
+      <p>For every isometry V in the parallel channel the compressed amplitude differs from V by at most Ct³.</p>
+      <p class="route">Compressed second-order terms cancel the normalization correction. The exponential remainder is controlled by insertion estimates on the actual input.</p>
+      <p class="jump"><a href="https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/accuracy-note.pdf#page=26">PDF p. 26 ↗</a><a href="https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/680d2b8a954161b2c81d67cceb33be5911af31be/docs/accuracy/accuracy-note.tex#L2006">Original TeX</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Blueprint/ReviewTwoSided.md">Proof guide</a></p>
+      <p class="footnote">accuracy-note.tex, line 2006</p>
+      <p class="jump">See also &nbsp;<a href="#a-s4-2">A.S4.2</a><a href="#a-s4-3">A.S4.3</a></p>
+      <div class="audit-files">
+        <span class="caps">Named checks per file</span>
+        <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/TwoSidedLemmas.lean">TwoSidedLemmas · 13</a></p>
+        <p class="footnote">Each file can check several related results.</p>
+      </div>
+    </div>
+    <div>
+      <span class="caps">Lean declarations</span>
+      <ul><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Accuracy/TwoSidedCorrection/PortWitness.lean#L122"><code>Accuracy.TwoSided.port_amplitude</code></a><span class="footnote">155 local modules · 2,036 declarations</span></li></ul>
+      <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/targets.md#a-s4-4">Dependencies and axioms</a></p>
+      <p class="footnote">Each count includes the named theorem and its local dependencies. These proofs use <code>Classical.choice</code>, <code>Quot.sound</code> and <code>propext</code>.</p>
+      <p class="jump"><a href="#a-s4-4">Link to this result</a></p>
+    </div>
+  </div>
+</details>
+<details class="result" id="a-s5-1" data-key="A.S5.1">
+  <summary><span class="key">A · S5.1</span><span class="name">Mixed qubit response</span><span class="check"><span aria-hidden="true">✓</span> Lean checked</span></summary>
+  <div class="detail-body">
+    <div>
+      <p>An absolute positive constant bounds MN(M + N)ε from below for every simulator.</p>
+      <p class="route">The exact mixed coefficient obeys the 2MNε estimate. The full first-order vector calculation gives the 9mn bound, in both orders.</p>
+      <p class="jump"><a href="https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/accuracy-note.pdf#page=28">PDF p. 28 ↗</a><a href="https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/680d2b8a954161b2c81d67cceb33be5911af31be/docs/accuracy/accuracy-note.tex#L2227">Original TeX</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Blueprint/ReviewLower.md">Proof guide</a></p>
+      <p class="footnote">accuracy-note.tex, line 2227</p>
+      <p class="jump">See also &nbsp;<a href="#p-s2-6">P.S2.6</a></p>
+      <div class="audit-files">
+        <span class="caps">Named checks per file</span>
+        <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/SharpQubit.lean">SharpQubit · 42</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/QubitBound.lean">QubitBound · 13</a></p>
+        <p class="footnote">Each file can check several related results.</p>
+      </div>
+    </div>
+    <div>
+      <span class="caps">Lean declarations</span>
+      <ul><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Specifications/ProvedNote.lean#L30"><code>Specifications.mixed</code></a><span class="footnote">54 local modules · 658 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Accuracy/Lower/Sharp/Theorem.lean#L110"><code>Accuracy.Lower.Sharp.mixed_response_lower</code></a><span class="footnote">52 local modules · 654 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Accuracy/Lower/QubitBound.lean#L126"><code>Accuracy.Lower.mixed_response_lower</code></a><span class="footnote">41 local modules · 566 declarations</span></li></ul>
+      <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Specifications/Note.lean#L65">Compared statement</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/targets.md#a-s5-1">Dependencies and axioms</a></p>
+      <p class="footnote">Each count includes the named theorem and its local dependencies. These proofs use <code>Classical.choice</code>, <code>Quot.sound</code> and <code>propext</code>.</p>
+      <p class="jump"><a href="#a-s5-1">Link to this result</a></p>
+    </div>
+  </div>
+</details>
+<details class="result" id="a-s5-2" data-key="A.S5.2">
+  <summary><span class="key">A · S5.2</span><span class="name">Output-frame lower bound</span><span class="check"><span aria-hidden="true">✓</span> Lean checked</span></summary>
+  <div class="detail-body">
+    <div>
+      <p>Every simulator needs at least c max(d², d⁴ᐟ³/ε¹ᐟ³) queries.</p>
+      <p class="route">The output-frame test and differentiated projection give the cubic inequality. The fixed-accuracy bound and small-dimension argument complete the uniform estimate.</p>
+      <p class="jump"><a href="https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/accuracy-note.pdf#page=30">PDF p. 30 ↗</a><a href="https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/680d2b8a954161b2c81d67cceb33be5911af31be/docs/accuracy/accuracy-note.tex#L2327">Original TeX</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Blueprint/ReviewLower.md">Proof guide</a></p>
+      <p class="footnote">accuracy-note.tex, line 2327</p>
+      <p class="jump">See also &nbsp;<a href="#a-s5-1">A.S5.1</a><a href="#p-s3-4">P.S3.4</a><a href="#p-s3-7">P.S3.7</a></p>
+      <div class="audit-files">
+        <span class="caps">Named checks per file</span>
+        <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Frame.lean">Frame · 4</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/FrameReduction.lean">FrameReduction · 13</a></p>
+        <p class="footnote">Each file can check several related results.</p>
+      </div>
+    </div>
+    <div>
+      <span class="caps">Lean declarations</span>
+      <ul><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Specifications/ProvedNote.lean#L35"><code>Specifications.frame</code></a><span class="footnote">471 local modules · 5,251 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Accuracy/Lower/Frame/Result.lean#L14"><code>Accuracy.Lower.Frame.frame_bound</code></a><span class="footnote">469 local modules · 5,247 declarations</span></li></ul>
+      <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Specifications/Note.lean#L70">Compared statement</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/targets.md#a-s5-2">Dependencies and axioms</a></p>
+      <p class="footnote">Each count includes the named theorem and its local dependencies. These proofs use <code>Classical.choice</code>, <code>Quot.sound</code> and <code>propext</code>.</p>
+      <p class="jump"><a href="#a-s5-2">Link to this result</a></p>
+    </div>
+  </div>
+</details>
+<details class="result" id="a-s5-3" data-key="A.S5.3">
+  <summary><span class="key">A · S5.3</span><span class="name">Rare-activation lower bound</span><span class="check"><span aria-hidden="true">✓</span> Lean checked</span></summary>
+  <div class="detail-body">
+    <div>
+      <p>Every simulator needs at least c d²/ε¹ᐟ⁴ queries for a universal c &gt; 0.</p>
+      <p class="route">The proof controls the two Haar frames, rare histories, forward error and reverse-ordered contractions. The frame estimate covers the complementary regime.</p>
+      <p class="jump"><a href="https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/accuracy-note.pdf#page=39">PDF p. 39 ↗</a><a href="https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/680d2b8a954161b2c81d67cceb33be5911af31be/docs/accuracy/accuracy-note.tex#L3071">Original TeX</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Blueprint/ReviewLower.md">Proof guide</a></p>
+      <p class="footnote">accuracy-note.tex, line 3071</p>
+      <p class="jump">See also &nbsp;<a href="#a-s5-2">A.S5.2</a><a href="#a-s5-haar">A.S5.Haar</a><a href="#p-s3-7">P.S3.7</a><a href="#p-s3-9">P.S3.9</a></p>
+      <div class="audit-files">
+        <span class="caps">Named checks per file</span>
+        <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Rare.lean">Rare · 7</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/HaarPatterns.lean">HaarPatterns · 20</a></p>
+        <p class="footnote">Each file can check several related results.</p>
+      </div>
+    </div>
+    <div>
+      <span class="caps">Lean declarations</span>
+      <ul><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Specifications/ProvedNote.lean#L37"><code>Specifications.rare</code></a><span class="footnote">574 local modules · 6,352 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Accuracy/Lower/Rare/Result.lean#L11"><code>Accuracy.Lower.Rare.rare_bound</code></a><span class="footnote">572 local modules · 6,349 declarations</span></li></ul>
+      <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Specifications/Note.lean#L76">Compared statement</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/targets.md#a-s5-3">Dependencies and axioms</a></p>
+      <p class="footnote">Each count includes the named theorem and its local dependencies. These proofs use <code>Classical.choice</code>, <code>Quot.sound</code> and <code>propext</code>.</p>
+      <p class="jump"><a href="#a-s5-3">Link to this result</a></p>
+    </div>
+  </div>
+</details>
+<details class="result" id="a-s5-haar" data-key="A.S5.Haar">
+  <summary><span class="key">A · Haar lemma</span><span class="name">Multiplication by a conjugate entry</span><span class="check"><span aria-hidden="true">✓</span> Lean checked</span></summary>
+  <div class="detail-body">
+    <div>
+      <p>The orthogonal residual has squared norm at most the coefficient mass divided by D − k. Shape projections use the stated content denominator.</p>
+      <p class="route">Both projections vanish off the one-box branches. The differential and tensor calculations treat the same shape projections. The vector estimate includes degree zero. The lemma is unnumbered in Draft 2.</p>
+      <p class="jump"><a href="https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/accuracy-note.pdf#page=43">PDF p. 43 ↗</a><a href="https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/680d2b8a954161b2c81d67cceb33be5911af31be/docs/accuracy/accuracy-note.tex#L3413">Original TeX</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Blueprint/ReviewDual.md">Proof guide</a></p>
+      <p class="footnote">accuracy-note.tex, line 3413</p>
+      
+      <div class="audit-files">
+        <span class="caps">Named checks per file</span>
+        <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/ShapeProjection.lean">ShapeProjection · 13</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Haar.lean">Haar · 24</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/DualHaar.lean">DualHaar · 79</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/DualContent.lean">DualContent · 55</a></p>
+        <p class="footnote">Each file can check several related results.</p>
+      </div>
+    </div>
+    <div>
+      <span class="caps">Lean declarations</span>
+      <ul><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/QuantumSwitch/Haar/VectorProjection.lean#L16"><code>Haar.vector_projection</code></a><span class="footnote">25 local modules · 268 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/QuantumSwitch/Haar/ShapeProjection.lean#L71"><code>Haar.projections_content</code></a><span class="footnote">52 local modules · 660 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/QuantumSwitch/Haar/ShapeProjection.lean#L57"><code>Haar.projections_zero</code></a><span class="footnote">54 local modules · 672 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/QuantumSwitch/Haar/Dual/Estimate.lean#L95"><code>Haar.Dual.vector_residual_bound</code></a><span class="footnote">101 local modules · 1,069 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/QuantumSwitch/Haar/Dual/Content.lean#L83"><code>Haar.Dual.direct_content</code></a><span class="footnote">117 local modules · 1,256 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/QuantumSwitch/Haar/Dual/Content.lean#L98"><code>Haar.Dual.direct_zero</code></a><span class="footnote">117 local modules · 1,259 declarations</span></li></ul>
+      <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/targets.md#a-s5-haar">Dependencies and axioms</a></p>
+      <p class="footnote">Each count includes the named theorem and its local dependencies. These proofs use <code>Classical.choice</code>, <code>Quot.sound</code> and <code>propext</code>.</p>
+      <p class="jump"><a href="#a-s5-haar">Link to this result</a></p>
+    </div>
+  </div>
+</details>
+<details class="result" id="a-s5-4" data-key="A.S5.4">
+  <summary><span class="key">A · S5.4</span><span class="name">Simulation of the encoded family</span><span class="check"><span aria-hidden="true">✓</span> Lean checked</span></summary>
+  <div class="detail-body">
+    <div>
+      <p>For known activation probability p, two banks of size ⌈2⌈αk²⌉/p⌉ and two live calls give error at most Cα(p⁴ + exp(−cαk)).</p>
+      <p class="route">The construction uses the common reset and known encoding. This upper bound is restricted to that family.</p>
+      <p class="jump"><a href="https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/accuracy-note.pdf#page=49">PDF p. 49 ↗</a><a href="https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/680d2b8a954161b2c81d67cceb33be5911af31be/docs/accuracy/accuracy-note.tex#L3921">Original TeX</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Blueprint/ReviewLower.md">Proof guide</a></p>
+      <p class="footnote">accuracy-note.tex, line 3921</p>
+      
+      <div class="audit-files">
+        <span class="caps">Named checks per file</span>
+        <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Encoded.lean">Encoded · 11</a></p>
+        <p class="footnote">Each file can check several related results.</p>
+      </div>
+    </div>
+    <div>
+      <span class="caps">Lean declarations</span>
+      <ul><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Accuracy/Lower/Encoded/Result.lean#L23"><code>Accuracy.Lower.Rare.Encoded.encoded_family</code></a><span class="footnote">121 local modules · 1,243 declarations</span></li></ul>
+      <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/targets.md#a-s5-4">Dependencies and axioms</a></p>
+      <p class="footnote">Each count includes the named theorem and its local dependencies. These proofs use <code>Classical.choice</code>, <code>Quot.sound</code> and <code>propext</code>.</p>
+      <p class="jump"><a href="#a-s5-4">Link to this result</a></p>
+    </div>
+  </div>
+</details>
+<details class="result" id="a-s6-1" data-key="A.S6.1">
+  <summary><span class="key">A · S6.1</span><span class="name">Separation and the uniform ratio</span><span class="check"><span aria-hidden="true">✓</span> Lean checked</span></summary>
+  <div class="detail-body">
+    <div>
+      <p>At fixed dimension the optimal switch cost is Θ(ε⁻¹ᐟ³). The supremum over d ≥ 2 of the switch-to-dilation ratio is O(ε¹ᐟ⁶).</p>
+      <p class="route">The two joint lower bounds and the constructive upper bound remain distinct. Finite optima are proved before converting to real-valued costs.</p>
+      <p class="jump"><a href="https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/accuracy-note.pdf#page=51">PDF p. 51 ↗</a><a href="https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/680d2b8a954161b2c81d67cceb33be5911af31be/docs/accuracy/accuracy-note.tex#L4109">Original TeX</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Blueprint/ReviewAccuracy.md">Proof guide</a></p>
+      <p class="footnote">accuracy-note.tex, line 4109</p>
+      <p class="jump">See also &nbsp;<a href="#a-s2-2">A.S2.2</a><a href="#a-s4-1">A.S4.1</a><a href="#a-s5-2">A.S5.2</a><a href="#a-s5-3">A.S5.3</a></p>
+      <div class="audit-files">
+        <span class="caps">Named checks per file</span>
+        <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Verification/Separation.lean">Separation · 11</a></p>
+        <p class="footnote">Each file can check several related results.</p>
+      </div>
+    </div>
+    <div>
+      <span class="caps">Lean declarations</span>
+      <ul><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Specifications/ProvedNote.lean#L39"><code>Specifications.separation</code></a><span class="footnote">888 local modules · 10,400 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Accuracy/Separation/Bounds.lean#L34"><code>Accuracy.Separation.dilation_bounds</code></a><span class="footnote">526 local modules · 6,036 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Accuracy/Separation/Bounds.lean#L74"><code>Accuracy.Separation.switch_bounds</code></a><span class="footnote">761 local modules · 8,648 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Accuracy/Separation/Ratio.lean#L15"><code>Accuracy.Separation.fixed_dimension</code></a><span class="footnote">762 local modules · 8,652 declarations</span></li><li><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Accuracy/Separation/Ratio.lean#L72"><code>Accuracy.Separation.uniform_ratio</code></a><span class="footnote">886 local modules · 10,385 declarations</span></li></ul>
+      <p class="jump"><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/Specifications/Note.lean#L89">Compared statement</a><a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/targets.md#a-s6-1">Dependencies and axioms</a></p>
+      <p class="footnote">Each count includes the named theorem and its local dependencies. These proofs use <code>Classical.choice</code>, <code>Quot.sound</code> and <code>propext</code>.</p>
+      <p class="jump"><a href="#a-s6-1">Link to this result</a></p>
+    </div>
+  </div>
+</details>
+</section>
+  </section>
+</main>
+<footer><div class="wrap">
+  <div><strong>Reproduce the checks</strong>
+    <a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/README.md">Build instructions</a>
+    <a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/CORRECTIONS.md">Differences in derivation</a>
+    <a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/targets.md">Theorem records</a>
+    <a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/actions/runs/50576627473">GitHub Actions ↗</a>
+  </div>
+  <a href="#top">Back to top ↑</a>
+</div></footer>
+<script>
+(() => {
+  'use strict'
+  const groups = [...document.querySelectorAll('.group')]
+  const rows = [...document.querySelectorAll('.result')]
+  const controls = document.querySelector('.filters')
+  const filters = [...controls.querySelectorAll('[data-filter]')]
+  const input = controls.querySelector('input')
+  const count = document.querySelector('.count')
+  const empty = document.querySelector('.empty')
+  let filter = 'all'
+  const normalize = s => s.toLowerCase().replace(/[._·\s-]+/g,' ').trim()
+  const ids = rows.map(row => normalize(row.dataset.key))
+  const terms = rows.map(row => normalize(row.textContent + ' ' + row.dataset.key))
+  const update = () => {
+    const query = normalize(input.value)
+    const byNumber = /^(?:[pa] )?(?:[tc]\d+|s\d+ (?:\d+|haar))$/.test(query)
+    let n = 0
+    filters.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)))
+    rows.forEach((row,i) => {
+      const matches = byNumber ? ids[i] === query || ids[i].slice(2) === query :
+        terms[i].includes(query)
+      row.hidden = (filter !== 'all' && row.dataset.key[0] !== filter) || !matches
+      if (!row.hidden) n++
+    })
+    groups.forEach(group => {group.hidden = !group.querySelector('.result:not([hidden])')})
+    empty.hidden = n > 0
+    count.textContent = n + ' of ' + rows.length + ' results'
+  }
+  const reset = () => {filter='all'; input.value=''; update()}
+  const openTarget = id => {
+    const row = document.getElementById(id)
+    if (!row || !row.classList.contains('result')) return
+    if (row.hidden) reset()
+    row.open = true
+    row.querySelector('summary').focus({preventScroll:true})
+    row.scrollIntoView({block:'start'})
+  }
+  controls.hidden = false
+  filters.forEach(button => button.addEventListener('click', () => {
+    filter = button.dataset.filter
+    update()
+  }))
+  input.addEventListener('input',update)
+  document.querySelector('#reset').addEventListener('click', () => {reset(); input.focus()})
+  window.addEventListener('hashchange', () => openTarget(location.hash.slice(1)))
+  document.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', () => {
+    if (link.hash === location.hash) openTarget(link.hash.slice(1))
+  }))
+  update()
+  openTarget(location.hash.slice(1))
+  let opened = []
+  window.addEventListener('beforeprint', () => {
+    opened = rows.filter(row => !row.hidden && !row.open)
+    opened.forEach(row => {row.open = true})
+  })
+  window.addEventListener('afterprint', () => {opened.forEach(row => {row.open = false})})
+})()
+</script>
+</body>
+</html>
