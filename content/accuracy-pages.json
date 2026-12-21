@@ -10,6 +10,11 @@
   "FRAMEEND": "39",
   "RAREPAGE": "39",
   "CENTPAGE": "47",
-  "ENDPAGE": "51",
-  "PAGES": "52"
+  "ENDPAGE": "87",
+  "PAGES": "88",
+  "JOINTPAGE": "51",
+  "PRIVATEPAGE": "52",
+  "MODPAGE": "60",
+  "MOMENTPAGE": "70",
+  "PRECPAGE": "78"
 }

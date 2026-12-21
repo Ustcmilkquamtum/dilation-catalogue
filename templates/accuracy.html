@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="citation_title" content="Accuracy dependence of quantum switch simulation and Stinespring dilation">
-  <meta name="citation_publication_date" content="2026/12/17">
-  <meta name="citation_pdf_url" content="https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/accuracy-note.pdf">
+  <meta name="citation_publication_date" content="2026/12/20">
+  <meta name="citation_pdf_url" content="https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/draft-3/accuracy-note.pdf">
   <link rel="canonical" href="https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/">
   <title>Accuracy dependence of quantum switch simulation and Stinespring dilation · Dilation Catalogue</title>
   <meta name="description" content="Read the AI-generated derivations of accuracy-dependent query bounds, directed by Caisheng Cheng and Chenxu Li. Download the draft, source or citation.">
   <link rel="stylesheet" href="../assets/katex/katex.min.css">
   <link rel="stylesheet" href="../assets/catalogue.css">
-  <link rel="stylesheet" href="../assets/research.css">
+  <link rel="stylesheet" href="../assets/research.css?v=a269e410">
 </head>
 <body id="top" class="research note">
 <a class="skip" href="#main">Skip to content</a>
@@ -28,28 +28,28 @@
 </div></header>
 <main id="main">
 <section class="feature wrap" aria-labelledby="research-title">
- <div class="edition"><strong>Research note · AI-generated derivations</strong><span>Draft 2 &nbsp; / &nbsp; <time datetime="2026-12-17">17 December 2026</time></span></div>
+ <div class="edition"><strong>Research note · AI-generated derivations</strong><span>Draft 3 &nbsp; / &nbsp; <time datetime="2026-12-20">20 December 2026</time></span></div>
  <h1 id="research-title">Accuracy dependence of quantum switch simulation and Stinespring dilation</h1>
  <p class="directors">Research directed by <b>Caisheng Cheng</b> and <b>Chenxu Li</b></p>
- <p class="premise">At fixed high accuracy, both tasks require $\Theta(d^2)$ queries. How do their costs separate as the error $\varepsilon$ decreases?</p>
+ <p class="premise">The new lower bound matches the three-batch construction. For every $d\ge 2$ and $0<\varepsilon\le 1/4$, the ratio of switch cost to dilation cost is $\Theta(\varepsilon^{1/6})$.</p>
  <div class="comparison">
-  <a href="accuracy-note.pdf#page={{DILPAGE}}" aria-label="Dilation. Read Theorem S2.2 in the PDF">
+  <a href="draft-3/accuracy-note.pdf#page={{DILPAGE}}" aria-label="Dilation. Read Theorem S2.2 in the PDF">
    <div><h2>Stinespring dilation</h2><p>Two successive uses of the same random dilation</p></div>
    <div class="math-bound">$$\Theta\!\left(\frac{d^2}{\sqrt{\varepsilon}}\right)$$<small>Matching bounds</small></div>
   </a>
-  <a href="accuracy-note.pdf#page={{SWPAGE}}" aria-label="Quantum switch. Read Theorem S4.1 in the PDF">
-   <div><h2>Quantum switch</h2><p>Three batches of queries in a fixed causal order</p></div>
-   <div class="math-bound">$$O\!\left(\frac{d^2}{\varepsilon^{1/3}}\right)$$<small>Improved upper bound</small></div>
+  <a href="draft-3/accuracy-note.pdf#page={{JOINTPAGE}}" aria-label="Quantum switch. Read the new lower bound in Theorem S5.5">
+   <div><h2>Quantum switch</h2><p>Matching lower bound with classical control of query order</p></div>
+   <div class="math-bound">$$\Theta\!\left(\frac{d^2}{\varepsilon^{1/3}}\right)$$<small>Optimal total cost</small></div>
   </a>
  </div>
  <div class="note-tools">
   <div class="downloads">
-   <a class="entry-button" href="accuracy-note.pdf">Read the full PDF <span aria-hidden="true">↗</span></a>
-   <a href="accuracy-source.zip" download>Source ZIP</a>
-   <a href="accuracy-note.tex" download>TeX</a>
-   <a href="cite.bib" download>BibTeX</a>
+   <a class="entry-button" href="draft-3/accuracy-note.pdf">Read the full PDF <span aria-hidden="true">↗</span></a>
+   <a href="draft-3/accuracy-source.zip" download>Source ZIP</a>
+   <a href="draft-3/accuracy-note.tex" download>TeX</a>
+   <a href="draft-3/cite.bib" download>BibTeX</a>
   </div>
-  <p class="verification"><strong>Author review in progress.</strong> AI derived the results and wrote Draft 2 under the authors’ direction. <a href="../lean/accuracy/index.html">Explore all 14 results in Lean</a> and the tests of each formal proof. Independent review by the authors remains separate.</p>
+  <p class="verification"><strong>Author review in progress.</strong> AI derived the results and wrote Draft 3 under the authors’ direction. <a href="../lean/accuracy/index.html">Explore all 24 results in Lean</a> and inspect the <a href="../lean/accuracy/index.html#checks">verification records</a>. The authors are still checking the derivations independently.</p>
  </div>
 </section>
 <div class="contents-line">
@@ -63,96 +63,109 @@
   <h2>What does the switch need from the environment?</h2>
   <div>
    <p>A channel returns a system and leaves a record in its environment. In the ABA circuit the target passes through an early call to one channel in one order and a late call in the other. The two records can distinguish the orders and spoil their interference. Access to the same dilation twice lets us exchange the records and restore the interference.</p>
-   <p>A user given a dilation can keep the first environment and act on it before selecting the second input. The switch only needs the two orders to leave matching records. By placing calls to one channel on both sides of the calls to the other, the circuit in <a href="accuracy-note.pdf#page={{SWPAGE}}">Fig. S1</a> can correct the overlap of those records. The second-order contribution to the error cancels.</p>
+   <p>A user given a dilation can keep the first environment and act on it before selecting the second input. The switch only needs the two orders to leave matching records. By placing calls to one channel on both sides of the calls to the other, the circuit in <a href="draft-3/accuracy-note.pdf#page={{SWPAGE}}">Fig. S1</a> can correct the overlap of those records. The second-order contribution to the error cancels.</p>
   </div>
  </section>
  <section class="bounds" id="bounds">
   <h2>How the costs separate</h2>
   <p>Let $d\ge 2$ be the system dimension and $0<\varepsilon\le 1/4$ the allowed error. We count ordinary channel queries in the worst case. The switch error is half the diamond norm of the difference. For two dilation calls we maximize the final trace distance over interventions between the calls, including those that retain the first environment.</p>
-  <p>Write $D_d$ for the cost of the common random dilation and $Q_d$ for the total cost of the switch. Restricting one channel to a single call gives $Q_d^{(1)}$. The draft derives the following bounds in <a href="accuracy-note.pdf#page={{ENDPAGE}}">Corollary S6.1</a>.</p>
-  <div class="joint-bounds">$$D_d(\varepsilon)\asymp Q_d^{(1)}(\varepsilon)\asymp \frac{d^2}{\sqrt{\varepsilon}}.$$
-  $$\max\left\{\frac{d^2}{\varepsilon^{1/4}},\frac{d^{4/3}}{\varepsilon^{1/3}}\right\}\lesssim Q_d(\varepsilon)\lesssim\frac{d^2}{\varepsilon^{1/3}}.$$</div>
-  <p>At each fixed dimension the two switch bounds give the same error exponent, $1/3$. When dimension and accuracy increase together, the shaded region below shows how much remains unresolved.</p>
+  <p>Write $D_d$ for the cost of the common random dilation and $Q_d$ for the total cost of the switch. With one channel restricted to a single call, $Q_d^{(1)}$ counts all calls to both channels, including that one. The draft derives the following bounds in <a href="draft-3/accuracy-note.pdf#page={{ENDPAGE}}">Corollary S6.1</a>.</p>
+  <p>The matching lower bound in <a href="draft-3/accuracy-note.pdf#page={{JOINTPAGE}}">Theorem S5.5</a> allows the query order to depend on earlier measurement outcomes. The three batches in <a href="draft-3/accuracy-note.pdf#page={{SWPAGE}}">Theorem S4.1</a> suffice to attain it. For the common dilation the same hidden isometry is used twice. The random draw is averaged before comparing the output states.</p>
+  <div class="joint-bounds">$$D_d(\varepsilon)\asymp Q_d^{(1)}(\varepsilon)\asymp \frac{d^2}{\sqrt{\varepsilon}}$$
+  $$Q_d(\varepsilon)\asymp\frac{d^2}{\varepsilon^{1/3}}\qquad
+    \frac{Q_d(\varepsilon)}{D_d(\varepsilon)}\asymp\varepsilon^{1/6}$$</div>
+  <p>All constants are independent of both dimension and error. As an example, take $\varepsilon=d^{-3}$. The switch requires order $d^3$ queries, while supplying the dilation requires order $d^{7/2}$. The difference in exponents is $1/2$.</p>
   <figure class="scaling">
-    <figcaption><b>Query exponents as the dimension grows</b><span>Follow a scaling $\varepsilon\propto d^{-x}$. The value $x=0$ denotes fixed high accuracy.</span></figcaption>
+    <figcaption><b>How accuracy changes the power of the dimension</b><span>Move the slider to vary $x$ in $\varepsilon\propto d^{-x}$. The value $x=0$ denotes fixed high accuracy.</span></figcaption>
     <div class="chart-grid">
      <svg viewBox="0 0 520 330" role="img" aria-labelledby="graph-title graph-desc">
-      <title id="graph-title">Power of d in the three query estimates</title>
-      <desc id="graph-desc">The dilation cost has slope one half. The switch upper bound has slope one third. The lower estimate changes from slope one quarter to one third at x equal to eight.</desc>
+      <title id="graph-title">Optimal powers of d for both query costs</title>
+      <desc id="graph-desc">The dilation and the one-query restriction have exponent 2 plus x over 2. The switch has exponent 2 plus x over 3. The difference is x over 6.</desc>
       <g stroke="#ded6d2" fill="none">
        <path d="M50 30H482 M50 102H482 M50 174H482 M50 246H482"/>
-       <path d="M338 174V268" stroke="#635660" stroke-dasharray="3 4"/>
       </g>
       <path d="M50 14V268H490" stroke="#54484b" fill="none"/>
       <g font-size="15" text-anchor="end" fill="#51494b">
-       <text x="38" y="36">8</text><text x="38" y="108">6</text><text x="38" y="180">4</text><text x="38" y="252">2</text>
+       <text x="38" y="36">5</text><text x="38" y="108">4</text><text x="38" y="180">3</text><text x="38" y="252">2</text>
       </g>
       <g font-size="15" text-anchor="middle" fill="#51494b">
-       <text x="50" y="289">0</text><text x="194" y="289">4</text><text x="338" y="289">8</text><text x="482" y="289">12</text>
+       <text x="50" y="289">0</text><text x="122" y="289">1</text><text x="194" y="289">2</text>
+       <text x="266" y="289">3</text><text x="338" y="289">4</text><text x="410" y="289">5</text><text x="482" y="289">6</text>
        <text x="270" y="318">Error exponent x</text>
-       <text x="-140" y="15" transform="rotate(-90)">Power of d</text>
+       <text x="-140" y="18" transform="rotate(-90)">Power of d</text>
       </g>
-      <path d="M50 246L482 102V126L338 174Z" fill="#e7cfd9"/>
       <path d="M50 246L482 30" stroke="#242226" stroke-width="2.6" fill="none"/>
       <path d="M50 246L482 102" stroke="#803951" stroke-width="2.6" fill="none"/>
-      <path d="M50 246L338 174L482 126" stroke="#803951" stroke-width="2.6" stroke-dasharray="6 4" fill="none"/>
-      <g id="chart-tracker">
-       <path id="guide-rule" d="M0 14V268" transform="translate(338)" stroke="#504a51" stroke-dasharray="2 4"/>
-       <circle id="dot-d" cx="338" cy="102" r="5" fill="#242226" stroke="#fff"/>
-       <circle id="dot-u" cx="338" cy="150" r="5" fill="#803951" stroke="#fff"/>
-       <circle id="dot-l" cx="338" cy="174" r="5" fill="#fff" stroke-width="2.4" stroke="#803951"/>
+      <text x="365" y="40" font-size="16" fill="#242226">2 + x/2</text>
+      <text x="392" y="160" font-size="16" fill="#803951">2 + x/3</text>
+      <g id="chart-tracker" transform="translate(266)">
+       <path id="guide-rule" d="M0 174V268" stroke="#81757a" stroke-dasharray="2 4"/>
+       <path id="difference" d="M0 138V174" stroke="#803951" stroke-width="2.5" stroke-dasharray="4 3"/>
+       <circle id="dot-d" cx="0" cy="138" r="5" fill="#242226" stroke="#fff"/>
+       <circle id="dot-q" cx="0" cy="174" r="5" fill="#803951" stroke="#fff"/>
       </g>
      </svg>
      <div class="values">
-      <label for="exponent">Error exponent <output id="xval" for="exponent">x = 8</output></label>
-      <input id="exponent" type="range" min="0" max="12" value="8" step=".25" aria-describedby="chart-tip">
+      <label for="exponent">Error exponent <output id="xval" for="exponent">x = 3</output></label>
+      <input id="exponent" type="range" min="0" max="6" value="3" step=".25" aria-describedby="chart-tip">
       <dl>
-       <div><dt>Dilation &amp; one-query restriction</dt><dd id="dv">6</dd></div>
-       <div><dt>Switch upper bound</dt><dd id="uv">4.67</dd></div>
-       <div><dt>Switch lower bound</dt><dd id="lv">4</dd></div>
+       <div><dt>Dilation &amp; one-query restriction</dt><dd id="dv">3.5</dd></div>
+       <div><dt>Quantum switch</dt><dd id="qv">3</dd></div>
+       <div><dt>Difference in exponents</dt><dd id="gap">0.5</dd></div>
       </dl>
-      <p id="chart-tip" aria-live="polite">At x = 8 the two lower estimates coincide.</p>
+      <p id="chart-tip" aria-live="polite">At x = 3 the dilation costs more by a factor of order √d.</p>
      </div>
     </div>
   </figure>
  </section>
  <section class="map" id="guide">
-  <div><h2>Guide to the proofs</h2><a href="accuracy-note.pdf">Full PDF · {{PAGES}} pages ↗</a></div>
-  <p>The links open the corresponding pages of Draft 2.</p>
+  <div><h2>Guide to the proofs</h2><a href="draft-3/accuracy-note.pdf">Full PDF · {{PAGES}} pages ↗</a></div>
+  <p>Each title opens the corresponding page of Draft 3. For the new lower bound, start at S5.D.</p>
   <ol>
-   <li><a href="accuracy-note.pdf#page={{TASKPAGE}}"><b>S1</b><div><h3>The two simulation tasks</h3><p>Compare the interventions that can test a common random dilation with the particular exchange used by the switch.</p></div><span>p. {{TASKPAGE}} ↗</span></a></li>
-   <li><a href="accuracy-note.pdf#page={{BATCHPAGE}}"><b>S2</b><div><h3>Two dilation calls and a switch with one query to one channel</h3><p>Construct the two calls, then use private erasure records to bound the number of queries to one channel when only a single query to the other is available.</p></div><span>p. {{BATCHPAGE}} ↗</span></a></li>
-   <li><a href="accuracy-note.pdf#page={{ORDERPAGE}}"><b>S3</b><div><h3>How query order constrains the simulation</h3><p>Separate the cost of concentrating queries in two blocks from the cost of distributing them between the two channels.</p></div><span>p. {{ORDERPAGE}} ↗</span></a></li>
-   <li><a href="accuracy-note.pdf#page={{SWPAGE}}"><b>S4</b><div><h3>A three-batch construction</h3><p>Match the auxiliary state of the two orders by correcting the target before and after a batch of calls.</p></div><span>p. {{SWPAGE}} ↗</span></a>
-       <a class="jump" href="accuracy-note.pdf#page={{CANCELPAGE}}">Second-order cancellation · Eq. (96) ↗</a></li>
-   <li><a href="accuracy-note.pdf#page={{DEPHPAGE}}"><b>S5.A</b><div><h3>A mixed response at complete dephasing</h3><p>A qubit test identifies a pair of physical calls and fixes the exponent of the error at fixed dimension.</p></div><span>p. {{DEPHPAGE}} ↗</span></a></li>
-   <li><a href="accuracy-note.pdf#page={{FRAMEPAGE}}"><b>S5.B</b><div><h3>Rotations of the output frame</h3><p>Rotating the output basis detects which private record is correlated with the returned target.</p></div><span>p. {{FRAMEPAGE}} ↗</span></a>
-       <a class="jump" href="accuracy-note.pdf#page={{FRAMEEND}}">Combining the two causal orders · Eq. (147) ↗</a></li>
-   <li><a href="accuracy-note.pdf#page={{RAREPAGE}}"><b>S5.C</b><div><h3>Conditioning on two rare activations</h3><p>Compare four input sectors to isolate the interference and evaluate the causal constraints before conditioning on the output.</p></div><span>p. {{RAREPAGE}} ↗</span></a>
-       <a class="jump" href="accuracy-note.pdf#page={{CENTPAGE}}">The centered expectation · Eq. (175) ↗</a></li>
-   <li><a href="accuracy-note.pdf#page={{ENDPAGE}}"><b>S6</b><div><h3>Separation between the two tasks</h3><p>Compare the two lower estimates with the three-batch construction and return to the role of the environment.</p></div><span>p. {{ENDPAGE}} ↗</span></a></li>
+   <li><a href="draft-3/accuracy-note.pdf#page={{TASKPAGE}}"><b>S1</b><div><h3>The two simulation tasks</h3><p>Compare the interventions that can test a common random dilation with the particular exchange used by the switch.</p></div><span>p. {{TASKPAGE}} ↗</span></a></li>
+   <li><a href="draft-3/accuracy-note.pdf#page={{BATCHPAGE}}"><b>S2</b><div><h3>Two dilation calls and a switch with one query to one channel</h3><p>Construct the two calls, then use private erasure records to bound the number of queries to one channel when only a single query to the other is available.</p></div><span>p. {{BATCHPAGE}} ↗</span></a></li>
+   <li><a href="draft-3/accuracy-note.pdf#page={{ORDERPAGE}}"><b>S3</b><div><h3>How query order constrains the simulation</h3><p>Separate the cost of concentrating queries in two blocks from the cost of distributing them between the two channels.</p></div><span>p. {{ORDERPAGE}} ↗</span></a></li>
+   <li><a href="draft-3/accuracy-note.pdf#page={{SWPAGE}}"><b>S4</b><div><h3>A three-batch construction</h3><p>Match the auxiliary state of the two orders by correcting the target before and after a batch of calls.</p></div><span>p. {{SWPAGE}} ↗</span></a>
+       <a class="jump" href="draft-3/accuracy-note.pdf#page={{CANCELPAGE}}">Second-order cancellation · Eq. (96) ↗</a></li>
+   <li><a href="draft-3/accuracy-note.pdf#page={{DEPHPAGE}}"><b>S5.A</b><div><h3>A mixed response at complete dephasing</h3><p>A mixed derivative sums over pairs of calls in both orders and yields the optimal error exponent at fixed dimension.</p></div><span>p. {{DEPHPAGE}} ↗</span></a></li>
+   <li><a href="draft-3/accuracy-note.pdf#page={{FRAMEPAGE}}"><b>S5.B</b><div><h3>Rotations of the output frame</h3><p>Rotating the output basis detects which private record is correlated with the returned target.</p></div><span>p. {{FRAMEPAGE}} ↗</span></a>
+       <a class="jump" href="draft-3/accuracy-note.pdf#page={{FRAMEEND}}">Combining the two causal orders · Eq. (147) ↗</a></li>
+   <li><a href="draft-3/accuracy-note.pdf#page={{RAREPAGE}}"><b>S5.C</b><div><h3>Conditioning on two rare activations</h3><p>Compare four input sectors to isolate the interference and evaluate the causal constraints before conditioning on the output.</p></div><span>p. {{RAREPAGE}} ↗</span></a>
+       <a class="jump" href="draft-3/accuracy-note.pdf#page={{CENTPAGE}}">The centered expectation · Eq. (175) ↗</a></li>
+   <li><a href="draft-3/accuracy-note.pdf#page={{JOINTPAGE}}"><b>S5.D</b><div><h3>The uniform lower bound</h3><p>Combine two overlapping estimates to cover all query counts. The original circuit pays only for its actual calls.</p></div><span>p. {{JOINTPAGE}} ↗</span></a>
+       <a class="jump" href="../lean/accuracy/index.html#a-s5-5">Theorem S5.5 in Lean →</a></li>
+   <li><a href="draft-3/accuracy-note.pdf#page={{PRIVATEPAGE}}"><b>S5.E</b><div><h3>Measurements on private records</h3><p>Retire occupied directions, choose a common calibration and test an outcome-dependent direction.</p></div><span>p. {{PRIVATEPAGE}} ↗</span></a>
+       <a class="jump" href="../lean/accuracy/index.html#a-s5-8">Lemma S5.8 in Lean →</a></li>
+   <li><a href="draft-3/accuracy-note.pdf#page={{MODPAGE}}"><b>S5.F</b><div><h3>A rare final stage at moderate query counts</h3><p>Use a rare event at the end of a path to detect the interference required in both orders.</p></div><span>p. {{MODPAGE}} ↗</span></a>
+       <a class="jump" href="../lean/accuracy/index.html#a-s5-11">Theorem S5.11 in Lean →</a></li>
+   <li><a href="draft-3/accuracy-note.pdf#page={{MOMENTPAGE}}"><b>S5.G</b><div><h3>High moments of frame derivatives</h3><p>Estimate a whole column after a measurement on the other registers and control the discarded sectors.</p></div><span>p. {{MOMENTPAGE}} ↗</span></a>
+       <a class="jump" href="../lean/accuracy/index.html#a-s5-12">Lemma S5.12 in Lean →</a></li>
+   <li><a href="draft-3/accuracy-note.pdf#page={{PRECPAGE}}"><b>S5.H</b><div><h3>The converse for large budgets</h3><p>Compare both query orders in the same experiment and bound the cost of the visible error.</p></div><span>p. {{PRECPAGE}} ↗</span></a>
+       <a class="jump" href="../lean/accuracy/index.html#a-s5-14">Theorem S5.14 in Lean →</a></li>
+   <li><a href="draft-3/accuracy-note.pdf#page={{ENDPAGE}}"><b>S6</b><div><h3>Separation between the two tasks</h3><p>Combine the matching bounds and compare the two query costs at every dimension.</p></div><span>p. {{ENDPAGE}} ↗</span></a></li>
   </ol>
  </section>
  <section class="discourse" id="history">
   <h2>Versions &amp; corrections</h2>
   <div>
+   <h3>Draft 3 · 20 December 2026</h3>
+   <p>Sections S5.D–H prove a lower bound that matches the switch construction uniformly in dimension and error. Section S6 gives both sides of the cost ratio. The <a href="../lean/accuracy/index.html#a-s5-5">Lean proof index</a> connects the new argument to its formal statements and tests.</p>
    <h3>Draft 2 · 17 December 2026</h3>
-   <p>Restricted the sums over partitions to the support of the Schur decomposition. Expanded the cancellation in S4, the terms from the same query slot in S5.B and the causal argument before conditioning in S5.C.</p>
+   <p>Restricted the sums over partitions to the support of the Schur decomposition. Expanded the cancellation in S4, the terms from the same query slot in S5.B and the causal argument before conditioning in S5.C. <a href="accuracy-note.pdf">Archived PDF</a> · <a href="accuracy-note.tex">TeX</a> · <a href="accuracy-source.zip" download>Source ZIP</a> · <a href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/tree/6fc3c9a41f4425700dde5cf492f35522c702248d">Lean at Draft 2</a></p>
    <h3>Draft 1 · Internal draft</h3>
    <p>The initial draft brought the constructions and the lower bounds together in six sections.</p>
-   <p>To report a gap in a proof, please give the draft number and equation in an <a href="https://github.com/Ustcmilkquamtum/dilation-catalogue/issues">issue on GitHub</a> or email <a href="mailto:ccs112202@mail.ustc.edu.cn?subject=Accuracy%20note%20draft%202">ccs112202@mail.ustc.edu.cn</a>.</p>
+   <p>To report a gap in a proof, please give the draft number and equation in an <a href="https://github.com/Ustcmilkquamtum/dilation-catalogue/issues">issue on GitHub</a> or email <a href="mailto:ccs112202@mail.ustc.edu.cn?subject=Accuracy%20note%20draft%203">ccs112202@mail.ustc.edu.cn</a>.</p>
   </div>
  </section>
  <section class="discourse" id="cite">
   <h2>Cite this note</h2>
   <div>
-   <p>Caisheng Cheng and Chenxu Li (research direction), <em>Accuracy dependence of quantum switch simulation and Stinespring dilation</em>, AI-generated research note, Draft 2 (17 December 2026). <a href="cite.bib" download>Download BibTeX</a></p>
+   <p>Caisheng Cheng and Chenxu Li (research direction), <em>Accuracy dependence of quantum switch simulation and Stinespring dilation</em>, AI-generated research note, Draft 3 (20 December 2026). <a href="draft-3/cite.bib" download>Download BibTeX</a></p>
    <p>The <a href="https://arxiv.org/abs/2611.10615">associated paper</a> gives the fixed-accuracy results. If you use or adapt the original fixed-accuracy proof, please follow its <a href="../optimality/index.html#cite">attribution requirements</a>.</p>
   </div>
  </section>
 </div>
 </main>
 <footer class="wrap foot"><a href="../index.html">← Dilation Catalogue</a><a href="#top">Back to top ↑</a></footer>
-<script src="../assets/scaling.js"></script>
+<script src="../assets/scaling.js?v=29985031"></script>
 </body></html>
-

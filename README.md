@@ -4,26 +4,27 @@
 
 ## [Quantum switch proofs in Lean 4](https://ustcmilkquamtum.github.io/dilation-catalogue/lean/)
 
-**[All Lean checks passed](https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/actions/runs/50576627473)** for the [published revision](https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/tree/6fc3c9a41f4425700dde5cf492f35522c702248d). The following note is from Caisheng Cheng and Chenxu Li.
+**[All Lean checks passed](https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/actions/runs/50773462495)** for the [published revision](https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/tree/fbcf582e7fd7d42f4218821655180ca89b5dd2d9). The following note is from Caisheng Cheng and Chenxu Li.
 
-**Paper and Supplement, arXiv v5.** We verified the original proofs. We guarantee their correctness and take full responsibility for them. The Lean code provides an extra safeguard and lets referees check each result. [Explore 23 results](https://ustcmilkquamtum.github.io/dilation-catalogue/lean/paper/) · [Lean code](https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/tree/6fc3c9a41f4425700dde5cf492f35522c702248d/Paper)
+**Paper and Supplement, arXiv v5.** We verified the original proofs. We guarantee their correctness and take full responsibility for them. The Lean code provides an extra safeguard and lets referees check each result. [Explore 23 results](https://ustcmilkquamtum.github.io/dilation-catalogue/lean/paper/) · [Lean code](https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/tree/fbcf582e7fd7d42f4218821655180ca89b5dd2d9/Paper)
 
-**AI-generated accuracy note, Draft 2.** We have not yet independently verified the AI-generated derivations. We published the Lean code for all 14 results and confirmed that every formal proof passed the checks. [Explore 14 results](https://ustcmilkquamtum.github.io/dilation-catalogue/lean/accuracy/) · [Lean code](https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/tree/6fc3c9a41f4425700dde5cf492f35522c702248d/Accuracy)
+**AI-generated accuracy note, Draft 3.** We have not yet independently verified the AI-generated derivations. We published Lean code for all 24 results, including the new lower bound, and confirmed that every formal proof passed the checks. [Explore 24 results](https://ustcmilkquamtum.github.io/dilation-catalogue/lean/accuracy/) · [Lean code](https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/tree/fbcf582e7fd7d42f4218821655180ca89b5dd2d9/Accuracy)
 
 AI produced both Lean formalizations. The [verification guide](https://ustcmilkquamtum.github.io/dilation-catalogue/lean/#checks) explains the checks on the formal proofs. Assessing how faithfully the formal statements capture the manuscripts still requires human review.
 
 ## [Accuracy dependence of quantum switch simulation and Stinespring dilation](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/)
 
-**Draft 2 · 17 December 2026 · AI-generated research note**
+**Draft 3 · 20 December 2026 · AI-generated research note**
 
 Caisheng Cheng and Chenxu Li directed this research. AI developed the mathematical derivations, wrote the note and performed preliminary checks. Independent verification by the authors is in progress. The note is separate from the paper's Supplemental Material.
 
-At fixed high accuracy, both tasks have quadratic query cost in the dimension $d$. What changes as the error $\varepsilon$ decreases?
+Draft 3 determines the joint dependence on dimension and approximation error. The constants below are uniform over $d\ge 2$ and $0<\varepsilon\le 1/4$.
 
 - **Two successive uses of a common random Stinespring dilation** have matching upper and lower bounds of order $d^2/\sqrt{\varepsilon}$ in the draft.
-- **The quantum switch** admits a three-batch construction using $O(d^2/\varepsilon^{1/3})$ queries. The error exponent is optimal at fixed dimension. The optimal joint dependence on dimension and error remains open.
+- **The quantum switch** costs $\Theta(d^2/\varepsilon^{1/3})$ queries. A three-batch circuit attains this rate. The [new lower bound](https://ustcmilkquamtum.github.io/dilation-catalogue/lean/accuracy/#a-s5-5) allows arbitrary classical control of the query order.
+- **The switch-to-dilation cost ratio** is $\Theta(\varepsilon^{1/6})$ at every dimension. [Read the proof in Lean](https://ustcmilkquamtum.github.io/dilation-catalogue/lean/accuracy/#a-s6-1).
 
-[Read the derivations](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/) · [PDF](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/accuracy-note.pdf) · [Single-file TeX](docs/accuracy/accuracy-note.tex) · [Source ZIP](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/accuracy-source.zip) · [BibTeX](docs/accuracy/cite.bib)
+[Read the derivations](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/) · [PDF](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/draft-3/accuracy-note.pdf) · [Single-file TeX](docs/accuracy/draft-3/accuracy-note.tex) · [Source ZIP](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/draft-3/accuracy-source.zip) · [BibTeX](docs/accuracy/draft-3/cite.bib)
 
 ## Original proof and required attribution · December 12, 2026
 

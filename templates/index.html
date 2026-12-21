@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dilation Catalogue · Research notes and 150 applications</title>
-  <meta name="description" content="Read the authors’ account of the paper and AI-generated accuracy note, inspect the Lean 4 proofs and checks for 37 results, and explore 150 applications of channel dilations.">
+  <meta name="description" content="Read the authors’ account of the paper and AI-generated accuracy note, inspect the Lean 4 proofs and checks for 47 results, and explore 150 applications of channel dilations.">
   <link rel="stylesheet" href="assets/katex/katex.min.css">
   <link rel="stylesheet" href="assets/catalogue.css">
-  <link rel="stylesheet" href="assets/research.css?v=422e2f9d">
+  <link rel="stylesheet" href="assets/research.css?v=a269e410">
 </head>
 <body id="top" class="research catalogue">
 <a class="skip" href="#main">Skip to content</a>
@@ -43,7 +43,7 @@
      <text x="116" y="69">B</text><text x="244" y="69">A</text>
     </g>
    </svg>
-   <a class="lean-run" href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/actions/runs/50576627473">
+   <a class="lean-run" href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/actions/runs/50773462495">
     <svg width="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true" focusable="false">
      <circle cx="18" cy="18" r="16"/><path d="m10.5 18 5 5 10-10" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -57,48 +57,49 @@
     <p class="lean-statement">We verified the original proofs. <strong>We guarantee their correctness and take full responsibility for them.</strong> The Lean code provides an extra safeguard and lets referees check each result.</p>
     <div class="lean-actions">
      <a class="lean-guide" href="lean/paper/index.html">Explore 23 results <span aria-hidden="true">→</span></a>
-     <a class="lean-code" href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/tree/6fc3c9a41f4425700dde5cf492f35522c702248d/Paper" aria-label="Lean code for the paper and Supplement on GitHub">Lean code ↗</a>
+     <a class="lean-code" href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/tree/fbcf582e7fd7d42f4218821655180ca89b5dd2d9/Paper" aria-label="Lean code for the paper and Supplement on GitHub">Lean code ↗</a>
     </div>
    </section>
    <section class="lean-source" aria-labelledby="lean-note">
-    <p class="lean-edition"><span>Draft 2</span> Author review in progress</p>
+    <p class="lean-edition"><span>Draft 3</span> Author review in progress</p>
     <h3 id="lean-note"><a href="lean/accuracy/index.html">AI-generated accuracy note</a></h3>
-    <p class="lean-statement"><strong>We have not yet independently verified the AI-generated derivations.</strong> We published the Lean code for all 14 results and confirmed that every formal proof passed the checks.</p>
+    <p class="lean-statement"><strong>We have not yet independently verified the AI-generated derivations.</strong> We published Lean code for all 24 results, including the new lower bound, and confirmed that every formal proof passed the checks.</p>
     <div class="lean-actions">
-     <a class="lean-guide" href="lean/accuracy/index.html">Explore 14 results <span aria-hidden="true">→</span></a>
-     <a class="lean-code" href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/tree/6fc3c9a41f4425700dde5cf492f35522c702248d/Accuracy" aria-label="Lean code for the AI-generated accuracy note on GitHub">Lean code ↗</a>
+     <a class="lean-guide" href="lean/accuracy/index.html">Explore 24 results <span aria-hidden="true">→</span></a>
+     <a class="lean-code" href="https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/tree/fbcf582e7fd7d42f4218821655180ca89b5dd2d9/Accuracy" aria-label="Lean code for the AI-generated accuracy note on GitHub">Lean code ↗</a>
     </div>
    </section>
   </div>
   <div class="lean-evidence">
-   <p>Lean4Lean rechecked <b>1,427 proof modules</b>. Lean Comparator checked the proofs against <b>12 public statements</b>.</p>
+   <p>Lean4Lean rechecked <b>2,666 proof modules</b>. Lean Comparator checked the proofs against <b>16 public statements</b>.</p>
    <a href="lean/index.html#checks">How the tests work <span aria-hidden="true">→</span></a>
   </div>
  </div>
 </section>
 <section class="feature wrap" aria-labelledby="research-title">
- <div class="edition"><strong>New research note · AI-generated derivations</strong><span>Draft 2 &nbsp; / &nbsp; <time datetime="2026-12-17">17 December 2026</time></span></div>
+ <div class="edition"><strong>New research note · AI-generated derivations</strong><span>Draft 3 &nbsp; / &nbsp; <time datetime="2026-12-20">20 December 2026</time></span></div>
  <h1 id="research-title"><a href="accuracy/index.html">Accuracy dependence of quantum switch simulation and Stinespring dilation</a></h1>
  <p class="directors">Research directed by <b>Caisheng Cheng</b> and <b>Chenxu Li</b></p>
- <p class="premise">At fixed high accuracy, both tasks require $\Theta(d^2)$ queries. How do their costs separate as the error $\varepsilon$ decreases?</p>
+ <p class="premise">The new lower bound matches the three-batch construction. For every $d\ge 2$ and $0<\varepsilon\le 1/4$, the ratio of switch cost to dilation cost is $\Theta(\varepsilon^{1/6})$.</p>
  <div class="comparison">
-  <a href="accuracy/accuracy-note.pdf#page={{DILPAGE}}" aria-label="Dilation. Read Theorem S2.2 in the PDF">
+  <a href="accuracy/draft-3/accuracy-note.pdf#page={{DILPAGE}}" aria-label="Dilation. Read Theorem S2.2 in the PDF">
    <div><h2>Stinespring dilation</h2><p>Two successive uses of the same random dilation</p></div>
    <div class="math-bound">$$\Theta\!\left(\frac{d^2}{\sqrt{\varepsilon}}\right)$$<small>Matching bounds</small></div>
   </a>
-  <a href="accuracy/accuracy-note.pdf#page={{SWPAGE}}" aria-label="Quantum switch. Read Theorem S4.1 in the PDF">
-   <div><h2>Quantum switch</h2><p>Three batches of queries in a fixed causal order</p></div>
-   <div class="math-bound">$$O\!\left(\frac{d^2}{\varepsilon^{1/3}}\right)$$<small>Improved upper bound</small></div>
+  <a href="accuracy/draft-3/accuracy-note.pdf#page={{JOINTPAGE}}" aria-label="Quantum switch. Read the new lower bound in Theorem S5.5">
+   <div><h2>Quantum switch</h2><p>Matching lower bound with classical control of query order</p></div>
+   <div class="math-bound">$$\Theta\!\left(\frac{d^2}{\varepsilon^{1/3}}\right)$$<small>Optimal total cost</small></div>
   </a>
  </div>
  <div class="note-tools">
   <div class="downloads">
    <a class="entry-button" href="accuracy/index.html">Read the derivations <span aria-hidden="true">→</span></a>
-   <a href="accuracy/accuracy-note.pdf">PDF</a>
-   <a href="accuracy/accuracy-note.tex" download>TeX</a>
-   <a href="accuracy/cite.bib" download>BibTeX</a>
+   <a href="accuracy/draft-3/accuracy-note.pdf">PDF</a>
+   <a href="accuracy/draft-3/accuracy-note.tex" download>TeX</a>
+   <a href="accuracy/draft-3/accuracy-source.zip" download>ZIP</a>
+   <a href="accuracy/draft-3/cite.bib" download>BibTeX</a>
   </div>
-  <p class="verification"><strong>About the formalization.</strong> AI wrote Draft 2 and the Lean code for both manuscripts. The <a href="lean/accuracy/index.html">Lean checks</a> verify the formal proofs. Assessing how faithfully the formal statements capture the manuscripts still requires human review.</p>
+  <p class="verification"><strong>About the formalization.</strong> AI wrote Draft 3 and both Lean developments. See the <a href="lean/accuracy/index.html#a-s5-5">lower bound</a> and the <a href="lean/accuracy/index.html#a-s6-1">two cost estimates</a> in Lean. Human review of the correspondence with the text is ongoing.</p>
  </div>
 </section>
 <div class="companion" id="v4"><div class="wrap">
