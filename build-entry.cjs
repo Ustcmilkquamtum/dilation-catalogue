@@ -130,6 +130,8 @@ function researchTemplate(file) {
       }));
 }
 write('docs/accuracy/index.html', researchTemplate('templates/accuracy.html'));
+fs.mkdirSync(path.join(__dirname, 'docs/accuracy/concurrent-work'), {recursive: true});
+write('docs/accuracy/concurrent-work/index.html', researchTemplate('templates/concurrent-work.html'));
 write('docs/index.html', researchTemplate('templates/index.html')
   .replace('{{FIELD_LINKS}}', () => fieldLinks.join('\n'))
   .replace('{{FIELDS}}', () => fieldSections.join('\n')));
